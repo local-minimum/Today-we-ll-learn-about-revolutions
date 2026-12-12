@@ -7,7 +7,10 @@
 [ext_resource type="Script" uid="uid://cjyirhnarwsbp" path="res://level/conveyor_zone.gd" id="4_ahwro"]
 [ext_resource type="Script" uid="uid://b6j8lonut0jyr" path="res://level/stuck_detector.gd" id="5_80jft"]
 [ext_resource type="PackedScene" uid="uid://ce1eydcnpwhf3" path="res://level/french/guilliotine.blend" id="5_yfjvu"]
+[ext_resource type="Texture2D" uid="uid://s7pfjef0yhg" path="res://level/primitives/line_straight.png" id="6_n6i4c"]
 [ext_resource type="Script" uid="uid://c7rgddaeocl4c" path="res://level/pickup_tray_area.gd" id="7_65lym"]
+[ext_resource type="Script" uid="uid://iv35hags2c0" path="res://level/ball_trail.gd" id="7_ldl4t"]
+[ext_resource type="Texture2D" uid="uid://dfc7muv68aali" path="res://level/primitives/line_turn.png" id="8_7e881"]
 [ext_resource type="Script" uid="uid://lhlkd4am4k76" path="res://level/respawn_area.gd" id="8_nnr8u"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ujget"]
@@ -28,6 +31,27 @@ size = Vector3(0.01, 0.1, 0.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ptada"]
 size = Vector3(0.01, 0.1, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s6qng"]
+transparency = 1
+albedo_color = Color(1, 0.34901962, 1, 0.6784314)
+albedo_texture = ExtResource("6_n6i4c")
+
+[sub_resource type="QuadMesh" id="QuadMesh_blwq6"]
+material = SubResource("StandardMaterial3D_s6qng")
+size = Vector2(0.2, 0.2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pcdvr"]
+radius = 0.091005996
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7e881"]
+transparency = 1
+albedo_color = Color(1, 0.34901962, 1, 0.6784314)
+albedo_texture = ExtResource("8_7e881")
+
+[sub_resource type="QuadMesh" id="QuadMesh_ldl4t"]
+material = SubResource("StandardMaterial3D_7e881")
+size = Vector2(0.2, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ahwro"]
 size = Vector3(0.065, 0.2, 2.72)
@@ -183,6 +207,126 @@ mesh = SubResource("BoxMesh_yfjvu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/MeshInstance3D4/StaticBody3D" unique_id=125848196]
 shape = SubResource("BoxShape3D_ptada")
+
+[node name="Trail" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=28680394]
+
+[node name="Trail Straight" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1926059346 node_paths=PackedStringArray("next_trail", "area")]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -0.6, 0.025674105, 0.32)
+mesh = SubResource("QuadMesh_blwq6")
+script = ExtResource("7_ldl4t")
+next_trail = NodePath("../Trail Straight2")
+area = NodePath("Trail Area")
+
+[node name="Trail Area" type="Area3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Straight" unique_id=1579195195]
+transform = Transform3D(1, 0, 0, 0, 1, 8.351872e-23, 0, 8.351872e-23, 1, 0, 0, 0.099999994)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Straight/Trail Area" unique_id=1918313814]
+transform = Transform3D(1, 0, 0, 0, 1, 8.351872e-23, 0, 8.351872e-23, 1, 0.08000001, 0, 0)
+shape = SubResource("SphereShape3D_pcdvr")
+
+[node name="Trail Straight2" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1705894495 node_paths=PackedStringArray("previous_trail", "next_trail", "area")]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -0.6, 0.025674105, 0.120000005)
+mesh = SubResource("QuadMesh_blwq6")
+script = ExtResource("7_ldl4t")
+previous_trail = NodePath("../Trail Straight")
+next_trail = NodePath("../Trail Straight3")
+area = NodePath("Trail Area")
+
+[node name="Trail Area" type="Area3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Straight2" unique_id=2107936170]
+transform = Transform3D(1, 0, 0, 0, 1, 8.351872e-23, 0, 8.351872e-23, 1, 0, 0, 0.099999994)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Straight2/Trail Area" unique_id=430284647]
+shape = SubResource("SphereShape3D_pcdvr")
+
+[node name="Trail Straight3" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1222480341 node_paths=PackedStringArray("previous_trail", "next_trail", "area")]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -0.6, 0.025674105, -0.08)
+mesh = SubResource("QuadMesh_blwq6")
+script = ExtResource("7_ldl4t")
+previous_trail = NodePath("../Trail Straight2")
+next_trail = NodePath("../Trail Turn")
+area = NodePath("Trail Area")
+
+[node name="Trail Area" type="Area3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Straight3" unique_id=312681915]
+transform = Transform3D(1, 0, 0, 0, 1, 8.351872e-23, 0, 8.351872e-23, 1, 0, 0, 0.099999994)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Straight3/Trail Area" unique_id=862959269]
+shape = SubResource("SphereShape3D_pcdvr")
+
+[node name="Trail Turn" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1178803128 node_paths=PackedStringArray("previous_trail", "next_trail", "area")]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -0.6, 0.025674105, -0.28)
+mesh = SubResource("QuadMesh_ldl4t")
+script = ExtResource("7_ldl4t")
+previous_trail = NodePath("../Trail Straight3")
+next_trail = NodePath("../Trail Straight4")
+area = NodePath("Trail Area")
+
+[node name="Trail Area" type="Area3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Turn" unique_id=1383282467]
+transform = Transform3D(1, 0, 0, 0, 1, 8.351872e-23, 0, 8.351872e-23, 1, 0, 0, 0.099999994)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Turn/Trail Area" unique_id=1125733201]
+shape = SubResource("SphereShape3D_pcdvr")
+
+[node name="Trail Straight4" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1683618274 node_paths=PackedStringArray("previous_trail", "next_trail", "area")]
+transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, -0.40000004, 0.025674105, -0.28618285)
+mesh = SubResource("QuadMesh_blwq6")
+script = ExtResource("7_ldl4t")
+previous_trail = NodePath("../Trail Turn")
+next_trail = NodePath("../Trail Straight5")
+area = NodePath("Trail Area")
+
+[node name="Trail Area" type="Area3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Straight4" unique_id=2117679904]
+transform = Transform3D(1, 0, 0, 0, 1, 8.351872e-23, 0, 8.351872e-23, 1, 0, 0, 0.099999994)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Straight4/Trail Area" unique_id=93280216]
+shape = SubResource("SphereShape3D_pcdvr")
+
+[node name="Trail Straight5" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=819013155 node_paths=PackedStringArray("previous_trail", "next_trail", "area")]
+transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, -0.20000005, 0.025674105, -0.28618285)
+mesh = SubResource("QuadMesh_blwq6")
+script = ExtResource("7_ldl4t")
+previous_trail = NodePath("../Trail Straight4")
+next_trail = NodePath("../Trail Straight6")
+area = NodePath("Trail Area")
+
+[node name="Trail Area" type="Area3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Straight5" unique_id=24798014]
+transform = Transform3D(1, 0, 0, 0, 1, 8.351872e-23, 0, 8.351872e-23, 1, 0, 0, 0.099999994)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Straight5/Trail Area" unique_id=1778734871]
+shape = SubResource("SphereShape3D_pcdvr")
+
+[node name="Trail Straight6" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=999569274 node_paths=PackedStringArray("previous_trail", "area")]
+transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, -4.4703484e-08, 0.025674105, -0.28618285)
+mesh = SubResource("QuadMesh_blwq6")
+script = ExtResource("7_ldl4t")
+previous_trail = NodePath("../Trail Straight5")
+area = NodePath("Trail Area")
+
+[node name="Trail Area" type="Area3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Straight6" unique_id=30231621]
+transform = Transform3D(1, 0, 0, 0, 1, 8.351872e-23, 0, 8.351872e-23, 1, 0, 0, 0.099999994)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Straight6/Trail Area" unique_id=771079345]
+shape = SubResource("SphereShape3D_pcdvr")
 
 [node name="Outer Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame" index="1" unique_id=1738686774]
 

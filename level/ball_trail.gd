@@ -1,0 +1,38 @@
+extends MeshInstance3D
+class_name BallTrail
+
+@export var previous_trail: BallTrail
+@export var next_trail: BallTrail
+
+@export var area: Area3D
+@export_range(0.0, 1.0) var cascade_decay: float = 0.25
+@export var cascade_delay: float = 0.1
+
+var _triggered: float
+
+func can_trigger_line() -> bool:
+    return previous_trail == null || previous_trail._triggered > 0.0
+
+func _ready() -> void:
+    area.body_entered.connect(_on_body_entered)
+
+    var mat: StandardMaterial3D = mesh.surface_get_material(0).duplicate()
+    set_surface_override_material(0, mat)
+    mat.albedo_color.a = _triggered
+
+func _on_body_entered(_body: Node3D) -> void:
+    if !can_trigger_line():
+        return
+
+    _cascade_forward(1.0)
+
+func _cascade_forward(trigger_value: float) -> void:
+    _triggered = maxf(_triggered, trigger_value)
+    var mat: StandardMaterial3D = get_surface_override_material(0)
+    mat.albedo_color.a = _triggered
+
+    trigger_value -= cascade_decay
+
+    if next_trail && trigger_value > 0.0:
+        await get_tree().create_timer(cascade_delay).timeout
+        next_trail._cascade_forward(trigger_value)
