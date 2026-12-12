@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cjyirhnarwsbp" path="res://level/conveyor_zone.gd" id="4_ahwro"]
 [ext_resource type="Script" uid="uid://b6j8lonut0jyr" path="res://level/stuck_detector.gd" id="5_80jft"]
 [ext_resource type="Script" uid="uid://c7rgddaeocl4c" path="res://level/pickup_tray_area.gd" id="7_65lym"]
+[ext_resource type="Script" uid="uid://lhlkd4am4k76" path="res://level/respawn_area.gd" id="8_nnr8u"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ujget"]
 size = Vector3(0.065, 0.2, 2.5)
@@ -58,6 +59,9 @@ size = Vector3(2.9, 0.385, 2.9)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_64u1a"]
 size = Vector3(0.54342043, 0.32109374, 0.30964357)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yh5nt"]
+size = Vector3(10, 10, 10)
 
 [node name="Game Root" type="Node3D" unique_id=813584800]
 
@@ -201,25 +205,26 @@ _force = 100.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.034936547)
 shape = SubResource("BoxShape3D_7itv5")
 
-[node name="Stuck Detector" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 2128132614) index="5" unique_id=96902442 node_paths=PackedStringArray("resque_position")]
+[node name="Stuck Detector" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 2128132614) index="5" unique_id=96902442 node_paths=PackedStringArray("tray")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5595284, 0)
 collision_layer = 0
 collision_mask = 16
 monitorable = false
 script = ExtResource("5_80jft")
 stuck_time = 8000
-resque_position = NodePath("../../Resque Position")
+tray = NodePath("../Pickup Tray Area")
 
 [node name="Stuck Detector Collider" type="CollisionShape3D" parent="game_box/Box/Stuck Detector" unique_id=1458140612]
 transform = Transform3D(0.9975811, 0.06951251, 0, -0.06939101, 0.99583745, -0.05909978, -0.0041081747, 0.05895683, 0.9982521, 0, -0.27984697, 0)
 shape = SubResource("BoxShape3D_a0k4t")
 
-[node name="Pickup Tray Area" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 2128132614) index="6" unique_id=676301357 node_paths=PackedStringArray("board")]
+[node name="Pickup Tray Area" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 2128132614) index="6" unique_id=676301357 node_paths=PackedStringArray("board", "resque_position")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1901104, -0.79340684, 1.5749717)
 collision_mask = 16
 monitorable = false
 script = ExtResource("7_65lym")
 board = NodePath("../Outer Frame/Inner Frame/Board Surface")
+resque_position = NodePath("../../Resque Position")
 
 [node name="Pickup Tray Area Collider" type="CollisionShape3D" parent="game_box/Box/Pickup Tray Area" unique_id=2088496141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0010803938, -0.010514021, 0.043005466)
@@ -227,5 +232,16 @@ shape = SubResource("BoxShape3D_64u1a")
 
 [node name="Resque Position" type="Node3D" parent="game_box" unique_id=1336007275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2226734, -0.83485186, 1.5749686)
+
+[node name="Respawn Area" type="Area3D" parent="." unique_id=302961942 node_paths=PackedStringArray("tray")]
+collision_layer = 0
+collision_mask = 16
+input_ray_pickable = false
+monitorable = false
+script = ExtResource("8_nnr8u")
+tray = NodePath("../game_box/Box/Pickup Tray Area")
+
+[node name="Respawn Area Col" type="CollisionShape3D" parent="Respawn Area" unique_id=1437857670]
+shape = SubResource("BoxShape3D_yh5nt")
 
 [editable path="game_box"]

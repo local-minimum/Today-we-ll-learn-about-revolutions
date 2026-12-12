@@ -2,12 +2,18 @@ extends Area3D
 class_name PickupArea
 
 @export var board: BoardSurface
+@export var resque_position: Node3D
 
 func _ready() -> void:
     input_event.connect(_on_input_event)
     body_entered.connect(_handle_body_entered)
     body_exited.connect(_handle_body_exited)
 
+
+func resque_ball(ball: RigidBody3D) -> void:
+    ball.linear_velocity = Vector3.ZERO
+    ball.angular_velocity = Vector3.ZERO
+    ball.global_position = resque_position.global_position
 
 var _ball: RigidBody3D
 

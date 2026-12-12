@@ -1,7 +1,7 @@
 extends Area3D
 
 @export var stuck_time: int = 1000
-@export var resque_position: Node3D
+@export var tray: PickupArea
 
 var _bodies: Dictionary[RigidBody3D, int]
 
@@ -25,6 +25,4 @@ func _process(_delta: float) -> void:
     var t = Time.get_ticks_msec()
     for body: RigidBody3D in _bodies:
         if t - _bodies[body] > stuck_time:
-            body.linear_velocity = Vector3.ZERO
-            body.angular_velocity = Vector3.ZERO
-            body.global_position = resque_position.global_position
+            tray.resque_ball(body)
