@@ -1,4 +1,4 @@
-extends CSGMesh3D
+extends CSGShape3D
 class_name BoardSurface
 
 @export var _board_collision_shape: CollisionShape3D

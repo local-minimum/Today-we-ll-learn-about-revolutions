@@ -13,6 +13,39 @@ data = PackedVector3Array(-0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.
 [sub_resource type="BoxShape3D" id="BoxShape3D_ahwro"]
 size = Vector3(0.065, 0.2, 2.72)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_80jft"]
+size = Vector3(0.07, 1.1766602, 2.92)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8152e"]
+size = Vector3(0.07, 0.8769043, 2.92)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_65lym"]
+size = Vector3(0.07, 1.1747802, 2.6610913)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nnr8u"]
+size = Vector3(2.9, 0.1, 2.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n6i4c"]
+size = Vector3(0.05, 0.2, 0.37060547)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yfjvu"]
+size = Vector3(0.05, 0.2, 0.07318115)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ldl4t"]
+size = Vector3(0.45, 0.02, 0.21)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cgb6x"]
+size = Vector3(0.45, 0.02, 0.114755854)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u5d18"]
+size = Vector3(0.45, 0.02, 0.08912109)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7e881"]
+size = Vector3(0.45, 0.02, 0.084752195)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qi8x7"]
+size = Vector3(0.20924072, 0.02, 0.084752195)
+
 [node name="Game Hull" type="Node3D" unique_id=813584800]
 
 [node name="game_box" parent="." unique_id=600929688 instance=ExtResource("3_ujget")]
@@ -40,6 +73,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 shape = SubResource("BoxShape3D_ujget")
 
 [node name="Board Surface" type="CSGBox3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 91993358) index="1" unique_id=147474440 node_paths=PackedStringArray("_board_collision_shape")]
+visible = false
 size = Vector3(2.5, 0.05, 2.5)
 script = ExtResource("1_jwwls")
 _board_collision_shape = NodePath("Board Body/Board Surface Col")
@@ -68,5 +102,69 @@ shape = SubResource("BoxShape3D_ahwro")
 [node name="OuterFrame South" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Outer Frame Body" unique_id=616887723]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.075, 1.327)
 shape = SubResource("BoxShape3D_ahwro")
+
+[node name="Box Body" type="StaticBody3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 318005773) index="3" unique_id=1400670398]
+
+[node name="Box West" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1764025402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4234122, -0.41333008, 0)
+shape = SubResource("BoxShape3D_80jft")
+
+[node name="Box East" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1648126216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.423, -0.413, 0)
+shape = SubResource("BoxShape3D_80jft")
+
+[node name="Box North" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1077187132]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.413, -1.423)
+shape = SubResource("BoxShape3D_80jft")
+
+[node name="Box South Top" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1348647640]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.26312205, 1.423)
+shape = SubResource("BoxShape3D_8152e")
+
+[node name="Box South Left" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=319456608]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.12945437, -0.41206002, 1.423)
+shape = SubResource("BoxShape3D_65lym")
+
+[node name="Box Floor 1" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1449189510]
+transform = Transform3D(0.9984225, 0.05614714, 0, -0.05614714, 0.9984225, 0, 0, 0, 1, 0, -0.8473499, 0)
+shape = SubResource("BoxShape3D_nnr8u")
+debug_color = Color(0.654902, 0.08235294, 0.6117647, 0.79607844)
+
+[node name="Box Floor 2" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=717687421]
+transform = Transform3D(-4.3642434e-08, -2.4542695e-09, -1, -0.05614714, 0.9984225, 0, 0.9984225, 0.05614714, -4.371139e-08, 0, -0.8473499, 0)
+shape = SubResource("BoxShape3D_nnr8u")
+debug_color = Color(0.654902, 0.08235294, 0.6117647, 0.79607844)
+
+[node name="Hole V-Shape 1" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1299427008]
+transform = Transform3D(0.8690901, 0.47932124, -0.12220304, -0.48294082, 0.87565297, 0, 0.10700745, 0.059016835, 0.99250513, 1.4142665, -0.83337, 1.2787757)
+shape = SubResource("BoxShape3D_n6i4c")
+
+[node name="Hole V-Shape 2" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=586460285]
+transform = Transform3D(0.87546456, -0.4832823, 0, 0.48328236, 0.87546444, 0, 0, 0, 1, 1.1943477, -0.83337, 1.4263865)
+shape = SubResource("BoxShape3D_yfjvu")
+
+[node name="Tray 1" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=416750115]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 1.1943477, -0.9451391, 1.5641345)
+shape = SubResource("BoxShape3D_ldl4t")
+
+[node name="Tray 2" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1646479796]
+transform = Transform3D(1, 0, 0, 0, 0.80734974, 0.59007305, 0, -0.590073, 0.80734986, 1.1943477, -0.9138976, 1.6168787)
+shape = SubResource("BoxShape3D_cgb6x")
+
+[node name="Tray 3" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1903879102]
+transform = Transform3D(1, 0, 0, 0, 0.76772505, -0.64077926, 0, 0.64077926, 0.7677251, 1.1943477, -0.9203882, 1.4951502)
+shape = SubResource("BoxShape3D_u5d18")
+
+[node name="Tray 4" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=654070205]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, 1, 0, -0.9999999, -4.371139e-08, 1.1943477, -0.9140873, 1.6611104)
+shape = SubResource("BoxShape3D_7e881")
+
+[node name="Tray 5" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=640812756]
+transform = Transform3D(-4.371139e-08, 0.9999999, 4.371139e-08, 0, -4.3711385e-08, 1, 1, 4.3711385e-08, 1.9106855e-15, 1.4040488, -0.9140873, 1.5638093)
+shape = SubResource("BoxShape3D_qi8x7")
+
+[node name="Tray 6" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=939908516]
+transform = Transform3D(-4.371139e-08, 0.9999999, 4.371139e-08, 0, -4.3711385e-08, 1, 1, 4.3711385e-08, 1.9106855e-15, 0.97595847, -0.9140873, 1.5638093)
+shape = SubResource("BoxShape3D_qi8x7")
 
 [editable path="game_box"]
