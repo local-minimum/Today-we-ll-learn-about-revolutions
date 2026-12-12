@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d1hv4n48fx0nw"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7nxqc"]
+top_radius = 0.1
+bottom_radius = 0.09
+height = 0.1
+radial_segments = 16
+rings = 0
+
+[node name="HoleShape" type="CSGMesh3D" unique_id=1838658508]
+operation = 2
+calculate_tangents = false
+mesh = SubResource("CylinderMesh_7nxqc")

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://6ni8p47mh02e"]
+
+[ext_resource type="PackedScene" uid="uid://d1hv4n48fx0nw" path="res://level/primitives/hole_shape.tscn" id="1_u7nu1"]
+[ext_resource type="Shape3D" uid="uid://bw28yp6tesf7x" path="res://level/primitives/moving_hole_collision_shape.tres" id="2_yjrgl"]
+
+[node name="Hole  Parts" type="Node3D" unique_id=1490900766]
+
+[node name="Hole" type="CSGBox3D" parent="." unique_id=967551610]
+calculate_tangents = false
+size = Vector3(0.21, 0.05, 0.21)
+
+[node name="HoleShape" parent="Hole" unique_id=1838658508 instance=ExtResource("1_u7nu1")]
+
+[node name="HoleCollisionShape" type="CollisionShape3D" parent="." unique_id=1557676148]
+shape = ExtResource("2_yjrgl")
