@@ -6,7 +6,7 @@ class_name BoardSurface
 @export var _limits: Rect2 = Rect2(Vector2(-4.5, -4.5), Vector2(9.0, 9.0))
 
 func _ready() -> void:
-    if !_board_collision_shape.shape:
+    if _board_collision_shape:
         _board_collision_shape.shape = bake_collision_shape()
 
     _claim_holes.call_deferred()

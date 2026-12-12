@@ -34,7 +34,9 @@ shadow_enabled = true
 [node name="Game Hull" parent="." unique_id=813584800 instance=ExtResource("1_ibyl7")]
 
 [node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=265220541]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1020433, -0.25586495, -1.1189626)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4256333, 0.23640952, -0.33287686)
+collision_layer = 17
+collision_mask = 3
 can_sleep = false
 continuous_cd = true
 
