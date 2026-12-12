@@ -1,6 +1,7 @@
 extends CSGShape3D
 class_name BoardSurface
 
+@export var start_point: Node3D
 @export var _board_collision_shape: CollisionShape3D
 @export var _movable_holes: Array[MovableHole]
 @export var _limits: Rect2 = Rect2(Vector2(-4.5, -4.5), Vector2(9.0, 9.0))

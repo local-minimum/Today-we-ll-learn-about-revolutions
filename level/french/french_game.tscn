@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://d1hv4n48fx0nw" path="res://level/primitives/hole_shape.tscn" id="4_8152e"]
 [ext_resource type="Script" uid="uid://cjyirhnarwsbp" path="res://level/conveyor_zone.gd" id="4_ahwro"]
 [ext_resource type="Script" uid="uid://b6j8lonut0jyr" path="res://level/stuck_detector.gd" id="5_80jft"]
+[ext_resource type="Script" uid="uid://c7rgddaeocl4c" path="res://level/pickup_tray_area.gd" id="7_65lym"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ujget"]
 size = Vector3(0.065, 0.2, 2.5)
@@ -55,15 +56,19 @@ size = Vector3(0.2, 0.2, 0.5131348)
 [sub_resource type="BoxShape3D" id="BoxShape3D_a0k4t"]
 size = Vector3(2.9, 0.385, 2.9)
 
-[node name="Game Hull" type="Node3D" unique_id=813584800]
+[sub_resource type="BoxShape3D" id="BoxShape3D_64u1a"]
+size = Vector3(0.54342043, 0.32109374, 0.30964357)
+
+[node name="Game Root" type="Node3D" unique_id=813584800]
 
 [node name="game_box" parent="." unique_id=600929688 instance=ExtResource("3_ujget")]
 
-[node name="Outer Frame" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 2128132614) index="0" unique_id=2130760670 node_paths=PackedStringArray("_inner_frame")]
+[node name="Outer Frame" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 2128132614) index="0" unique_id=2130760670 node_paths=PackedStringArray("_inner_frame", "_pickup")]
 script = ExtResource("1_q8vc3")
 _inner_frame = NodePath("Inner Frame")
 _max_angle = 7.0
 _speed = 40.0
+_pickup = NodePath("../Pickup Tray Area")
 
 [node name="Inner Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 2099612716) index="0" unique_id=1408551461]
 
@@ -83,9 +88,10 @@ shape = SubResource("BoxShape3D_ujget")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.075, 1.232)
 shape = SubResource("BoxShape3D_ujget")
 
-[node name="Board Surface" type="CSGBox3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 2099612716) index="1" unique_id=147474440 node_paths=PackedStringArray("_board_collision_shape")]
+[node name="Board Surface" type="CSGBox3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 2099612716) index="1" unique_id=147474440 node_paths=PackedStringArray("start_point", "_board_collision_shape")]
 size = Vector3(2.5, 0.05, 2.5)
 script = ExtResource("1_jwwls")
+start_point = NodePath("Ball Spawn")
 _board_collision_shape = NodePath("Board Body/Board Body Shape")
 
 [node name="Board Body" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=731463649]
@@ -97,6 +103,9 @@ shape = SubResource("ConcavePolygonShape3D_80jft")
 
 [node name="HoleShape" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1838658508 instance=ExtResource("4_8152e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6017881, 0, -0.69069195)
+
+[node name="Ball Spawn" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1199372789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 
 [node name="Outer Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame" index="1" unique_id=1738686774]
 
@@ -204,6 +213,17 @@ resque_position = NodePath("../../Resque Position")
 [node name="Stuck Detector Collider" type="CollisionShape3D" parent="game_box/Box/Stuck Detector" unique_id=1458140612]
 transform = Transform3D(0.9975811, 0.06951251, 0, -0.06939101, 0.99583745, -0.05909978, -0.0041081747, 0.05895683, 0.9982521, 0, -0.27984697, 0)
 shape = SubResource("BoxShape3D_a0k4t")
+
+[node name="Pickup Tray Area" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 2128132614) index="6" unique_id=676301357 node_paths=PackedStringArray("board")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1901104, -0.79340684, 1.5749717)
+collision_mask = 16
+monitorable = false
+script = ExtResource("7_65lym")
+board = NodePath("../Outer Frame/Inner Frame/Board Surface")
+
+[node name="Pickup Tray Area Collider" type="CollisionShape3D" parent="game_box/Box/Pickup Tray Area" unique_id=2088496141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0010803938, -0.010514021, 0.043005466)
+shape = SubResource("BoxShape3D_64u1a")
 
 [node name="Resque Position" type="Node3D" parent="game_box" unique_id=1336007275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2226734, -0.83485186, 1.5749686)
