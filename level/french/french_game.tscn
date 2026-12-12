@@ -10,6 +10,9 @@ size = Vector3(0.065, 0.2, 2.5)
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_q8vc3"]
 data = PackedVector3Array(-0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ahwro"]
+size = Vector3(0.065, 0.2, 2.72)
+
 [node name="Game Hull" type="Node3D" unique_id=813584800]
 
 [node name="game_box" parent="." unique_id=600929688 instance=ExtResource("3_ujget")]
@@ -21,19 +24,19 @@ _inner_frame = NodePath("Inner Frame")
 [node name="Inner Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 91993358) index="0" unique_id=1408551461]
 
 [node name="Inner Frame West" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Inner Frame Body" unique_id=363537283]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.232413, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.232, 0.075, 0)
 shape = SubResource("BoxShape3D_ujget")
 
 [node name="Inner Frame East" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Inner Frame Body" unique_id=1490606171]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.232, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.232, 0.075, 0)
 shape = SubResource("BoxShape3D_ujget")
 
 [node name="Inner Frame North" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Inner Frame Body" unique_id=1299467124]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.232)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.075, -1.232)
 shape = SubResource("BoxShape3D_ujget")
 
 [node name="Inner Frame South" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Inner Frame Body" unique_id=11740843]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.232)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.075, 1.232)
 shape = SubResource("BoxShape3D_ujget")
 
 [node name="Board Surface" type="CSGBox3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 91993358) index="1" unique_id=147474440 node_paths=PackedStringArray("_board_collision_shape")]
@@ -47,5 +50,23 @@ collision_mask = 3
 
 [node name="Board Surface Col" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Board Body" unique_id=343404211]
 shape = SubResource("ConcavePolygonShape3D_q8vc3")
+
+[node name="Outer Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame" index="1" unique_id=1738686774]
+
+[node name="OuterFrame West" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Outer Frame Body" unique_id=2104036508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.327, 0.075, 0)
+shape = SubResource("BoxShape3D_ahwro")
+
+[node name="OuterFrame East" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Outer Frame Body" unique_id=45917036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.327, 0.075, 0)
+shape = SubResource("BoxShape3D_ahwro")
+
+[node name="OuterFrame North" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Outer Frame Body" unique_id=2142353841]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.075, -1.327)
+shape = SubResource("BoxShape3D_ahwro")
+
+[node name="OuterFrame South" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Outer Frame Body" unique_id=616887723]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.075, 1.327)
+shape = SubResource("BoxShape3D_ahwro")
 
 [editable path="game_box"]
