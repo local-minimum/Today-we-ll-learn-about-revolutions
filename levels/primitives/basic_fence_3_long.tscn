@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cmg6w0no33bvx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a1mps"]
+albedo_color = Color(0.15865305, 0.15865305, 0.15865305, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yfjvu"]
+material = SubResource("StandardMaterial3D_a1mps")
+size = Vector3(0.01, 0.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ptada"]
+size = Vector3(0.01, 0.1, 0.6)
+
+[node name="Basic Fence 3-long" type="MeshInstance3D" unique_id=704752977]
+mesh = SubResource("BoxMesh_yfjvu")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=619042366]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1295098745]
+shape = SubResource("BoxShape3D_ptada")
