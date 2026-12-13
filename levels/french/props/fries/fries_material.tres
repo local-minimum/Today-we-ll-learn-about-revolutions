@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://jnribn7fn25u"]
+
+[ext_resource type="Shader" uid="uid://codpsst4oh3d0" path="res://shaders/base_pbr_shader.gdshader" id="1_j0du0"]
+[ext_resource type="Texture2D" uid="uid://dncp08auovwwg" path="res://levels/french/props/fries/FrenchFry_BaseColor.png" id="2_8sluj"]
+[ext_resource type="Texture2D" uid="uid://bshp6oowori1n" path="res://levels/french/props/fries/FrenchFry_Normal.png" id="3_f1lim"]
+[ext_resource type="Texture2D" uid="uid://dqsgdtjs4dx0q" path="res://levels/french/props/fries/FrenchFry_OcclusionRoughnessMetallic.png" id="4_56ch3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_j0du0")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("2_8sluj")
+shader_parameter/texture_normal = ExtResource("3_f1lim")
+shader_parameter/texture_orm = ExtResource("4_56ch3")
+shader_parameter/normal_scale = 1.0
