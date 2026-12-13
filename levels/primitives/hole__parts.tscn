@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://6ni8p47mh02e"]
 
-[ext_resource type="PackedScene" uid="uid://d1hv4n48fx0nw" path="res://level/primitives/hole_shape.tscn" id="1_u7nu1"]
-[ext_resource type="Shape3D" uid="uid://bw28yp6tesf7x" path="res://level/primitives/moving_hole_collision_shape.tres" id="2_yjrgl"]
+[ext_resource type="PackedScene" uid="uid://d1hv4n48fx0nw" path="res://levels/primitives/hole_shape.tscn" id="1_u7nu1"]
+[ext_resource type="Shape3D" uid="uid://bw28yp6tesf7x" path="res://levels/primitives/moving_hole_collision_shape.tres" id="2_yjrgl"]
 
 [node name="Hole  Parts" type="Node3D" unique_id=1490900766]
 

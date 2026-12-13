@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ce1eydcnpwhf3"
-path="res://.godot/imported/guilliotine.blend-6e29cce208f3b2d8ed866bbab8bff0d2.scn"
+uid="uid://c02t62yqkjknu"
+path="res://.godot/imported/game_box.blend-381f19528ba7c83a3727b16b1199ce89.scn"
 
 [deps]
 
-source_file="res://level/french/guilliotine.blend"
-dest_files=["res://.godot/imported/guilliotine.blend-6e29cce208f3b2d8ed866bbab8bff0d2.scn"]
+source_file="res://levels/primitives/game_box.blend"
+dest_files=["res://.godot/imported/game_box.blend-381f19528ba7c83a3727b16b1199ce89.scn"]
 
 [params]
 

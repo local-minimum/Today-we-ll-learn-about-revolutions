@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://s7pfjef0yhg"
-path.s3tc="res://.godot/imported/line_straight.png-097cd17b33f3f1f21e0ec5931aeef3be.s3tc.ctex"
+uid="uid://dfc7muv68aali"
+path.s3tc="res://.godot/imported/line_turn.png-9ebf8ac5a543fa59a0a8dcd4c1da9571.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://level/primitives/line_straight.png"
-dest_files=["res://.godot/imported/line_straight.png-097cd17b33f3f1f21e0ec5931aeef3be.s3tc.ctex"]
+source_file="res://levels/primitives/line_turn.png"
+dest_files=["res://.godot/imported/line_turn.png-9ebf8ac5a543fa59a0a8dcd4c1da9571.s3tc.ctex"]
 
 [params]
 

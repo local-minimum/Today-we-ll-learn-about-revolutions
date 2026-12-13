@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://mhcx5215l3cd"]
 
-[ext_resource type="PackedScene" uid="uid://cqgdj3payl5a1" path="res://level/french/french_game.tscn" id="1_ibyl7"]
+[ext_resource type="PackedScene" uid="uid://cqgdj3payl5a1" path="res://levels/french/french_game.tscn" id="1_ibyl7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ibyl7"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
