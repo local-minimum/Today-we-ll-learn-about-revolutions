@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bdmaun7gxy2dy"]
+
+[ext_resource type="PackedScene" uid="uid://brfbaqiey82a2" path="res://level/69/69_game.tscn" id="1_r27fj"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ibyl7"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ufef1"]
+sky_material = SubResource("ProceduralSkyMaterial_ibyl7")
+
+[sub_resource type="Environment" id="Environment_d3gdv"]
+background_mode = 2
+sky = SubResource("Sky_ufef1")
+
+[sub_resource type="SphereMesh" id="SphereMesh_6sncr"]
+radius = 0.08
+height = 0.16
+radial_segments = 32
+rings = 16
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ufef1"]
+radius = 0.08
+
+[node name="FrenchLevel" type="Node3D" unique_id=464824140]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=451797174]
+environment = SubResource("Environment_d3gdv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=753563981]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Game Root" parent="." unique_id=813584800 instance=ExtResource("1_r27fj")]
+
+[node name="Player Ball" type="RigidBody3D" parent="." unique_id=265220541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3022724, -0.7906934, 1.5693026)
+collision_layer = 17
+collision_mask = 3
+collision_priority = 100.0
+can_sleep = false
+continuous_cd = true
+
+[node name="Player Ball Mesh" type="MeshInstance3D" parent="Player Ball" unique_id=233279770]
+layers = 3
+mesh = SubResource("SphereMesh_6sncr")
+
+[node name="Player Ball Collision" type="CollisionShape3D" parent="Player Ball" unique_id=833630532]
+shape = SubResource("SphereShape3D_ufef1")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1667657883]
+transform = Transform3D(1, 0, 0, 0, 0.3233497, 0.9462795, 0, -0.9462795, 0.3233497, -0.9773545, 0.8623501, 0.5302733)
+projection = 1
+size = 3.74
