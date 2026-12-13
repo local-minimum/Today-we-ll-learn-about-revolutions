@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://qeoj560dkef7"]
+
+[ext_resource type="Shader" uid="uid://codpsst4oh3d0" path="res://shaders/base_pbr_shader.gdshader" id="1_d67u4"]
+[ext_resource type="Texture2D" uid="uid://dm1t1vid07str" path="res://levels/french/props/wine/wine_BaseColor.png" id="2_70lmy"]
+[ext_resource type="Texture2D" uid="uid://d2podt7508rdm" path="res://levels/french/props/wine/wine_Normal.png" id="3_vdec8"]
+[ext_resource type="Texture2D" uid="uid://dkt8pjhqd3snu" path="res://levels/french/props/wine/wine_OcclusionRoughnessMetallic.png" id="4_u3ey1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_d67u4")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("2_70lmy")
+shader_parameter/texture_normal = ExtResource("3_vdec8")
+shader_parameter/texture_orm = ExtResource("4_u3ey1")
+shader_parameter/normal_scale = 1.0
