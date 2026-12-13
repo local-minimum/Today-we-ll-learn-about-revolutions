@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dgtyyt2sp6csb"]
+
+[ext_resource type="Shader" uid="uid://codpsst4oh3d0" path="res://shaders/base_pbr_shader.gdshader" id="1_8ph24"]
+[ext_resource type="Texture2D" uid="uid://clpa1jy6tsn5s" path="res://levels/french/props/bastille/bastille_wall_baseColor.png" id="2_lefb4"]
+[ext_resource type="Texture2D" uid="uid://bd2thvtho50ou" path="res://levels/french/props/bastille/bastille_wall_normal.png" id="3_63a48"]
+[ext_resource type="Texture2D" uid="uid://dkiftxoxhl5mn" path="res://levels/french/props/bastille/bastille_wall_occlusionRoughnessMetallic.png" id="4_irh6m"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_8ph24")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("2_lefb4")
+shader_parameter/texture_normal = ExtResource("3_63a48")
+shader_parameter/texture_orm = ExtResource("4_irh6m")
+shader_parameter/normal_scale = 1.0
