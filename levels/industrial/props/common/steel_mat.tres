@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://2waocevygnrg"]
+
+[ext_resource type="Shader" uid="uid://codpsst4oh3d0" path="res://shaders/base_pbr_shader.gdshader" id="1_8ym7n"]
+[ext_resource type="Texture2D" uid="uid://cail7kj8ylbeb" path="res://levels/industrial/props/common/metal_BaseColor.png" id="2_hd1da"]
+[ext_resource type="Texture2D" uid="uid://dwnqwsty8jhfs" path="res://levels/industrial/props/common/metal_Normal.png" id="3_b213y"]
+[ext_resource type="Texture2D" uid="uid://dkpx1sltrdccq" path="res://levels/industrial/props/common/metal_OcclusionRoughnessMetallic.png" id="4_lwev4"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_8ym7n")
+shader_parameter/albedo = Color(0.9515795, 0.95157963, 0.9515795, 1)
+shader_parameter/texture_albedo = ExtResource("2_hd1da")
+shader_parameter/texture_normal = ExtResource("3_b213y")
+shader_parameter/texture_orm = ExtResource("4_lwev4")
+shader_parameter/normal_scale = 3.0000009024999983
