@@ -13,6 +13,9 @@ var _triggered: float
 func can_trigger_line() -> bool:
     return previous_trail == null || previous_trail._triggered > 0.0
 
+func force_trigger_line() -> void:
+    _triggered = 1.0
+
 func _ready() -> void:
     area.body_entered.connect(_on_body_entered)
 

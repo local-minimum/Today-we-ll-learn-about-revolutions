@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://d24gdk1mu2kqi" path="res://levels/french/props/fries/french_fries.tscn" id="15_f5mbj"]
 [ext_resource type="Material" uid="uid://bbiuk0g5mfohh" path="res://levels/french/props/common/bread_mat.tres" id="15_o3xis"]
 [ext_resource type="ArrayMesh" uid="uid://cca0weo8sk6jy" path="res://levels/french/props/baguette/baguette.obj" id="20_2dd0s"]
+[ext_resource type="PackedScene" uid="uid://co7i3xblvs7ir" path="res://levels/primitives/trail_end.tscn" id="22_cvr3k"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ujget"]
 size = Vector3(0.065, 0.2, 2.5)
@@ -306,17 +307,21 @@ shape = SubResource("ConvexPolygonShape3D_gmmj5")
 [node name="Bastille" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=274689183 instance=ExtResource("6_w6xor")]
 transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, 0.08023968, -2.4214387e-08, 0.2504152)
 
-[node name="Guilliotine" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=573462014 instance=ExtResource("9_sybxt")]
+[node name="Guilliotine" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=573462014 node_paths=PackedStringArray("ball_start_trail") instance=ExtResource("9_sybxt")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.5, 0.019999998, -0.3)
+ball_start_trail = NodePath("../../Trail/Trail Straight8")
 
-[node name="Guilliotine3" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=2038913746 instance=ExtResource("9_sybxt")]
+[node name="Guilliotine3" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=2038913746 node_paths=PackedStringArray("ball_start_trail") instance=ExtResource("9_sybxt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.019999998, 0.3)
+ball_start_trail = NodePath("../../Trail/Trail Straight31")
 
-[node name="Guilliotine4" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=673292338 instance=ExtResource("9_sybxt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.019999998, 1.1)
+[node name="Guilliotine4" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=673292338 node_paths=PackedStringArray("ball_start_trail") instance=ExtResource("9_sybxt")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.7, 0.019999998, 1.1)
+ball_start_trail = NodePath("../../Trail/Trail Straight34")
 
-[node name="Guilliotine2" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=995285429 instance=ExtResource("9_sybxt")]
+[node name="Guilliotine2" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=995285429 node_paths=PackedStringArray("ball_start_trail") instance=ExtResource("9_sybxt")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.1, 0.019999998, -0.40000004)
+ball_start_trail = NodePath("../../Trail/Trail Straight24")
 
 [node name="Fences" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1603862713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
@@ -420,10 +425,10 @@ mesh = ExtResource("11_bml2k")
 shape = SubResource("ConvexPolygonShape3D_f5pnt")
 
 [node name="FrenchFries" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1769683853 instance=ExtResource("15_f5mbj")]
-transform = Transform3D(-4.29712e-09, -0.01832496, -0.09830665, -8.010094e-10, 0.09830665, -0.01832496, 0.1, 2.3798904e-17, -4.3711386e-09, -0.36419982, 0.025, 0.49700004)
+transform = Transform3D(-4.29712e-09, -0.01832496, -0.09830665, -8.010094e-10, 0.09830665, -0.01832496, 0.1, 2.3798904e-17, -4.3711386e-09, -0.39062667, 0.025, 0.4917851)
 
 [node name="FrenchFries3" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=126817402 instance=ExtResource("15_f5mbj")]
-transform = Transform3D(-4.1020978e-09, -0.034541365, -0.093845055, -1.5098511e-09, 0.093845055, -0.034541365, 0.1, 0, -4.371139e-09, 0.026999991, 0.025, 0.87700003)
+transform = Transform3D(-4.1881827e-09, -0.028628487, -0.09581445, -1.2513913e-09, 0.09581445, -0.028628487, 0.1, -2.5053885e-16, -4.371139e-09, 0.009135079, 0.03450998, 0.920674)
 
 [node name="FrenchFries2" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=779113246 instance=ExtResource("15_f5mbj")]
 transform = Transform3D(-0.1, 0, 8.742278e-09, -2.5952653e-09, 0.09549199, -0.029686375, -8.348175e-09, -0.029686375, -0.09549199, -0.293, 0.025, 0.83077633)
@@ -461,8 +466,14 @@ mesh = ExtResource("20_2dd0s")
 [node name="Trail" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=28680394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 
-[node name="Trail Straight" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=675815188 instance=ExtResource("7_lic63")]
+[node name="Trail Start" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=996496516 node_paths=PackedStringArray("next_trail") instance=ExtResource("22_cvr3k")]
+transform = Transform3D(1.3113416e-07, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, -1.3113416e-07, -5.7320566e-15, 0.5004103, 0.028995825, -1.1021024)
+next_trail = NodePath("../Trail Straight")
+
+[node name="Trail Straight" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=675815188 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("7_lic63")]
 transform = Transform3D(-0.9988258, -0.048446648, -2.1176703e-09, 0, -4.371139e-08, 1, -0.048446648, 0.9988258, 4.3660062e-08, 0.30278993, 0.025674103, -1.1000198)
+previous_trail = NodePath("../Trail Start")
+next_trail = NodePath("../Trail Turn Left")
 
 [node name="Trail Turn Left" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1212288126 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("8_lic63")]
 transform = Transform3D(-1.07284414e-07, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 1.07284414e-07, 4.6895505e-15, 0.104143575, 0.025674103, -1.0961605)
@@ -949,9 +960,14 @@ transform = Transform3D(-0.9996489, 0.026496606, 1.1582335e-09, 6.37434e-16, -4.
 previous_trail = NodePath("../Trail Turn Left38")
 next_trail = NodePath("../Trail Straight37")
 
-[node name="Trail Straight37" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=512207914 node_paths=PackedStringArray("previous_trail") instance=ExtResource("7_lic63")]
+[node name="Trail Straight37" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=512207914 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("7_lic63")]
 transform = Transform3D(-0.9996489, 0.026496606, 1.1582335e-09, 6.37434e-16, -4.3711385e-08, 1, 0.026496606, 0.9996489, 4.369604e-08, 0.6975779, 0.025752155, 0.5064429)
 previous_trail = NodePath("../Trail Straight36")
+next_trail = NodePath("../Trail End")
+
+[node name="Trail End" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=2095502871 node_paths=PackedStringArray("previous_trail") instance=ExtResource("22_cvr3k")]
+transform = Transform3D(-0.03408544, -0.999419, -4.3685986e-08, 1.109564e-16, -4.371139e-08, 1, -0.999419, 0.03408544, 1.4899225e-09, 0.5497709, 0.028995825, 0.5244329)
+previous_trail = NodePath("../Trail Straight37")
 
 [node name="Croissant" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="2" unique_id=1703939359]
 transform = Transform3D(-0.6427876, 0, -0.7660443, 0, 1, 0, 0.7660443, 0, -0.6427876, -1.02, 0.04, -0.36)

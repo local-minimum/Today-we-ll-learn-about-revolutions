@@ -1,10 +1,20 @@
 extends CSGShape3D
 class_name BoardSurface
 
-@export var start_point: Node3D
+@export var start_point: Node3D:
+    get():
+        if allow_checkpoints && checkpoint:
+            if !checkpoint.ball_start_trail.can_trigger_line():
+                checkpoint.ball_start_trail.force_trigger_line()
+
+            return checkpoint.checkpoint_spawn
+        return start_point
+
+@export var allow_checkpoints: bool = true
 @export var _board_collision_shape: CollisionShape3D
 @export var _movable_holes: Array[MovableHole]
 @export var _limits: Rect2 = Rect2(Vector2(-4.5, -4.5), Vector2(9.0, 9.0))
+@export var checkpoint: Checkpoint
 
 func _ready() -> void:
     if _board_collision_shape:
@@ -31,3 +41,15 @@ func clamp_board_feature(feature: Node3D) -> void:
         feature.position.z = _limits.position.y
     elif feature.position.z > _limits.end.y:
         feature.position.z = _limits.end.y
+
+
+static func get_board_parent(node: Node) -> BoardSurface:
+    if node is BoardSurface:
+        return node
+
+    while node:
+        node = node.get_parent()
+        if node is BoardSurface:
+            return node
+
+    return null
