@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dlcl07faiyvu8"]
+
+[ext_resource type="Shader" uid="uid://codpsst4oh3d0" path="res://shaders/base_pbr_shader.gdshader" id="1_wrs3c"]
+[ext_resource type="Texture2D" uid="uid://b4jurh0djk6sy" path="res://levels/common/cone/cone_BaseColor.png" id="2_tlyai"]
+[ext_resource type="Texture2D" uid="uid://67d4qy1sqeoy" path="res://levels/common/cone/cone_Normal.png" id="3_2dyb2"]
+[ext_resource type="Texture2D" uid="uid://o328u8s0yjhe" path="res://levels/common/cone/cone_OcclusionRoughnessMetallic.png" id="4_qiq5x"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wrs3c")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("2_tlyai")
+shader_parameter/texture_normal = ExtResource("3_2dyb2")
+shader_parameter/texture_orm = ExtResource("4_qiq5x")
+shader_parameter/normal_scale = 1.0
