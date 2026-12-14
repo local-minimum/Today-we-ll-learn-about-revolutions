@@ -3,7 +3,7 @@
 [sub_resource type="CylinderMesh" id="CylinderMesh_7nxqc"]
 top_radius = 0.1
 bottom_radius = 0.09
-height = 0.1
+height = 0.2
 radial_segments = 16
 rings = 0
 

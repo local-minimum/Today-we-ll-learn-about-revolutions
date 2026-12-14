@@ -139,7 +139,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 shape = SubResource("BoxShape3D_ujget")
 
 [node name="Board Surface" type="CSGBox3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="1" unique_id=147474440 node_paths=PackedStringArray("start_point", "_board_collision_shape")]
-size = Vector3(2.5, 0.05, 2.5)
+size = Vector3(2.5, 0.1, 2.5)
 material = SubResource("StandardMaterial3D_cgb6x")
 script = ExtResource("4_krpaj")
 start_point = NodePath("Ball Spawn")
@@ -162,6 +162,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7987525, 5.9604645e-08, -0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 
 [node name="Decorations" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1977496364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 
 [node name="Basic Fence 2-long" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1730554742 instance=ExtResource("13_m8sdj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.04, 0.10000001)
@@ -173,6 +174,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.04, 0)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.2, 0.04, -0.32)
 
 [node name="Trail" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=28680394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 
 [node name="Trail Straight" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1926059346 node_paths=PackedStringArray("next_trail", "area")]
 transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -0.59721005, 0.025674105, 0.3999802)
