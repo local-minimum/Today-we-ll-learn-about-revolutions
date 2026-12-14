@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dyhjb8775hjdb"]
+
+[ext_resource type="Shader" uid="uid://codpsst4oh3d0" path="res://shaders/base_pbr_shader.gdshader" id="1_etbs0"]
+[ext_resource type="Texture2D" uid="uid://7on5ry85n777" path="res://levels/69/props/earth_moon/moon_BaseColor.png" id="2_iimyt"]
+[ext_resource type="Texture2D" uid="uid://c22yhr12g5tus" path="res://levels/69/props/earth_moon/moon_Normal.png" id="3_gmte3"]
+[ext_resource type="Texture2D" uid="uid://cl0oacbmeulo0" path="res://levels/69/props/earth_moon/moon_OcclusionRoughnessMetallic.png" id="4_t7wcw"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_etbs0")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("2_iimyt")
+shader_parameter/texture_normal = ExtResource("3_gmte3")
+shader_parameter/texture_orm = ExtResource("4_t7wcw")
+shader_parameter/normal_scale = 1.0
