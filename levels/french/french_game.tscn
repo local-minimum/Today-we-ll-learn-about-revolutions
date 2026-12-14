@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://d1hv4n48fx0nw" path="res://levels/primitives/hole_shape.tscn" id="4_8152e"]
 [ext_resource type="Script" uid="uid://cjyirhnarwsbp" path="res://levels/conveyor_zone.gd" id="4_ahwro"]
 [ext_resource type="Script" uid="uid://b6j8lonut0jyr" path="res://levels/stuck_detector.gd" id="5_80jft"]
-[ext_resource type="PackedScene" uid="uid://ce1eydcnpwhf3" path="res://levels/french/guilliotine.blend" id="5_yfjvu"]
 [ext_resource type="ArrayMesh" uid="uid://bulljpjbex3tg" path="res://levels/french/props/cheese/cheese.obj" id="6_gmmj5"]
 [ext_resource type="Material" uid="uid://dxhpu6j0vkdti" path="res://levels/french/props/cheese/cheese_mat.tres" id="6_sybxt"]
 [ext_resource type="PackedScene" uid="uid://dml8ywnvxlk0t" path="res://levels/french/props/bastille/bastille.tscn" id="6_w6xor"]
@@ -19,9 +18,11 @@
 [ext_resource type="Script" uid="uid://lhlkd4am4k76" path="res://levels/respawn_area.gd" id="8_nnr8u"]
 [ext_resource type="PackedScene" uid="uid://b6m3cn7mopm0c" path="res://levels/primitives/trail_turn_right.tscn" id="9_0qvy2"]
 [ext_resource type="PackedScene" uid="uid://cmg6w0no33bvx" path="res://levels/primitives/basic_fence_3_long.tscn" id="9_f5pnt"]
+[ext_resource type="PackedScene" uid="uid://6tx07p5n1ns8" path="res://levels/french/props/guilliotine/guilliotine.tscn" id="9_sybxt"]
 [ext_resource type="Material" uid="uid://qeoj560dkef7" path="res://levels/french/props/wine/wine_mat.tres" id="10_f5pnt"]
 [ext_resource type="ArrayMesh" uid="uid://cha02qd8poei1" path="res://levels/french/props/wine/wine.obj" id="11_bml2k"]
 [ext_resource type="ArrayMesh" uid="uid://dbf0axjsbmvai" path="res://levels/french/props/croissant/croissant.obj" id="15_bml2k"]
+[ext_resource type="PackedScene" uid="uid://d24gdk1mu2kqi" path="res://levels/french/props/fries/french_fries.tscn" id="15_f5mbj"]
 [ext_resource type="Material" uid="uid://bbiuk0g5mfohh" path="res://levels/french/props/common/bread_mat.tres" id="15_o3xis"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ujget"]
@@ -50,9 +51,6 @@ data = PackedVector3Array(-1.25, -0.025, 1.25, -1.25, -0.025, -1.25, -1.25, 0.02
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gmmj5"]
 points = PackedVector3Array(-0.02216047, -0.0017960314, -0.14087228, 0.09449102, 0.02001364, -0.08908204, 0.0040656673, 0.020018326, 0.09176867, -0.09408889, 0.0201, -0.09666394, -0.003198668, -0.0017960314, 0.10177228, 0.1029754, -0.0017960314, -0.09536455, -0.10179603, -0.0017960314, -0.09536455, 0.021627307, 0.0201, -0.13173968, 0.053666692, -0.0017960314, -0.13327183, -0.0029134976, 0.0201, 0.09263968, -0.059020005, 0.0201, -0.12121915, 0.004378035, -0.0017960314, 0.10177228, -0.08283423, -0.0017960314, -0.11811842, 0.09174654, 0.0201, -0.1001781, -0.09408889, 0.0201, -0.08965757, -0.02044794, 0.0201, -0.13173968, 0.099167004, -0.0017960314, -0.10674149, 0.070708916, 0.0201, -0.114190824, 0.023339838, -0.0017960314, -0.14087228, -0.06387243, -0.0017960314, -0.12949535, 0.03916175, 0.0201, -0.12822552, -0.10179603, -0.0017960314, -0.10294126, -0.041122273, -0.0017960314, -0.13707206, -0.08706399, 0.0201, -0.1036703, 0.07641685, -0.0017960314, -0.121894896, 0.09526826, 0.0201, -0.09666394, -0.037982382, 0.0201, -0.12822552, 0.04967129, 0.0201, -0.12471135, 0.04230164, -0.0017960314, -0.13707206, 0.1029754, -0.0017960314, -0.10294126, -0.094199285, -0.0017960314, -0.110517964, -0.07655445, 0.0201, -0.110698625)
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_o3xis"]
-data = PackedVector3Array(-0.0053, 0.39999998, -0.099999994, 0.0053, 0, -0.099999994, 0.0053, 0.39999998, -0.099999994, -0.0053, 0.39999998, -0.099999994, -0.0053, 0, -0.099999994, 0.0053, 0, -0.099999994, -0.0053, 0.39999998, -0.0893, 0.0053, 0.39999998, -0.099999994, 0.0053, 0.39999998, -0.0893, -0.0053, 0.39999998, -0.0893, -0.0053, 0.39999998, -0.099999994, 0.0053, 0.39999998, -0.099999994, -0.0053, 0.39999998, 0.0893, -0.0053, 0.39999998, -0.0893, 0.0053, 0.39999998, -0.0893, -0.0053, 0.39999998, 0.0893, 0.0053, 0.39999998, -0.0893, 0.0053, 0.39999998, 0.0893, 0.0053, 0.39999998, 0.0893, -0.0053, 0.39999998, 0.099999994, -0.0053, 0.39999998, 0.0893, 0.0053, 0.39999998, 0.0893, 0.0053, 0.39999998, 0.099999994, -0.0053, 0.39999998, 0.099999994, 0.0053, 0.39999998, 0.099999994, -0.0053, 0, 0.099999994, -0.0053, 0.39999998, 0.099999994, 0.0053, 0.39999998, 0.099999994, 0.0053, 0, 0.099999994, -0.0053, 0, 0.099999994, 0.0053, 0, -0.099999994, 0.0053, 0.39999998, -0.0893, 0.0053, 0.39999998, -0.099999994, 0.0053, 0.39999998, -0.0893, 0.0053, 0, -0.099999994, 0.0053, 0.3797, -0.0893, 0.0053, 0.3797, -0.0893, 0.0053, 0, -0.099999994, 0.0053, 0, -0.0893, 0.0053, 0.39999998, 0.0893, 0.0053, 0.39999998, -0.0893, 0.0053, 0.3797, -0.0893, 0.0053, 0.39999998, 0.0893, 0.0053, 0.3797, -0.0893, 0.0053, 0.3797, 0.0893, 0.0053, 0.3797, 0.0893, 0.0053, 0.39999998, 0.099999994, 0.0053, 0.39999998, 0.0893, 0.0053, 0.39999998, 0.099999994, 0.0053, 0, 0.0893, 0.0053, 0, 0.099999994, 0.0053, 0.3797, 0.0893, 0.0053, 0, 0.0893, 0.0053, 0.39999998, 0.099999994, -0.0053, 0, 0.099999994, -0.0053, 0.39999998, 0.0893, -0.0053, 0.39999998, 0.099999994, -0.0053, 0.39999998, 0.0893, -0.0053, 0, 0.099999994, -0.0053, 0.3797, 0.0893, -0.0053, 0.3797, 0.0893, -0.0053, 0, 0.099999994, -0.0053, 0, 0.0893, -0.0053, 0.3797, 0.0893, -0.0053, 0.39999998, -0.0893, -0.0053, 0.39999998, 0.0893, -0.0053, 0.3797, 0.0893, -0.0053, 0.3797, -0.0893, -0.0053, 0.39999998, -0.0893, -0.0053, 0.3797, -0.0893, -0.0053, 0.39999998, -0.099999994, -0.0053, 0.39999998, -0.0893, -0.0053, 0.3797, -0.0893, -0.0053, 0, -0.0893, -0.0053, 0.39999998, -0.099999994, -0.0053, 0.39999998, -0.099999994, -0.0053, 0, -0.0893, -0.0053, 0, -0.099999994, 0.0053, 0.3797, 0.0893, -0.0053, 0.3797, -0.0893, -0.0053, 0.3797, 0.0893, 0.0053, 0.3797, 0.0893, 0.0053, 0.3797, -0.0893, -0.0053, 0.3797, -0.0893, -0.0053, 0, -0.0893, 0.0053, 0.3797, -0.0893, 0.0053, 0, -0.0893, -0.0053, 0, -0.0893, -0.0053, 0.3797, -0.0893, 0.0053, 0.3797, -0.0893, 0.0053, 0, 0.0893, -0.0053, 0.3797, 0.0893, -0.0053, 0, 0.0893, 0.0053, 0, 0.0893, 0.0053, 0.3797, 0.0893, -0.0053, 0.3797, 0.0893, -0.0053, 0, -0.099999994, 0.0053, 0, -0.0893, 0.0053, 0, -0.099999994, -0.0053, 0, -0.099999994, -0.0053, 0, -0.0893, 0.0053, 0, -0.0893, -0.0053, 0, 0.099999994, 0.0053, 0, 0.0893, -0.0053, 0, 0.0893, -0.0053, 0, 0.099999994, 0.0053, 0, 0.099999994, 0.0053, 0, 0.0893)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_f5pnt"]
 points = PackedVector3Array(0.09301699, 0.53785676, 0.018814366, -0.10716426, -0.007164359, -0.049834557, -0.10716426, -0.007164359, 0.050434582, -0.03550739, 0.9098643, -0.02118022, 0.050434582, -0.007164359, -0.10716426, 0.036086377, -0.007164359, 0.10776429, -0.030465575, 0.52515846, 0.09263292, 0.018901791, 0.5382653, -0.09285478, 0.10776429, -0.007164359, -0.03550739, 0.036086377, 0.9098643, 0.021759206, -0.092856586, 0.53826696, 0.018902153, -0.041868802, 0.51160026, -0.09008954, 0.078747295, 0.53582114, -0.05400692, 0.054424804, 0.5355653, 0.078509726, 0.09341609, -0.007164359, 0.06474071, -0.049834557, -0.007164359, -0.10716426, 0.021759206, 0.9098643, -0.03550739, -0.02118022, 0.9098643, 0.036086377, -0.09008954, 0.51160026, -0.041868802, -0.03550739, -0.007164359, 0.10776429, -0.078207545, 0.53588605, 0.054630928, 0.018814366, 0.53785676, 0.09301699, 0.09259925, 0.5251316, -0.030454354, 0.10776429, -0.007164359, 0.036086377, -0.064161725, -0.007164359, 0.09341609, 0.04235449, 0.5114369, -0.08984445, 0.07851004, 0.5355657, 0.054425023, 0.09341609, -0.007164359, -0.064161725, -0.02118022, 0.9098643, -0.03550739, 0.021759206, 0.9098643, 0.036086377, -0.03550739, 0.9098643, 0.021759206, 0.036086377, 0.9098643, -0.02118022)
@@ -175,8 +173,35 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10124746, 5.9604645e-08, -0
 [node name="HoleShape7" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=2011967167 instance=ExtResource("4_8152e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0987525, 5.9604645e-08, 0.30453673)
 
+[node name="HoleShape15" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=600752266 instance=ExtResource("4_8152e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6987525, 5.9604645e-08, 0.50453675)
+
+[node name="HoleShape14" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1936155158 instance=ExtResource("4_8152e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49875247, 5.9604645e-08, 0.9045367)
+
+[node name="HoleShape16" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1123085813 instance=ExtResource("4_8152e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09875247, 5.9604645e-08, 1.1045368)
+
+[node name="HoleShape17" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1478362113 instance=ExtResource("4_8152e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09875247, 5.9604645e-08, 1.1045368)
+
+[node name="HoleShape19" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=604077033 instance=ExtResource("4_8152e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1012475, 5.9604645e-08, 1.1045368)
+
+[node name="HoleShape20" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1418476341 instance=ExtResource("4_8152e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1012475, 5.9604645e-08, 0.30453676)
+
+[node name="HoleShape21" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1163196495 instance=ExtResource("4_8152e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.90124756, 5.9604645e-08, 0.7045368)
+
 [node name="HoleShape8" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=923862476 instance=ExtResource("4_8152e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2987525, 5.9604645e-08, 0.30453673)
+
+[node name="HoleShape13" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1013080473 instance=ExtResource("4_8152e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5012475, 5.9604645e-08, 0.30453673)
+
+[node name="HoleShape18" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=63823939 instance=ExtResource("4_8152e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30124754, 5.9604645e-08, 0.70453674)
 
 [node name="HoleShape6" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=722037904 instance=ExtResource("4_8152e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6987525, 5.9604645e-08, -0.29546326)
@@ -213,29 +238,50 @@ mesh = ExtResource("6_gmmj5")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Cheese2/StaticBody3D" unique_id=1855398290]
 shape = SubResource("ConvexPolygonShape3D_gmmj5")
 
-[node name="Cheese3" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1736398975]
-transform = Transform3D(0.7071068, 0, 0.7071068, 0, 1.0000002, 0, -0.7071067, 0, 0.7071069, 0.25585836, 0.067757234, -0.09444789)
+[node name="Cheese3" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Cheese2" unique_id=1736398975]
+transform = Transform3D(0.8660252, 0, -0.50000006, 0, 1, 0, 0.5, 0, 0.8660254, -0.054166183, 0.020487215, -0.047602773)
 material_override = ExtResource("6_sybxt")
 mesh = ExtResource("6_gmmj5")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Cheese3" unique_id=1208935833]
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Cheese2/Cheese3" unique_id=1208935833]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Cheese3/StaticBody3D" unique_id=845642435]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Cheese2/Cheese3/StaticBody3D" unique_id=845642435]
+shape = SubResource("ConvexPolygonShape3D_gmmj5")
+
+[node name="Cheese3" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=213122540]
+transform = Transform3D(0.89670503, 0, 0.44262874, 0, 1.0000002, 0, -0.44262868, 0, 0.8967051, -0.66414165, 0.027757233, 0.72555214)
+material_override = ExtResource("6_sybxt")
+mesh = ExtResource("6_gmmj5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Cheese3" unique_id=101164523]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Cheese3/StaticBody3D" unique_id=1929085950]
+shape = SubResource("ConvexPolygonShape3D_gmmj5")
+
+[node name="Cheese3" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Cheese3" unique_id=1669081036]
+transform = Transform3D(-0.60212016, 0, 0.7984053, 0, 0.99999917, 0, -0.79840505, 0, -0.6021199, -0.012505174, 0.020910371, -0.027038395)
+material_override = ExtResource("6_sybxt")
+mesh = ExtResource("6_gmmj5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Cheese3/Cheese3" unique_id=1993639437]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Cheese3/Cheese3/StaticBody3D" unique_id=583156715]
 shape = SubResource("ConvexPolygonShape3D_gmmj5")
 
 [node name="Bastille" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=274689183 instance=ExtResource("6_w6xor")]
 transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, 0.08023968, -2.4214387e-08, 0.2504152)
 
-[node name="guilliotine" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1293941604 instance=ExtResource("5_yfjvu")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.019999998, 0)
+[node name="Guilliotine" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=573462014 instance=ExtResource("9_sybxt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.5, 0.019999998, -0.3)
 
-[node name="Guilliotine Frame" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/guilliotine" index="0" unique_id=619699247]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, -0.5)
+[node name="Guilliotine3" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=2038913746 instance=ExtResource("9_sybxt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.019999998, 0.3)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/guilliotine/Guilliotine Frame" index="1" unique_id=1778004653]
+[node name="Guilliotine4" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=673292338 instance=ExtResource("9_sybxt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.019999998, 1.1)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/guilliotine/Guilliotine Frame/StaticBody3D" unique_id=1923875747]
-shape = SubResource("ConcavePolygonShape3D_o3xis")
+[node name="Guilliotine2" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=995285429 instance=ExtResource("9_sybxt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.1, 0.019999998, -0.40000004)
 
 [node name="Fences" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1603862713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
@@ -261,8 +307,26 @@ transform = Transform3D(1.757127e-08, -0.0054013967, 0.99998546, 0.0049062963, 0
 [node name="Basic Fence 1-long8" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Fences" unique_id=1127070776 instance=ExtResource("7_mgegy")]
 transform = Transform3D(1.757127e-08, -0.0054013967, 0.99998546, 0.0049062963, 0.9999734, 0.0054013315, -0.99998796, 0.0049062246, 2.6518423e-05, 0.70000005, 0, -0.40000004)
 
+[node name="Basic Fence 1-long14" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Fences" unique_id=268659356 instance=ExtResource("7_mgegy")]
+transform = Transform3D(1.757127e-08, -0.0054013967, 0.99998546, 0.0049062963, 0.9999734, 0.0054013315, -0.99998796, 0.0049062246, 2.6518423e-05, 0.90000004, 0, 0.8)
+
+[node name="Basic Fence 1-long11" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Fences" unique_id=793543414 instance=ExtResource("7_mgegy")]
+transform = Transform3D(1.757127e-08, -0.0054013967, 0.99998546, 0.0049062963, 0.9999734, 0.0054013315, -0.99998796, 0.0049062246, 2.6518423e-05, -0.9, 0, 0.59999996)
+
 [node name="Basic Fence 1-long6" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Fences" unique_id=1921248134 instance=ExtResource("7_mgegy")]
 transform = Transform3D(-0.9999879, 0.004906224, 2.647471e-05, 0.0049062953, 0.99997336, 0.005401331, 2.6138203e-08, 0.005401396, -0.9999854, 0.20000008, 0, 0.29999998)
+
+[node name="Basic Fence 1-long12" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Fences" unique_id=1006670627 instance=ExtResource("7_mgegy")]
+transform = Transform3D(-0.9999879, 0.004906224, 2.647471e-05, 0.0049062953, 0.99997336, 0.005401331, 2.6138203e-08, 0.005401396, -0.9999854, 0.4000001, 0, 1.1)
+
+[node name="Basic Fence 1-long13" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Fences" unique_id=529100759 instance=ExtResource("7_mgegy")]
+transform = Transform3D(-0.9999879, 0.004906224, 2.647471e-05, 0.0049062953, 0.99997336, 0.005401331, 2.6138203e-08, 0.005401396, -0.9999854, 0.4000001, 0, 1.1)
+
+[node name="Basic Fence 1-long10" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Fences" unique_id=11597844 instance=ExtResource("7_mgegy")]
+transform = Transform3D(-0.9999879, 0.004906224, 2.647471e-05, 0.0049062953, 0.99997336, 0.005401331, 2.6138203e-08, 0.005401396, -0.9999854, -0.19999993, 0, 0.7)
+
+[node name="Basic Fence 1-long9" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Fences" unique_id=99285451 instance=ExtResource("7_mgegy")]
+transform = Transform3D(-0.9999879, 0.004906224, 2.647471e-05, 0.0049062953, 0.99997336, 0.005401331, 2.6138203e-08, 0.005401396, -0.9999854, 0.4000001, 0, 0.5)
 
 [node name="Basic Fence 2-long" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Fences" unique_id=1730554742 instance=ExtResource("8_0qa2q")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.4, 0, -1)
@@ -279,6 +343,9 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.8,
 [node name="Basic Fence 2-long4" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Fences" unique_id=834929128 instance=ExtResource("8_0qa2q")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0.40000004)
 
+[node name="Basic Fence 2-long6" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Fences" unique_id=1824504207 instance=ExtResource("8_0qa2q")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.2, 0, 0.8000001)
+
 [node name="Basic Fence 3-long" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Fences" unique_id=704752977 instance=ExtResource("9_f5pnt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, -0.9)
 
@@ -293,6 +360,9 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.7
 
 [node name="Basic Fence 3-long4" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Fences" unique_id=713570779 instance=ExtResource("9_f5pnt")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.7, 0, 0.2)
+
+[node name="Basic Fence 3-long6" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Fences" unique_id=328458016 instance=ExtResource("9_f5pnt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.100000024, 0, 0.6)
 
 [node name="Wine" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=2052485921]
 transform = Transform3D(-0.7522426, 0, -0.6588862, 0, 1, 0, 0.6588862, 0, -0.7522426, -0.5, 0.034999996, -0.7)
@@ -314,6 +384,15 @@ mesh = ExtResource("11_bml2k")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Wine2/StaticBody3D" unique_id=1562080573]
 shape = SubResource("ConvexPolygonShape3D_f5pnt")
 
+[node name="FrenchFries" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1769683853 instance=ExtResource("15_f5mbj")]
+transform = Transform3D(-4.371139e-09, 0, -0.1, 0, 0.1, 0, 0.1, 0, -4.371139e-09, -0.393, 0.025, 0.49700004)
+
+[node name="FrenchFries3" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=126817402 instance=ExtResource("15_f5mbj")]
+transform = Transform3D(-4.371139e-09, 0, -0.1, 0, 0.1, 0, 0.1, 0, -4.371139e-09, 0.026999991, 0.025, 0.87700003)
+
+[node name="FrenchFries2" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=779113246 instance=ExtResource("15_f5mbj")]
+transform = Transform3D(-0.1, 0, 8.742278e-09, 0, 0.1, 0, -8.742278e-09, 0, -0.1, -0.293, 0.025, 0.79700005)
+
 [node name="Trail" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=28680394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 
@@ -334,6 +413,46 @@ mesh = ExtResource("15_bml2k")
 [node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant" unique_id=372268254]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant/StaticBody3D" unique_id=1371652183]
+shape = SubResource("ConcavePolygonShape3D_w6xor")
+
+[node name="Croissant2" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="3" unique_id=1678846789]
+transform = Transform3D(0.5735763, 0, -0.819152, 0, 1, 0, 0.819152, 0, 0.5735763, 0.7800001, 0.04, 0.24000001)
+material_override = ExtResource("15_o3xis")
+mesh = ExtResource("15_bml2k")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant2" unique_id=2021946560]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant2/StaticBody3D" unique_id=715127236]
+shape = SubResource("ConcavePolygonShape3D_w6xor")
+
+[node name="Croissant5" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="4" unique_id=950081752]
+transform = Transform3D(0.6427876, 0, 0.7660442, 0, 1, 0, -0.7660442, 0, 0.6427876, 0.6400001, 0.04, 0.76)
+material_override = ExtResource("15_o3xis")
+mesh = ExtResource("15_bml2k")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant5" unique_id=1458769230]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant5/StaticBody3D" unique_id=577691058]
+shape = SubResource("ConcavePolygonShape3D_w6xor")
+
+[node name="Croissant4" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="5" unique_id=1202445951]
+transform = Transform3D(-0.81915194, 0, -0.57357615, 0, 1, 0, 0.57357615, 0, -0.81915194, -1.02, 0.04, 1.0400001)
+material_override = ExtResource("15_o3xis")
+mesh = ExtResource("15_bml2k")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant4" unique_id=26506088]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant4/StaticBody3D" unique_id=1661712796]
+shape = SubResource("ConcavePolygonShape3D_w6xor")
+
+[node name="Croissant3" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="6" unique_id=1182661143]
+transform = Transform3D(0.5735763, 0, -0.819152, 0, 1, 0, 0.819152, 0, 0.5735763, 0.7800001, 0.04, 0.24000001)
+material_override = ExtResource("15_o3xis")
+mesh = ExtResource("15_bml2k")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant3" unique_id=1831092688]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant3/StaticBody3D" unique_id=683222587]
 shape = SubResource("ConcavePolygonShape3D_w6xor")
 
 [node name="Outer Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame" index="1" unique_id=1738686774]
@@ -470,4 +589,3 @@ tray = NodePath("../game_box/Box/Pickup Tray Area")
 shape = SubResource("BoxShape3D_yh5nt")
 
 [editable path="game_box"]
-[editable path="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/guilliotine"]
