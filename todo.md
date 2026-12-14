@@ -1,9 +1,9 @@
-- [ ] Faster ball return
-- [ ] Checkpoint script
+- [x] Faster ball return
+- [x] Checkpoint script
 
 # France
 - [ ] Guilliotine actions
-  - [ ] As checkpoints
+  - [x] As checkpoints
   - [ ] As dangers
 - [ ] Break through the guarding baugettes in front of the bastille
 - [ ] Appearing fries

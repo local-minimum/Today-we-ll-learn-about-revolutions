@@ -2,6 +2,7 @@ extends Area3D
 
 @export var stuck_time: int = 1000
 @export var tray: PickupArea
+@export var insta_teleport: Node3D
 
 var _bodies: Dictionary[RigidBody3D, int]
 
@@ -15,6 +16,13 @@ func _handle_body_entered(body: Node3D) -> void:
         set_process(true)
     if body is RigidBody3D && !_bodies.has(body):
         _bodies[body as RigidBody3D] = Time.get_ticks_msec()
+        if insta_teleport:
+            _teleport.call_deferred(body)
+
+func _teleport(body: RigidBody3D) -> void:
+    body.linear_velocity = Vector3.ZERO
+    body.angular_velocity = Vector3.ZERO
+    body.global_position = insta_teleport.global_position
 
 func _handle_body_exited(body: Node3D) -> void:
     _bodies.erase(body)

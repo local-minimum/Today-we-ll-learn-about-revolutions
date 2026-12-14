@@ -463,6 +463,56 @@ transform = Transform3D(0.33563703, -0.14262839, -0.16433169, -0.08027357, 0.199
 material_override = ExtResource("15_o3xis")
 mesh = ExtResource("20_2dd0s")
 
+[node name="Croissant" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1703939359]
+transform = Transform3D(-0.6427876, 0, -0.7660443, 0, 1, 0, 0.7660443, 0, -0.6427876, -1.02, 0.014999999, -0.36)
+material_override = ExtResource("15_o3xis")
+mesh = ExtResource("15_bml2k")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Croissant" unique_id=1582632460]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Croissant/StaticBody3D" unique_id=250761539]
+shape = SubResource("ConcavePolygonShape3D_w6xor")
+
+[node name="Croissant2" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1678846789]
+transform = Transform3D(0.5735763, 0, -0.819152, 0, 1, 0, 0.819152, 0, 0.5735763, 0.7800001, 0.014999999, 0.24000001)
+material_override = ExtResource("15_o3xis")
+mesh = ExtResource("15_bml2k")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Croissant2" unique_id=2021946560]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Croissant2/StaticBody3D" unique_id=715127236]
+shape = SubResource("ConcavePolygonShape3D_w6xor")
+
+[node name="Croissant5" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=950081752]
+transform = Transform3D(0.6427876, 0, 0.7660442, 0, 1, 0, -0.7660442, 0, 0.6427876, 0.6400001, 0.014999999, 0.76)
+material_override = ExtResource("15_o3xis")
+mesh = ExtResource("15_bml2k")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Croissant5" unique_id=1458769230]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Croissant5/StaticBody3D" unique_id=577691058]
+shape = SubResource("ConcavePolygonShape3D_w6xor")
+
+[node name="Croissant4" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1202445951]
+transform = Transform3D(-0.81915194, 0, -0.57357615, 0, 1, 0, 0.57357615, 0, -0.81915194, -1.02, 0.014999999, 1.0400001)
+material_override = ExtResource("15_o3xis")
+mesh = ExtResource("15_bml2k")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Croissant4" unique_id=26506088]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Croissant4/StaticBody3D" unique_id=1661712796]
+shape = SubResource("ConcavePolygonShape3D_w6xor")
+
+[node name="Croissant3" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1182661143]
+transform = Transform3D(0.5735763, 0, -0.819152, 0, 1, 0, 0.819152, 0, 0.5735763, 0.7800001, 0.014999999, 0.24000001)
+material_override = ExtResource("15_o3xis")
+mesh = ExtResource("15_bml2k")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Croissant3" unique_id=1831092688]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Croissant3/StaticBody3D" unique_id=683222587]
+shape = SubResource("ConcavePolygonShape3D_w6xor")
+
 [node name="Trail" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=28680394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 
@@ -969,56 +1019,6 @@ next_trail = NodePath("../Trail End")
 transform = Transform3D(-0.03408544, -0.999419, -4.3685986e-08, 1.109564e-16, -4.371139e-08, 1, -0.999419, 0.03408544, 1.4899225e-09, 0.5497709, 0.028995825, 0.5244329)
 previous_trail = NodePath("../Trail Straight37")
 
-[node name="Croissant" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="2" unique_id=1703939359]
-transform = Transform3D(-0.6427876, 0, -0.7660443, 0, 1, 0, 0.7660443, 0, -0.6427876, -1.02, 0.04, -0.36)
-material_override = ExtResource("15_o3xis")
-mesh = ExtResource("15_bml2k")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant" unique_id=1582632460]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant/StaticBody3D" unique_id=250761539]
-shape = SubResource("ConcavePolygonShape3D_w6xor")
-
-[node name="Croissant2" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="3" unique_id=1678846789]
-transform = Transform3D(0.5735763, 0, -0.819152, 0, 1, 0, 0.819152, 0, 0.5735763, 0.7800001, 0.04, 0.24000001)
-material_override = ExtResource("15_o3xis")
-mesh = ExtResource("15_bml2k")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant2" unique_id=2021946560]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant2/StaticBody3D" unique_id=715127236]
-shape = SubResource("ConcavePolygonShape3D_w6xor")
-
-[node name="Croissant5" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="4" unique_id=950081752]
-transform = Transform3D(0.6427876, 0, 0.7660442, 0, 1, 0, -0.7660442, 0, 0.6427876, 0.6400001, 0.04, 0.76)
-material_override = ExtResource("15_o3xis")
-mesh = ExtResource("15_bml2k")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant5" unique_id=1458769230]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant5/StaticBody3D" unique_id=577691058]
-shape = SubResource("ConcavePolygonShape3D_w6xor")
-
-[node name="Croissant4" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="5" unique_id=1202445951]
-transform = Transform3D(-0.81915194, 0, -0.57357615, 0, 1, 0, 0.57357615, 0, -0.81915194, -1.02, 0.04, 1.0400001)
-material_override = ExtResource("15_o3xis")
-mesh = ExtResource("15_bml2k")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant4" unique_id=26506088]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant4/StaticBody3D" unique_id=1661712796]
-shape = SubResource("ConcavePolygonShape3D_w6xor")
-
-[node name="Croissant3" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="6" unique_id=1182661143]
-transform = Transform3D(0.5735763, 0, -0.819152, 0, 1, 0, 0.819152, 0, 0.5735763, 0.7800001, 0.04, 0.24000001)
-material_override = ExtResource("15_o3xis")
-mesh = ExtResource("15_bml2k")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant3" unique_id=1831092688]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Croissant3/StaticBody3D" unique_id=683222587]
-shape = SubResource("ConcavePolygonShape3D_w6xor")
-
 [node name="Outer Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame" index="1" unique_id=1738686774]
 
 [node name="OuterFrame West" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Outer Frame Body" unique_id=2104036508]
@@ -1113,7 +1113,7 @@ _force = 100.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.034936547)
 shape = SubResource("BoxShape3D_7itv5")
 
-[node name="Stuck Detector" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="5" unique_id=96902442 node_paths=PackedStringArray("tray")]
+[node name="Stuck Detector" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="5" unique_id=96902442 node_paths=PackedStringArray("tray", "insta_teleport")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5595284, 0)
 collision_layer = 0
 collision_mask = 16
@@ -1121,6 +1121,7 @@ monitorable = false
 script = ExtResource("5_80jft")
 stuck_time = 8000
 tray = NodePath("../Pickup Tray Area")
+insta_teleport = NodePath("../Bottom Box Conveyor/Bottom Box Conveyor Col")
 
 [node name="Stuck Detector Collider" type="CollisionShape3D" parent="game_box/Box/Stuck Detector" unique_id=1458140612]
 transform = Transform3D(0.9975811, 0.06951251, 0, -0.06939101, 0.99583745, -0.05909978, -0.0041081747, 0.05895683, 0.9982521, 0, -0.27984697, 0)
