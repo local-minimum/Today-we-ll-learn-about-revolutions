@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b6m3cn7mopm0c"]
+
+[ext_resource type="Texture2D" uid="uid://be0m6f5iw80rs" path="res://levels/primitives/line_turn_inverted.png" id="1_dai2j"]
+[ext_resource type="Script" uid="uid://iv35hags2c0" path="res://levels/ball_trail.gd" id="2_66srg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mgegy"]
+transparency = 1
+albedo_color = Color(0.9372549, 0, 0.21176471, 0.6784314)
+albedo_texture = ExtResource("1_dai2j")
+
+[sub_resource type="QuadMesh" id="QuadMesh_eggwj"]
+material = SubResource("StandardMaterial3D_mgegy")
+size = Vector2(0.2, 0.2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pcdvr"]
+radius = 0.091005996
+
+[node name="Trail Turn Right" type="MeshInstance3D" unique_id=445196458 node_paths=PackedStringArray("area")]
+transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, 0, 0, 0)
+mesh = SubResource("QuadMesh_eggwj")
+script = ExtResource("2_66srg")
+area = NodePath("Trail Area")
+
+[node name="Trail Area" type="Area3D" parent="." unique_id=1489474854]
+transform = Transform3D(1, 0, 0, 0, 1, 8.351872e-23, 0, 8.351872e-23, 1, 0, 0, 0.099999994)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trail Area" unique_id=2042507589]
+shape = SubResource("SphereShape3D_pcdvr")
