@@ -1,0 +1,54 @@
+[gd_scene format=4 uid="uid://dt0trwixn0o21"]
+
+[ext_resource type="Shader" uid="uid://btmi81oc3fxf6" path="res://levels/french/props/flag/flag_shader.gdshader" id="1_s31h8"]
+[ext_resource type="Material" uid="uid://2waocevygnrg" path="res://levels/industrial/props/common/steel_mat.tres" id="2_jsjt8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qx0to"]
+render_priority = 0
+shader = ExtResource("1_s31h8")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jsjt8"]
+material = SubResource("ShaderMaterial_qx0to")
+size = Vector2(0.4, 0.28)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_mdclh"]
+_surfaces = [{
+"aabb": AABB(-0.0175, 0, -0.0175, 0.035, 0.8, 0.035),
+"format": 34896613377,
+"index_count": 84,
+"index_data": PackedByteArray("CQAEAAIABAAKAAIAAgAKAAcAAgAHAAkACgAEAAMACgADAAcACwAEAAkACwABAAQABAABAAMABQALAAkAAQALAAUABQAJAAwADAABAAUACQAHAAwADQABAAwABwADAAgAAAANAAwADgAMAAcAAAAMAA4ACAAOAAcABgANAAAADQAGAAEADgAGAAAABgADAAEACAAPAA4ADwAGAA4AAwAPAAgADwADAAYA"),
+"lods": [0.040134225, PackedByteArray("BQABAAIAAQAEAAIABgABAAUAAgAEAAcAAgAHAAUABAABAAMABgADAAEABAADAAcAAAAGAAUAAwAGAAAAAAAFAAcABwADAAgACAADAAAACAAAAAcA"), 0.1416852, PackedByteArray("AAABAAIAAwABAAAAAgADAAAABAABAAMAAQAEAAIABAADAAIA")],
+"name": "Flagpole",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("/38AAP//AAD//////38AAP9/AAAAAAAAAAD///9/AAD/f///AAAAAP//AAD/fwAA/3//////AAB+JQAAfiUAAAAAAAD/fwAAgNoAAH4lAAB+Jf//fiUAAIDa//9+JQAAgNoAAIDaAACA2v//gNoAAH4lAACA2gAAfiX//4DaAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_p42km"]
+_surfaces = [{
+"aabb": AABB(-0.0175, 0, -0.0175, 0.035, 0.8, 0.035),
+"attribute_data": PackedByteArray("/3//f/+/AAD///9///8AAP8/AAAAAP9/AAAAAP8/joJwff+/jwL/v/+//3//fwAA/z//f/8f/3//P2/9/79v/W/9/7+NlI2U/7+Ogo6C/7//3/9//98AAP+f/3//nwAA/1//f/9fAAD/HwAAjhRw63FrcOtxa42UjhSNlI2UcOtw63DrcOuNlA=="),
+"format": 34896613399,
+"index_count": 84,
+"index_data": PackedByteArray("FAADAAIAFQADABQACgAVABQAAQAVAAoAFgABAAoAFwABABYAAAAXABYACwAXAAAAGAALAAAAGQALABgADAAZABgABAAZAAwADQAEAAwAGgAEAA0ABQAaAA0ABgAaAAUADgAJAAgAGwAJAA4AHAAOAAgABwAIAAkAHQAIAAcAHgAHAAkAHwAgABEADwAgAB8AEwAfABEAIQARACAAEgARACEAEAAhACAA"),
+"lods": [0.040134225, PackedByteArray("CgABAAIAAQADAAIACwABAAoAAAALAAoABAALAAAADAAEAAAADQAEAAwABgAEAA0ABQAGAA0ADgAJAAgABwAIAAkADwAQABEAEgARABAAEwAPABEA"), 0.1416852, PackedByteArray("AAABAAIAAQADAAIABAABAAAABQAEAAAABgAEAAUABwAIAAkA")],
+"material": ExtResource("2_jsjt8"),
+"name": "Flagpole",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 34,
+"vertex_data": PackedByteArray("/38AAP//AID//////3//v/9/AAAAAP///3///wAA//8AAP///3//v/9/AAAAAP///3///wAA////f///AAD/v///////f/+/AAD///9//7///wAA/3//v/9//////wCAAAAAAP9//79+JQAAfiX/3/9///////+//38AAP///z///wAA/3//P34lAAB+Jf8//38AAAAA/z8AAAAA/3//P4DaAAB+Jf/fgNr//34l/9+A2gAAgNr/n4Da//+A2v+ffiUAAIDa/59+Jf//gNr/n34l//9+Jf/ffiX//4Da/7+A2v//gNr/v4Da//9+Jf+/fiX//34l/79+JQAAgNr/P4DaAACA2v8/gNoAAH4l/z//f////38AAP9/////f////3////9/////f///////f////3////9//38AAP9/////f////3///////38AAP9/AAD/fwAA/38AAP9/AAD/f/9/AAD/fwAA/38AAP9/AAD/f////3////9////9/wCA/v/9f/3/AID+//1/AAD/fwAA/38AAP9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_mdclh")
+
+[node name="FrenchFlag" type="Node3D" unique_id=58921674]
+
+[node name="flag" type="MeshInstance3D" parent="." unique_id=614599377]
+transform = Transform3D(1, 0, 0, 0, -4.371138e-08, -0.9999999, 0, 0.9999999, -4.371138e-08, 0.21957919, 0.65835744, 0)
+mesh = SubResource("PlaneMesh_jsjt8")
+
+[node name="Flagpole" type="MeshInstance3D" parent="." unique_id=1931778996]
+mesh = SubResource("ArrayMesh_p42km")
