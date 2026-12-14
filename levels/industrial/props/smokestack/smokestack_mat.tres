@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cflhcmt5bi7aj"]
+
+[ext_resource type="Shader" uid="uid://codpsst4oh3d0" path="res://shaders/base_pbr_shader.gdshader" id="1_wk7i2"]
+[ext_resource type="Texture2D" uid="uid://dgef8in4oupn5" path="res://levels/industrial/props/smokestack/smokestack_brick_baseColor.png" id="2_gnvtk"]
+[ext_resource type="Texture2D" uid="uid://bnpcnagxg0avr" path="res://levels/industrial/props/smokestack/smokestack_brick_normal.png" id="3_37mmv"]
+[ext_resource type="Texture2D" uid="uid://brocrja4wmy8i" path="res://levels/industrial/props/smokestack/smokestack_brick_occlusionRoughnessMetallic.png" id="4_ud445"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wk7i2")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("2_gnvtk")
+shader_parameter/texture_normal = ExtResource("3_37mmv")
+shader_parameter/texture_orm = ExtResource("4_ud445")
+shader_parameter/normal_scale = 1.0
