@@ -44,6 +44,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_mdclh")
 
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jsjt8"]
+points = PackedVector3Array(0.018611109, 0.80269885, -0.014720047, -0.020277778, -0.002777785, -0.009166123, -0.020277778, -0.002777785, 0.0074994545, -0.020277778, 0.80269885, -0.009166123, 0.013053378, 0.80269885, 0.018611109, 0.018611109, -0.002777785, -0.014720047, 0.013053378, -0.002777785, 0.018611109, -0.014720047, 0.80269885, 0.018611109, -0.009166123, 0.80269885, -0.020277778, 0.0074994545, -0.002777785, -0.020277778, -0.014720047, -0.002777785, 0.018611109, -0.009166123, -0.002777785, -0.020277778, -0.020277778, 0.80269885, 0.0074994545, 0.0074994545, 0.80269885, -0.020277778)
+
 [node name="FrenchFlag" type="Node3D" unique_id=58921674]
 
 [node name="flag" type="MeshInstance3D" parent="." unique_id=614599377]
@@ -52,3 +55,8 @@ mesh = SubResource("PlaneMesh_jsjt8")
 
 [node name="Flagpole" type="MeshInstance3D" parent="." unique_id=1931778996]
 mesh = SubResource("ArrayMesh_p42km")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Flagpole" unique_id=1627695877]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Flagpole/StaticBody3D" unique_id=1411418832]
+shape = SubResource("ConvexPolygonShape3D_jsjt8")
