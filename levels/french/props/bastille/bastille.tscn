@@ -35,6 +35,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_g2641")
 
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_laejq"]
+points = PackedVector3Array(-1.4971747, 8.451312, -0.20689772, 0.44424808, 8.600998, -1.5512745, 0.8921788, -0.058303833, 1.1366019, 1.1909941, -0.058303833, -0.9536438, -1.0486593, 9.197868, 1.1366019, -1.198067, -0.058303833, 0.8377866, -0.89925164, -0.058303833, -1.2524592, -1.0486593, 9.497239, -1.2524592, 0.44424808, 9.197868, 1.4357097, 1.1909941, 9.497239, -1.1030515, -0.89925164, -0.058303833, 1.1366019, 1.4898095, 8.600998, 0.3898559, 1.0415865, 9.497239, 1.1366019, 1.1909941, -0.058303833, 0.8377866, 0.8921788, -0.058303833, -1.2524592, -1.4971747, 9.497239, -0.5057131, -0.45132092, 9.197868, -1.5512745, 1.4898095, 9.197868, -0.5057131, -1.4971747, 9.197868, 0.3898559, -0.45132092, 8.600998, 1.4357097, -1.198067, -0.058303833, -0.9536438, -1.198067, 9.497239, 0.9871943, -1.198067, 8.600998, -1.1030515, 1.0415865, 8.600998, -1.2524592, 1.1909941, 8.600998, 0.9871943, 0.1454327, 8.451312, 1.4357097, -0.15250555, 8.451312, -1.5512745, 1.4898095, 8.451312, -0.20689772, -1.4971747, 8.600998, 0.3898559, -1.4971747, 8.600998, -0.5057131, 1.2127562, 0.39543426, 0.482563, 0.5368668, 0.39591894, 1.15852)
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_nty1i"]
 _surfaces = [{
 "aabb": AABB(-1.497952, 0.013134, -5.609436, 2.137459, 9.056005, 6.073086),
@@ -66,82 +69,197 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_nty1i")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_laejq"]
+size = Vector3(2.137459, 9.056005, 6.073086)
+
 [node name="Bastille" type="Node3D" unique_id=274689183]
 
 [node name="BastilleTower1" type="MeshInstance3D" parent="." unique_id=1818890068]
 mesh = SubResource("ArrayMesh_b6i1c")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleTower1" unique_id=1441038925]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleTower1/StaticBody3D" unique_id=872799294]
+shape = SubResource("ConvexPolygonShape3D_laejq")
+
 [node name="BastilleTower6" type="MeshInstance3D" parent="." unique_id=1932485609]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.4168506, 0, 1.2531626)
 mesh = SubResource("ArrayMesh_b6i1c")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleTower6" unique_id=756990261]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleTower6/StaticBody3D" unique_id=931962553]
+shape = SubResource("ConvexPolygonShape3D_laejq")
 
 [node name="BastilleTower2" type="MeshInstance3D" parent="." unique_id=520629483]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.084543)
 mesh = SubResource("ArrayMesh_b6i1c")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleTower2" unique_id=1566422262]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleTower2/StaticBody3D" unique_id=1015543494]
+shape = SubResource("ConvexPolygonShape3D_laejq")
+
 [node name="BastilleWall1" type="MeshInstance3D" parent="." unique_id=1474332039]
 mesh = SubResource("ArrayMesh_e45ud")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleWall1" unique_id=1990528031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42922246, 4.5411363, -2.5728931)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleWall1/StaticBody3D" unique_id=1325785461]
+shape = SubResource("BoxShape3D_laejq")
 
 [node name="BastilleWall2" type="MeshInstance3D" parent="." unique_id=77533972]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.1164217)
 mesh = SubResource("ArrayMesh_e45ud")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleWall2" unique_id=669114233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42922246, 4.5411363, -2.5728931)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleWall2/StaticBody3D" unique_id=1576517922]
+shape = SubResource("BoxShape3D_laejq")
+
 [node name="BastilleWall8" type="MeshInstance3D" parent="." unique_id=904570396]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.472086, 0, -10.116422)
 mesh = SubResource("ArrayMesh_e45ud")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleWall8" unique_id=1155728114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42922246, 4.5411363, -2.5728931)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleWall8/StaticBody3D" unique_id=2031301012]
+shape = SubResource("BoxShape3D_laejq")
 
 [node name="BastilleTower3" type="MeshInstance3D" parent="." unique_id=817578041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
 mesh = SubResource("ArrayMesh_b6i1c")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleTower3" unique_id=2133394066]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleTower3/StaticBody3D" unique_id=179819635]
+shape = SubResource("ConvexPolygonShape3D_laejq")
+
 [node name="BastilleTower7" type="MeshInstance3D" parent="." unique_id=952385482]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.1797905, 0, -10)
 mesh = SubResource("ArrayMesh_b6i1c")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleTower7" unique_id=330653106]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleTower7/StaticBody3D" unique_id=701290520]
+shape = SubResource("ConvexPolygonShape3D_laejq")
 
 [node name="BastilleTower8" type="MeshInstance3D" parent="." unique_id=1112851913]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.1797905, 0, -5.084543)
 mesh = SubResource("ArrayMesh_b6i1c")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleTower8" unique_id=1370199620]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleTower8/StaticBody3D" unique_id=1368750847]
+shape = SubResource("ConvexPolygonShape3D_laejq")
+
 [node name="BastilleTower4" type="MeshInstance3D" parent="." unique_id=1438462460]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -15.084543)
 mesh = SubResource("ArrayMesh_b6i1c")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleTower4" unique_id=1301456458]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleTower4/StaticBody3D" unique_id=518665253]
+shape = SubResource("ConvexPolygonShape3D_laejq")
 
 [node name="BastilleTower5" type="MeshInstance3D" parent="." unique_id=413185723]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.0315447, 0, -16.46882)
 mesh = SubResource("ArrayMesh_b6i1c")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleTower5" unique_id=607848370]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleTower5/StaticBody3D" unique_id=979940638]
+shape = SubResource("ConvexPolygonShape3D_laejq")
+
 [node name="BastilleWall3" type="MeshInstance3D" parent="." unique_id=75200835]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
 mesh = SubResource("ArrayMesh_e45ud")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleWall3" unique_id=962325476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42922246, 4.5411363, -2.5728931)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleWall3/StaticBody3D" unique_id=1228924502]
+shape = SubResource("BoxShape3D_laejq")
 
 [node name="BastilleWall4" type="MeshInstance3D" parent="." unique_id=1634689474]
 transform = Transform3D(0.22848006, 0, 0.9735486, 0, 1, 0, -0.9735486, 0, 0.22848006, 0.030366182, 0, -14.93075)
 mesh = SubResource("ArrayMesh_e45ud")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleWall4" unique_id=786747603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42922246, 4.5411363, -2.5728931)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleWall4/StaticBody3D" unique_id=1972239987]
+shape = SubResource("BoxShape3D_laejq")
+
 [node name="BastilleWall5" type="MeshInstance3D" parent="." unique_id=401204592]
 transform = Transform3D(0.22848006, 0, 0.9735486, 0, 1, 0, -0.9735486, 0, 0.22848006, -2.3002498, 0, -15.478494)
 mesh = SubResource("ArrayMesh_e45ud")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleWall5" unique_id=198699789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42922246, 4.5411363, -2.5728931)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleWall5/StaticBody3D" unique_id=1822777142]
+shape = SubResource("BoxShape3D_laejq")
 
 [node name="BastilleWall9" type="MeshInstance3D" parent="." unique_id=79015373]
 transform = Transform3D(-0.93907475, 0, 0.3437129, 0, 1, 0, -0.3437129, 0, -0.93907475, -7.1255126, 0, -16.620695)
 mesh = SubResource("ArrayMesh_e45ud")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleWall9" unique_id=1262287205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42922246, 4.5411363, -2.5728931)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleWall9/StaticBody3D" unique_id=1285778348]
+shape = SubResource("BoxShape3D_laejq")
+
 [node name="BastilleWall10" type="MeshInstance3D" parent="." unique_id=100344149]
 transform = Transform3D(-0.93907475, 0, 0.3437129, 0, 1, 0, -0.3437129, 0, -0.93907475, -7.949111, 0, -14.372701)
 mesh = SubResource("ArrayMesh_e45ud")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleWall10" unique_id=1859164651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42922246, 4.5411363, -2.5728931)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleWall10/StaticBody3D" unique_id=2089404746]
+shape = SubResource("BoxShape3D_laejq")
 
 [node name="BastilleWall11" type="MeshInstance3D" parent="." unique_id=1988505414]
 transform = Transform3D(-0.90706795, 0, -0.42098445, 0, 1, 0, 0.42098445, 0, -0.90706795, -9.666503, 0, -5.165819)
 mesh = SubResource("ArrayMesh_e45ud")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleWall11" unique_id=556684389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42922246, 4.5411363, -2.5728931)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleWall11/StaticBody3D" unique_id=1920211893]
+shape = SubResource("BoxShape3D_laejq")
+
 [node name="BastilleWall12" type="MeshInstance3D" parent="." unique_id=1724032444]
 transform = Transform3D(-0.90706795, 0, -0.42098445, 0, 1, 0, 0.42098445, 0, -0.90706795, -8.659303, 0, -2.9938745)
 mesh = SubResource("ArrayMesh_e45ud")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleWall12" unique_id=309120472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42922246, 4.5411363, -2.5728931)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleWall12/StaticBody3D" unique_id=1224604253]
+shape = SubResource("BoxShape3D_laejq")
 
 [node name="BastilleWall6" type="MeshInstance3D" parent="." unique_id=664025785]
 transform = Transform3D(0.16844632, 0, -0.9857108, 0, 1, 0, 0.9857108, 0, 0.16844632, -7.4882936, 0, 1.4241878)
 mesh = SubResource("ArrayMesh_e45ud")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleWall6" unique_id=2046558717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42922246, 4.5411363, -2.5728931)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleWall6/StaticBody3D" unique_id=1581229730]
+shape = SubResource("BoxShape3D_laejq")
+
 [node name="BastilleWall7" type="MeshInstance3D" parent="." unique_id=180650983]
 transform = Transform3D(0.16844632, 0, -0.9857108, 0, 1, 0, 0.9857108, 0, 0.16844632, -5.1282597, 0, 1.021653)
 mesh = SubResource("ArrayMesh_e45ud")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="BastilleWall7" unique_id=1113924064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42922246, 4.5411363, -2.5728931)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BastilleWall7/StaticBody3D" unique_id=1657065074]
+shape = SubResource("BoxShape3D_laejq")

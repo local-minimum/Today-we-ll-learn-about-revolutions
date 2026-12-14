@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://mhcx5215l3cd"]
+[gd_scene format=3 uid="uid://mhcx5215l3cd"]
 
 [ext_resource type="PackedScene" uid="uid://cqgdj3payl5a1" path="res://levels/french/french_game.tscn" id="1_ibyl7"]
 [ext_resource type="Material" uid="uid://bbiuk0g5mfohh" path="res://levels/french/props/common/bread_mat.tres" id="2_85rpw"]
@@ -189,31 +189,3 @@ shape = SubResource("SphereShape3D_ufef1")
 transform = Transform3D(1, 0, 0, 0, 0.3233497, 0.9462795, 0, -0.9462795, 0.3233497, -0.9773545, 0.8623501, 0.5302733)
 projection = 1
 size = 3.74
-
-[node name="Props" type="Node3D" parent="." unique_id=1922999474]
-
-[node name="Croissant" type="MeshInstance3D" parent="Props" unique_id=144621726]
-transform = Transform3D(0.66238886, 0, -0.7491602, 0, 1, 0, 0.7491602, 0, 0.66238886, 0.23429593, 0.029011095, 0.07092339)
-mesh = SubResource("ArrayMesh_uqm5v")
-
-[node name="Baguette" type="MeshInstance3D" parent="Props" unique_id=117641351]
-transform = Transform3D(-0.5267714, 0, -0.85000706, 0, 1, 0, 0.85000706, 0, -0.5267714, 0.7801157, 0.026452856, -0.3596901)
-mesh = SubResource("ArrayMesh_ub3aq")
-
-[node name="Wine" type="MeshInstance3D" parent="Props" unique_id=475046444]
-transform = Transform3D(0.9056428, 0, 0.42404157, 0, 1, 0, -0.42404157, 0, 0.9056428, 0.6610435, 0.024999976, -0.08559537)
-mesh = SubResource("ArrayMesh_6oclk")
-
-[node name="Bastille" parent="Props" unique_id=274689183 instance=ExtResource("4_qv1vd")]
-transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 10, 0, 0)
-
-[node name="Cheese" type="MeshInstance3D" parent="Props" unique_id=1881835245]
-transform = Transform3D(-0.9962975, 0, -0.085972756, 0, 1, 0, 0.085972756, 0, -0.9962975, 0.43168664, 0.024999857, -0.33271095)
-mesh = SubResource("ArrayMesh_qgw5p")
-
-[node name="Cheese2" type="MeshInstance3D" parent="Props" unique_id=7317359]
-transform = Transform3D(-0.62176347, -0.25881907, -0.73920435, -0.166601, 0.9659258, -0.19806919, 0.76528066, 0, -0.6436969, 0.35672402, 0.024999857, -0.41586286)
-mesh = SubResource("ArrayMesh_qgw5p")
-
-[node name="FrenchFries" parent="Props" unique_id=1769683853 instance=ExtResource("9_xmtrs")]
-transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 3, 0, 0)
