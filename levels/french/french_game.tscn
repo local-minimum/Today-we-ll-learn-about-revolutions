@@ -389,13 +389,13 @@ mesh = ExtResource("11_bml2k")
 shape = SubResource("ConvexPolygonShape3D_f5pnt")
 
 [node name="FrenchFries" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1769683853 instance=ExtResource("15_f5mbj")]
-transform = Transform3D(-4.371139e-09, 0, -0.1, 0, 0.1, 0, 0.1, 0, -4.371139e-09, -0.393, 0.025, 0.49700004)
+transform = Transform3D(-4.29712e-09, -0.01832496, -0.09830665, -8.010094e-10, 0.09830665, -0.01832496, 0.1, 2.3798904e-17, -4.3711386e-09, -0.36419982, 0.025, 0.49700004)
 
 [node name="FrenchFries3" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=126817402 instance=ExtResource("15_f5mbj")]
-transform = Transform3D(-4.371139e-09, 0, -0.1, 0, 0.1, 0, 0.1, 0, -4.371139e-09, 0.026999991, 0.025, 0.87700003)
+transform = Transform3D(-4.1020978e-09, -0.034541365, -0.093845055, -1.5098511e-09, 0.093845055, -0.034541365, 0.1, 0, -4.371139e-09, 0.026999991, 0.025, 0.87700003)
 
 [node name="FrenchFries2" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=779113246 instance=ExtResource("15_f5mbj")]
-transform = Transform3D(-0.1, 0, 8.742278e-09, 0, 0.1, 0, -8.742278e-09, 0, -0.1, -0.293, 0.025, 0.79700005)
+transform = Transform3D(-0.1, 0, 8.742278e-09, -2.5952653e-09, 0.09549199, -0.029686375, -8.348175e-09, -0.029686375, -0.09549199, -0.293, 0.025, 0.83077633)
 
 [node name="Baguette" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=378927501]
 transform = Transform3D(0.31175008, -0.2362924, 0.08353319, 0.14801341, 0.06599935, -0.3656995, 0.20224719, 0.3159272, 0.13887435, -0.3864483, 0.12701748, -0.0071602464)
