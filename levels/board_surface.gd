@@ -22,6 +22,7 @@ class_name BoardSurface
             for hole: HoleShape in find_children("", "HoleShape"):
                 hole.sync(self)
 
+
 func _ready() -> void:
     if _board_collision_shape:
         _board_collision_shape.shape = bake_collision_shape()

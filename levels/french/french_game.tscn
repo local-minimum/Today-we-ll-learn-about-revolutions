@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://d24gdk1mu2kqi" path="res://levels/french/props/fries/french_fries.tscn" id="15_f5mbj"]
 [ext_resource type="Material" uid="uid://bbiuk0g5mfohh" path="res://levels/french/props/common/bread_mat.tres" id="15_o3xis"]
 [ext_resource type="ArrayMesh" uid="uid://cca0weo8sk6jy" path="res://levels/french/props/baguette/baguette.obj" id="20_2dd0s"]
+[ext_resource type="Script" uid="uid://didvltkhq87sq" path="res://levels/trigger_appearance.gd" id="20_2hg4f"]
 [ext_resource type="PackedScene" uid="uid://co7i3xblvs7ir" path="res://levels/primitives/trail_end.tscn" id="22_cvr3k"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ujget"]
@@ -57,6 +58,9 @@ points = PackedVector3Array(-0.02216047, -0.0017960314, -0.14087228, 0.09449102,
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_f5pnt"]
 points = PackedVector3Array(0.09301699, 0.53785676, 0.018814366, -0.10716426, -0.007164359, -0.049834557, -0.10716426, -0.007164359, 0.050434582, -0.03550739, 0.9098643, -0.02118022, 0.050434582, -0.007164359, -0.10716426, 0.036086377, -0.007164359, 0.10776429, -0.030465575, 0.52515846, 0.09263292, 0.018901791, 0.5382653, -0.09285478, 0.10776429, -0.007164359, -0.03550739, 0.036086377, 0.9098643, 0.021759206, -0.092856586, 0.53826696, 0.018902153, -0.041868802, 0.51160026, -0.09008954, 0.078747295, 0.53582114, -0.05400692, 0.054424804, 0.5355653, 0.078509726, 0.09341609, -0.007164359, 0.06474071, -0.049834557, -0.007164359, -0.10716426, 0.021759206, 0.9098643, -0.03550739, -0.02118022, 0.9098643, 0.036086377, -0.09008954, 0.51160026, -0.041868802, -0.03550739, -0.007164359, 0.10776429, -0.078207545, 0.53588605, 0.054630928, 0.018814366, 0.53785676, 0.09301699, 0.09259925, 0.5251316, -0.030454354, 0.10776429, -0.007164359, 0.036086377, -0.064161725, -0.007164359, 0.09341609, 0.04235449, 0.5114369, -0.08984445, 0.07851004, 0.5355657, 0.054425023, 0.09341609, -0.007164359, -0.064161725, -0.02118022, 0.9098643, -0.03550739, 0.021759206, 0.9098643, 0.036086377, -0.03550739, 0.9098643, 0.021759206, 0.036086377, 0.9098643, -0.02118022)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_d1bii"]
+radius = 0.08
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2dd0s"]
 points = PackedVector3Array(-0.09144921, 0.08700713, -0.12418287, 0.08968781, 0.058772195, 0.15303077, 0.08884914, 0.049195644, 0.15153036, 0.07374257, 0.048367627, -0.29670835, -0.083908685, 0.003928315, 0.2159415, -0.0565445, 0.117633104, 0.23356037, 0.060567874, 0.11701616, -0.24498469, -0.026642097, 0.0009092943, -0.2530853, 0.05072046, 0.010362412, 0.24942453, -0.07717661, 0.048692085, -0.27069247, 0.049750462, 0.10638813, 0.20666854, 0.057587836, 0.0034815774, -0.1968868, 0.023299798, 0.068768635, 0.31870493, -0.053906217, 0.114994675, -0.1893425, -0.09476744, 0.101591244, 0.2159415, -0.0076065785, 0.0788862, -0.3379637, -0.04892451, 0.037840676, 0.30771872, -0.09329536, 0.03973577, -0.1743374, 0.09131471, 0.05868677, -0.24902779, 0.011979284, 0.00070585846, 0.23966855, 0.020529443, 0.12357452, 0.08028205, 0.032554932, 0.018489396, -0.3127617, 0.0771231, 0.09640879, 0.12859946, 0.07154936, 0.06854198, 0.26462, -0.01797323, 0.037864447, -0.34165126, -0.06403365, 0.011559268, -0.22013304, 0.07781628, 0.021079538, -0.22928734, 0.05748583, 0.0035836094, 0.11730343, -0.037585087, 0.09868159, 0.28863028, -0.0075957463, 0.01787039, 0.30317813, 0.0583006, 0.11509725, 0.1377653, -0.055685285, 0.09743862, -0.263183)
@@ -146,9 +150,7 @@ size = Vector3(2.5, 0.1, 2.5)
 material = SubResource("StandardMaterial3D_cgb6x")
 script = ExtResource("1_jwwls")
 start_point = NodePath("Ball Spawn")
-allow_checkpoints = null
 _board_collision_shape = NodePath("Board Body/Board Body Shape")
-_limits = null
 
 [node name="Board Body" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=731463649]
 collision_layer = 2
@@ -444,6 +446,18 @@ transform = Transform3D(-4.1881827e-09, -0.028628487, -0.09581445, -1.2513913e-0
 
 [node name="FrenchFries2" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=779113246 instance=ExtResource("15_f5mbj")]
 transform = Transform3D(-0.1, 0, 8.742278e-09, -2.5952653e-09, 0.09549199, -0.029686375, -8.348175e-09, -0.029686375, -0.09549199, -0.293, 0.025, 0.83077633)
+
+[node name="Trigger Fries Area" type="Area3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1309920216 node_paths=PackedStringArray("things")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.099999994, 0.3)
+collision_layer = 0
+collision_mask = 16
+input_ray_pickable = false
+monitorable = false
+script = ExtResource("20_2hg4f")
+things = [NodePath("../FrenchFries"), NodePath("../FrenchFries3"), NodePath("../FrenchFries2")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Trigger Fries Area" unique_id=726696634]
+shape = SubResource("SphereShape3D_d1bii")
 
 [node name="Baguette" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=378927501]
 transform = Transform3D(0.31175008, -0.2362924, 0.08353319, 0.14801341, 0.06599935, -0.3656995, 0.20224719, 0.3159272, 0.13887435, -0.3864483, 0.12701748, -0.0071602464)

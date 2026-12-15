@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://d24gdk1mu2kqi"]
 
 [ext_resource type="Material" uid="uid://jnribn7fn25u" path="res://levels/french/props/fries/fries_material.tres" id="1_7xros"]
+[ext_resource type="Script" uid="uid://c44hoe57c37j3" path="res://levels/appearing_thing.gd" id="1_d1bii"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8vuf1"]
 albedo_color = Color(0.7738555, 2.23808e-06, 9.62615e-07, 1)
@@ -139,7 +140,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_cvbta")
 
-[node name="FrenchFries" type="Node3D" unique_id=1769683853]
+[node name="FrenchFries" type="Node3D" unique_id=1769683853 node_paths=PackedStringArray("static_body")]
+script = ExtResource("1_d1bii")
+static_body = NodePath("FrenchFriesContainer/StaticBody3D")
 
 [node name="FrenchFriesContainer" type="MeshInstance3D" parent="." unique_id=113294151]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.7889323, 0)
