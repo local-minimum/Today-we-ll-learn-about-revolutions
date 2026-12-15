@@ -3,8 +3,11 @@
 - [x] Cones
 
 # France
-- [ ] Guilliotine actions
+- [x] Guilliotine actions
   - [x] As checkpoints
-  - [ ] As dangers
+  - [x] As dangers
 - [x] Break through the guarding baugettes in front of the bastille
 - [x] Appearing fries
+
+# Industrial
+- [ ] Layout
