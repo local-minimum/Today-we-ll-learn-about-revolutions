@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://c7rgddaeocl4c" path="res://levels/pickup_tray_area.gd" id="11_3kx3a"]
 [ext_resource type="Script" uid="uid://lhlkd4am4k76" path="res://levels/respawn_area.gd" id="12_c3a3h"]
 [ext_resource type="Material" uid="uid://dxvkwldatqjpr" path="res://levels/69/props/bra/bra_mat.tres" id="12_dutt2"]
+[ext_resource type="ArrayMesh" uid="uid://cwlbbvgqr2e82" path="res://levels/69/props/peace/peace.obj" id="13_lp2fh"]
 [ext_resource type="PackedScene" uid="uid://2kw7ibbev68b" path="res://levels/primitives/basic_fence_2_long.tscn" id="13_m8sdj"]
 [ext_resource type="Material" uid="uid://dbwp0x71wtrsk" path="res://levels/69/props/rocket/rocket_mat.tres" id="16_sf33h"]
 
@@ -299,6 +300,10 @@ mesh = SubResource("ArrayMesh_clljw")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9567778, -0.024999881, -1.5473262)
 mesh = SubResource("ArrayMesh_m8oin")
 
+[node name="Bra" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=391336031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32446492, 0.026011197, 0)
+mesh = SubResource("ArrayMesh_wd0bn")
+
 [node name="Basic Fence 2-long" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1730554742 instance=ExtResource("13_m8sdj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.04, 0.10000001)
 
@@ -308,9 +313,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.04, 0)
 [node name="Basic Fence 3-long" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=704752977 instance=ExtResource("8_sf33h")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.2, 0.04, -0.32)
 
-[node name="Bra" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=391336031]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32446492, 0.026011197, 0)
-mesh = SubResource("ArrayMesh_wd0bn")
+[node name="Peace" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1197404808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.05, 0)
+mesh = ExtResource("13_lp2fh")
 
 [node name="Trail" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=28680394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
