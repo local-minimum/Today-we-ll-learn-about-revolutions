@@ -1,5 +1,6 @@
 - [x] Faster ball return
 - [x] Checkpoint script
+- [x] Cones
 
 # France
 - [ ] Guilliotine actions

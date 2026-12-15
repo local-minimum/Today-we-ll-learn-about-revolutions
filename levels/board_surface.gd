@@ -15,6 +15,12 @@ class_name BoardSurface
 @export var _movable_holes: Array[MovableHole]
 @export var _limits: Rect2 = Rect2(Vector2(-4.5, -4.5), Vector2(9.0, 9.0))
 @export var checkpoint: Checkpoint
+@export_range(0, 5) var cone_level: int = 0:
+    set(value):
+        cone_level = value
+        if !Engine.is_editor_hint() && is_node_ready():
+            for hole: HoleShape in find_children("", "HoleShape"):
+                hole.sync(self)
 
 func _ready() -> void:
     if _board_collision_shape:
