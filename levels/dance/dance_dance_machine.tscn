@@ -1,0 +1,148 @@
+[gd_scene format=4 uid="uid://tyghmjsmshkq"]
+
+[ext_resource type="ArrayMesh" uid="uid://cb3gcepjem4lq" path="res://levels/dance/props/dancegame/tile.obj" id="1_cygnd"]
+[ext_resource type="Script" uid="uid://ckse81p6fu2ui" path="res://levels/dance/dance_machine.gd" id="1_q02j3"]
+[ext_resource type="Material" uid="uid://bcpdjajnwjc6y" path="res://levels/common/red_plastic_mat.tres" id="2_6xr6k"]
+[ext_resource type="ArrayMesh" uid="uid://djxi1d1a3etb4" path="res://levels/dance/props/dancegame/handle.obj" id="3_g2e24"]
+[ext_resource type="Material" uid="uid://2waocevygnrg" path="res://levels/common/steel_mat.tres" id="4_ctjjv"]
+[ext_resource type="ArrayMesh" uid="uid://dch4hvcceem8b" path="res://levels/dance/props/dancegame/frame.obj" id="5_dhgla"]
+[ext_resource type="Material" uid="uid://bmrf8vl17glb" path="res://levels/dance/props/dancegame/dancepink_mat.tres" id="5_q02j3"]
+[ext_resource type="Material" uid="uid://dj1a8po1p5t8j" path="res://levels/dance/props/dancegame/danceblue_mat.tres" id="9_u88pk"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_2g6mb"]
+_surfaces = [{
+"aabb": AABB(-0.1, -0.025, -0.3, 0.2, 0.05, 0.20000002),
+"format": 34896613377,
+"index_count": 42,
+"index_data": PackedByteArray("AAABAAIAAgABAAMABAADAAEAAAAEAAEABQADAAQAAgADAAYABgADAAUAAgAGAAAAAgAGAAAABwAFAAQABgAFAAcABwAEAAAAAAAGAAcAAAAGAAcA"),
+"name": "tile.005",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAD/////AAAAAAAA//8AAAAA//8AAAAAAAAAAAAAAAD//wAA//8AAP//AAAAAAAA/////wAAAAD///////8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_u88pk"]
+_surfaces = [{
+"aabb": AABB(-0.1, -0.025, -0.3, 0.2, 0.05, 0.20000002),
+"attribute_data": PackedByteArray("vv++/0AAvv++/0AAQABAAL7/vv9AAL7/vv9AAEAAQABAAL7/QABAAL7/vv++/0AAQAC+/0AAQAC+/77/vv9AAL7/QAC+/77/QABAAEAAvv9AAEAAvv9AAEAAvv++/77/"),
+"format": 34896613399,
+"index_count": 42,
+"index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFAAVABYAFgAVABcAFgAVABcA"),
+"name": "tile.005",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAD/////VNUAAAAA//9U1QAA//8AAFTVAAAAAAAAVNUAAP//AAD//wAAAAAAAP///////wAA/////wAAAAD///////8AAP////8AAAAA////////////////AAD//////////////////wAA/////wAA////////AAAAAP///////wAAAABU1QAAAAAAAFTV//8AAP//VNUAAAAA//9U1QAA//8AAP+//////wAA/78AAP//////v/////////+/VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7//v/9//7//f/+//3//v/9//3//f/9//3//f/9//3//f1RVVFVUVVRVVFVUVVRVVFX///9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_2g6mb")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_46a7x"]
+_surfaces = [{
+"aabb": AABB(-0.1, -0.025, -0.3, 0.2, 0.05, 0.20000002),
+"attribute_data": PackedByteArray("vv++/0AAvv++/0AAQABAAL7/vv9AAL7/vv9AAEAAQABAAL7/QABAAL7/vv++/0AAQAC+/0AAQAC+/77/vv9AAL7/QAC+/77/QABAAEAAvv9AAEAAvv9AAEAAvv++/77/"),
+"format": 34896613399,
+"index_count": 42,
+"index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFAAVABYAFgAVABcAFgAVABcA"),
+"name": "tile.005",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAD/////VNUAAAAA//9U1QAA//8AAFTVAAAAAAAAVNUAAP//AAD//wAAAAAAAP///////wAA/////wAAAAD///////8AAP////8AAAAA////////////////AAD//////////////////wAA/////wAA////////AAAAAP///////wAAAABU1QAAAAAAAFTV//8AAP//VNUAAAAA//9U1QAA//8AAP+//////wAA/78AAP//////v/////////+/VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7//v/9//7//f/+//3//v/9//3//f/9//3//f/9//3//f1RVVFVUVVRVVFVUVVRVVFX///9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_2g6mb")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_t8u1y"]
+_surfaces = [{
+"aabb": AABB(-0.1, -0.025, -0.3, 0.2, 0.05, 0.20000002),
+"attribute_data": PackedByteArray("vv++/0AAvv++/0AAQABAAL7/vv9AAL7/vv9AAEAAQABAAL7/QABAAL7/vv++/0AAQAC+/0AAQAC+/77/vv9AAL7/QAC+/77/QABAAEAAvv9AAEAAvv9AAEAAvv++/77/"),
+"format": 34896613399,
+"index_count": 42,
+"index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFAAVABYAFgAVABcAFgAVABcA"),
+"name": "tile.005",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAD/////VNUAAAAA//9U1QAA//8AAFTVAAAAAAAAVNUAAP//AAD//wAAAAAAAP///////wAA/////wAAAAD///////8AAP////8AAAAA////////////////AAD//////////////////wAA/////wAA////////AAAAAP///////wAAAABU1QAAAAAAAFTV//8AAP//VNUAAAAA//9U1QAA//8AAP+//////wAA/78AAP//////v/////////+/VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7//v/9//7//f/+//3//v/9//3//f/9//3//f/9//3//f1RVVFVUVVRVVFVUVVRVVFX///9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_2g6mb")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_q02j3"]
+_surfaces = [{
+"aabb": AABB(-0.1, -0.025, -0.3, 0.2, 0.05, 0.20000002),
+"attribute_data": PackedByteArray("vv++/0AAvv++/0AAQABAAL7/vv9AAL7/vv9AAEAAQABAAL7/QABAAL7/vv++/0AAQAC+/0AAQAC+/77/vv9AAL7/QAC+/77/QABAAEAAvv9AAEAAvv9AAEAAvv++/77/"),
+"format": 34896613399,
+"index_count": 42,
+"index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFAAVABYAFgAVABcAFgAVABcA"),
+"material": ExtResource("4_ctjjv"),
+"name": "tile.005",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAD/////VNUAAAAA//9U1QAA//8AAFTVAAAAAAAAVNUAAP//AAD//wAAAAAAAP///////wAA/////wAAAAD///////8AAP////8AAAAA////////////////AAD//////////////////wAA/////wAA////////AAAAAP///////wAAAABU1QAAAAAAAFTV//8AAP//VNUAAAAA//9U1QAA//8AAP+//////wAA/78AAP//////v/////////+/VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7//v/9//7//f/+//3//v/9//3//f/9//3//f/9//3//f1RVVFVUVVRVVFVUVVRVVFX///9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_2g6mb")
+
+[node name="DanceDanceMachine" type="Node3D" unique_id=595910747 node_paths=PackedStringArray("light_up_tiles")]
+script = ExtResource("1_q02j3")
+pink_material = ExtResource("5_q02j3")
+blue_material = ExtResource("9_u88pk")
+light_up_tiles = [NodePath("LightTiles/TileN"), NodePath("LightTiles/TileS"), NodePath("LightTiles/TileE"), NodePath("LightTiles/TileW")]
+
+[node name="LightTiles" type="Node3D" parent="." unique_id=850509845]
+
+[node name="TileN" type="MeshInstance3D" parent="LightTiles" unique_id=1160054915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.6)
+mesh = ExtResource("1_cygnd")
+
+[node name="TileS" type="MeshInstance3D" parent="LightTiles" unique_id=1195996322]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0.6)
+mesh = SubResource("ArrayMesh_u88pk")
+
+[node name="TileE" type="MeshInstance3D" parent="LightTiles" unique_id=2094290995]
+transform = Transform3D(-2.1855693e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855693e-07, 0, 0, 0.6)
+mesh = SubResource("ArrayMesh_46a7x")
+
+[node name="TileW" type="MeshInstance3D" parent="LightTiles" unique_id=1998596856]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 0, 0, 0.6)
+mesh = SubResource("ArrayMesh_t8u1y")
+
+[node name="Handle" type="MeshInstance3D" parent="." unique_id=2094821272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.6)
+material_override = ExtResource("2_6xr6k")
+mesh = ExtResource("3_g2e24")
+
+[node name="Frame" type="MeshInstance3D" parent="." unique_id=918508585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.6)
+material_override = ExtResource("4_ctjjv")
+mesh = ExtResource("5_dhgla")
+
+[node name="TileTL" type="MeshInstance3D" parent="." unique_id=383913298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0, 0.6)
+material_override = ExtResource("4_ctjjv")
+mesh = SubResource("ArrayMesh_q02j3")
+
+[node name="TileTR" type="MeshInstance3D" parent="." unique_id=337956399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 0.6)
+material_override = ExtResource("4_ctjjv")
+mesh = SubResource("ArrayMesh_q02j3")
+
+[node name="TileBL" type="MeshInstance3D" parent="." unique_id=172072179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0, 1)
+material_override = ExtResource("4_ctjjv")
+mesh = SubResource("ArrayMesh_q02j3")
+
+[node name="TileBR" type="MeshInstance3D" parent="." unique_id=1827523429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 1)
+material_override = ExtResource("4_ctjjv")
+mesh = SubResource("ArrayMesh_q02j3")
+
+[node name="TileC" type="MeshInstance3D" parent="." unique_id=989243148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.8)
+material_override = ExtResource("4_ctjjv")
+mesh = SubResource("ArrayMesh_q02j3")

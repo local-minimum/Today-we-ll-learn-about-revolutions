@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://dt0trwixn0o21"]
 
 [ext_resource type="Shader" uid="uid://btmi81oc3fxf6" path="res://levels/french/props/flag/flag_shader.gdshader" id="1_s31h8"]
-[ext_resource type="Material" uid="uid://2waocevygnrg" path="res://levels/industrial/props/common/steel_mat.tres" id="2_jsjt8"]
+[ext_resource type="Material" uid="uid://2waocevygnrg" path="res://levels/common/steel_mat.tres" id="2_jsjt8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qx0to"]
 render_priority = 0

@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://d2sip6r27520o"]
 
-[ext_resource type="Material" uid="uid://diloggusmnma3" path="res://levels/industrial/props/common/copper_mat.tres" id="1_fuhaq"]
-[ext_resource type="Material" uid="uid://2waocevygnrg" path="res://levels/industrial/props/common/steel_mat.tres" id="2_6w5sy"]
+[ext_resource type="Material" uid="uid://diloggusmnma3" path="res://levels/common/copper_mat.tres" id="1_fuhaq"]
+[ext_resource type="Material" uid="uid://2waocevygnrg" path="res://levels/common/steel_mat.tres" id="2_6w5sy"]
 [ext_resource type="Shader" uid="uid://codpsst4oh3d0" path="res://shaders/base_pbr_shader.gdshader" id="3_imva5"]
 [ext_resource type="Texture2D" uid="uid://cail7kj8ylbeb" path="res://levels/industrial/props/common/metal_BaseColor.png" id="4_rygyy"]
 [ext_resource type="Texture2D" uid="uid://dwnqwsty8jhfs" path="res://levels/industrial/props/common/metal_Normal.png" id="5_a0o5v"]
