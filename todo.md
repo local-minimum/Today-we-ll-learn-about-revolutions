@@ -6,5 +6,5 @@
 - [ ] Guilliotine actions
   - [x] As checkpoints
   - [ ] As dangers
-- [ ] Break through the guarding baugettes in front of the bastille
+- [x] Break through the guarding baugettes in front of the bastille
 - [x] Appearing fries

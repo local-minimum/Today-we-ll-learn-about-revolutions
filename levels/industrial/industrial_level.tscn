@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bh4rfvcpakn7r"]
 
 [ext_resource type="PackedScene" uid="uid://it40dif0rjle" path="res://levels/industrial/industrial_game.tscn" id="1_70ees"]
+[ext_resource type="Script" uid="uid://yiputluxcpbq" path="res://levels/player_ball.gd" id="2_ysag4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ibyl7"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -40,6 +41,7 @@ collision_mask = 3
 collision_priority = 100.0
 can_sleep = false
 continuous_cd = true
+script = ExtResource("2_ysag4")
 
 [node name="Player Ball Mesh" type="MeshInstance3D" parent="Player Ball" unique_id=233279770]
 layers = 3
@@ -49,6 +51,6 @@ mesh = SubResource("SphereMesh_6sncr")
 shape = SubResource("SphereShape3D_ufef1")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1667657883]
-transform = Transform3D(1, 0, 0, 0, 0.3233497, 0.9462795, 0, -0.9462795, 0.3233497, -0.9773545, 0.8623501, 0.5302733)
+transform = Transform3D(1, 0, 0, 0, 0.3233497, 0.9462795, 0, -0.9462795, 0.3233497, -0.9773545, 4.92103, 1.881987)
 projection = 1
 size = 3.74
