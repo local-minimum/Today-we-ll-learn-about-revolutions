@@ -10,12 +10,12 @@ func _ready() -> void:
     body_exited.connect(_handle_body_exited)
 
 
-func resque_ball(ball: RigidBody3D) -> void:
+func resque_ball(ball: PlayerBall) -> void:
     ball.linear_velocity = Vector3.ZERO
     ball.angular_velocity = Vector3.ZERO
     ball.global_position = resque_position.global_position
 
-var _ball: RigidBody3D
+var _ball: PlayerBall
 
 func has_ball() -> bool:
     return _ball != null
@@ -26,7 +26,7 @@ func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3,
             respawn_ball.call_deferred()
 
 func _handle_body_entered(body: Node3D) -> void:
-    if body is RigidBody3D:
+    if body is PlayerBall:
         _ball = body
 
 func _handle_body_exited(body: Node3D) -> void:

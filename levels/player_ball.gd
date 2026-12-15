@@ -1,4 +1,5 @@
 extends RigidBody3D
+class_name PlayerBall
 
 func _ready() -> void:
     body_entered.connect(_on_body_enter)

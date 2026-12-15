@@ -7,5 +7,5 @@ func _ready() -> void:
 
 
 func _on_body_exit(body: Node3D) -> void:
-    if body is RigidBody3D:
+    if body is PlayerBall:
         tray.resque_ball.call_deferred(body)
