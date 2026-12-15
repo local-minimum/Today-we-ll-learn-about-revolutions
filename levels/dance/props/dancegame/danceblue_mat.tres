@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dj1a8po1p5t8j"]
+
+[ext_resource type="Texture2D" uid="uid://csbv2xr38psws" path="res://levels/dance/props/dancegame/dancedanceblue.png" id="1_ninkr"]
+
+[resource]
+albedo_texture = ExtResource("1_ninkr")
+emission_enabled = true
+emission_energy_multiplier = 2.0
+emission_operator = 1
+emission_texture = ExtResource("1_ninkr")
