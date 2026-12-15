@@ -44,7 +44,7 @@ shader = ExtResource("2_ktr83")
 shader_parameter/dissolve_texture = ExtResource("3_512vk")
 
 [sub_resource type="Curve" id="Curve_a5ii3"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.78571427, 0.6516854), 1.2359545, 1.2359545, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.63740945, 0.43425727), 1.3344699, 1.3344699, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_knqmf"]
@@ -70,6 +70,9 @@ scale_max = 1.1999999
 color_ramp = SubResource("GradientTexture1D_lesw7")
 alpha_curve = SubResource("CurveTexture_knqmf")
 
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ktr83"]
+points = PackedVector3Array(0.13218707, 3.8816, 0.09916123, -0.19779998, 0.5162784, -0.09879999, -0.16477415, -0.012399912, -0.09879999, -0.09879999, 0.5162784, 0.19819999, 0.19819999, 0.5162784, -0.09879999, -0.06577415, 3.8816, -0.16477415, -0.16477415, 3.8816, 0.06613539, 0.09916123, -0.012399912, 0.16517416, 0.09916123, -0.012399912, -0.16477415, 0.16517416, 3.8816, -0.06577415, 0.06613539, 3.8816, 0.16517416, 0.19819999, 0.6477809, 0.09916123, -0.09879999, 0.5162784, -0.19779998, 0.06613539, 3.8816, -0.16477415, -0.19779998, 0.5162784, 0.09916123, -0.06577415, 3.8816, 0.16517416, -0.16477415, 3.8816, -0.06577415, 0.09916123, 0.6477809, -0.19779998, 0.09916123, 0.6477809, 0.19819999, -0.09879999, -0.012399912, 0.16517416, 0.16517416, -0.012399912, 0.09916123, 0.16517416, 3.8816, 0.06613539, 0.16517416, -0.012399912, -0.09879999, -0.16477415, -0.012399912, 0.09916123, -0.09879999, -0.012399912, -0.16477415, -0.19779998, 0.6477809, 0.09916123, -0.19779998, 0.6477809, -0.09879999, 0.19819999, 0.6477809, -0.09879999, -0.09879999, 0.6477809, 0.19819999, -0.09879999, 0.6477809, -0.19779998, 0.19819999, 0.5162784, 0.09916123, 0.09916123, 0.5162784, -0.19779998)
+
 [node name="Smokestack" type="Node3D" unique_id=1167099480]
 
 [node name="SmokestackMesh" type="MeshInstance3D" parent="." unique_id=1199285754]
@@ -78,7 +81,13 @@ mesh = SubResource("ArrayMesh_wenvh")
 [node name="GPUParticles3D" type="GPUParticles3D" parent="SmokestackMesh" unique_id=387226372]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9443793, 0)
 material_override = SubResource("ShaderMaterial_lvymj")
-amount = 30
-lifetime = 5.0
+emitting = false
+amount = 20
+lifetime = 4.0
 process_material = SubResource("ParticleProcessMaterial_bfdhi")
 draw_pass_1 = ExtResource("4_cavtk")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SmokestackMesh" unique_id=1660983453]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SmokestackMesh/StaticBody3D" unique_id=403408079]
+shape = SubResource("ConvexPolygonShape3D_ktr83")
