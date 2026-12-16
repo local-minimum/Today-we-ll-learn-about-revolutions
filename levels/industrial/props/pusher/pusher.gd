@@ -1,7 +1,9 @@
 extends Node3D
 
 @export var anim: AnimationPlayer
+@export var _delay: float = 0.0
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+    if _delay > 0:
+        await get_tree().create_timer(_delay).timeout
     anim.play("push")
