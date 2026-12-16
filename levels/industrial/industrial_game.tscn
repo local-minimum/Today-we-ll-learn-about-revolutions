@@ -11,11 +11,11 @@
 [ext_resource type="Script" uid="uid://b5xdndaflugt0" path="res://levels/rotator.gd" id="9_bu8im"]
 [ext_resource type="Script" uid="uid://cjyirhnarwsbp" path="res://levels/conveyor_zone.gd" id="9_t21ik"]
 [ext_resource type="PackedScene" uid="uid://cpmw1ucv0rkg8" path="res://levels/industrial/props/smokestack/smokestack.tscn" id="10_47vye"]
-[ext_resource type="Script" uid="uid://b6j8lonut0jyr" path="res://levels/stuck_detector.gd" id="10_b26fv"]
 [ext_resource type="ArrayMesh" uid="uid://d15py7dq6q8ng" path="res://levels/industrial/props/pipes/nut.obj" id="11_5ajt6"]
 [ext_resource type="Script" uid="uid://c7rgddaeocl4c" path="res://levels/pickup_tray_area.gd" id="11_fxsr0"]
 [ext_resource type="PackedScene" uid="uid://d2sip6r27520o" path="res://levels/industrial/props/pusher/pusher.tscn" id="11_ntwo0"]
 [ext_resource type="Script" uid="uid://lhlkd4am4k76" path="res://levels/respawn_area.gd" id="12_y1bck"]
+[ext_resource type="Script" uid="uid://dtyk7ntemmqim" path="res://levels/reset_stuck_detector.gd" id="14_5ajt6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ujget"]
 size = Vector3(0.065, 0.2, 2.5)
@@ -398,8 +398,6 @@ size = Vector3(10, 10, 10)
 [node name="Outer Frame" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="0" unique_id=845001151 node_paths=PackedStringArray("_inner_frame", "_pickup")]
 script = ExtResource("2_bl33i")
 _inner_frame = NodePath("Inner Frame")
-_max_angle = 5.0
-_speed = 30.0
 _pickup = NodePath("../Pickup Tray Area")
 
 [node name="Inner Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="0" unique_id=1408551461]
@@ -1081,12 +1079,13 @@ _force = 100.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.034936547)
 shape = SubResource("BoxShape3D_7itv5")
 
-[node name="Stuck Detector" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="5" unique_id=96902442 node_paths=PackedStringArray("tray", "insta_teleport")]
+[node name="Stuck Detector" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="5" unique_id=96902442 node_paths=PackedStringArray("board", "tray", "insta_teleport")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5595284, 0)
 collision_layer = 0
 collision_mask = 16
 monitorable = false
-script = ExtResource("10_b26fv")
+script = ExtResource("14_5ajt6")
+board = NodePath("../Outer Frame")
 stuck_time = 8000
 tray = NodePath("../Pickup Tray Area")
 insta_teleport = NodePath("../Pickup Tray Area/Pickup Tray Area Collider")

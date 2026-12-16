@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://c02t62yqkjknu" path="res://levels/primitives/game_box.blend" id="3_ujget"]
 [ext_resource type="PackedScene" uid="uid://d1hv4n48fx0nw" path="res://levels/primitives/hole_shape.tscn" id="4_8152e"]
 [ext_resource type="Script" uid="uid://cjyirhnarwsbp" path="res://levels/conveyor_zone.gd" id="4_ahwro"]
-[ext_resource type="Script" uid="uid://b6j8lonut0jyr" path="res://levels/stuck_detector.gd" id="5_80jft"]
 [ext_resource type="PackedScene" uid="uid://dt0trwixn0o21" path="res://levels/french/props/flag/french_flag.tscn" id="6_cvr3k"]
 [ext_resource type="ArrayMesh" uid="uid://bulljpjbex3tg" path="res://levels/french/props/cheese/cheese.obj" id="6_gmmj5"]
 [ext_resource type="Material" uid="uid://dxhpu6j0vkdti" path="res://levels/french/props/cheese/cheese_mat.tres" id="6_sybxt"]
@@ -29,6 +28,7 @@
 [ext_resource type="ArrayMesh" uid="uid://cca0weo8sk6jy" path="res://levels/french/props/baguette/baguette.obj" id="20_2dd0s"]
 [ext_resource type="Script" uid="uid://didvltkhq87sq" path="res://levels/trigger_appearance.gd" id="20_2hg4f"]
 [ext_resource type="PackedScene" uid="uid://co7i3xblvs7ir" path="res://levels/primitives/trail_end.tscn" id="22_cvr3k"]
+[ext_resource type="Script" uid="uid://dtyk7ntemmqim" path="res://levels/reset_stuck_detector.gd" id="27_q1y2b"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ujget"]
 size = Vector3(0.065, 0.2, 2.5)
@@ -127,8 +127,6 @@ size = Vector3(10, 10, 10)
 [node name="Outer Frame" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="0" unique_id=845001151 node_paths=PackedStringArray("_inner_frame", "_pickup")]
 script = ExtResource("1_q8vc3")
 _inner_frame = NodePath("Inner Frame")
-_max_angle = 5.0
-_speed = 30.0
 _pickup = NodePath("../Pickup Tray Area")
 
 [node name="Inner Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="0" unique_id=1408551461]
@@ -1194,12 +1192,13 @@ _force = 100.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.034936547)
 shape = SubResource("BoxShape3D_7itv5")
 
-[node name="Stuck Detector" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="5" unique_id=96902442 node_paths=PackedStringArray("tray", "insta_teleport")]
+[node name="Stuck Detector" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="5" unique_id=96902442 node_paths=PackedStringArray("board", "tray", "insta_teleport")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5595284, 0)
 collision_layer = 0
 collision_mask = 16
 monitorable = false
-script = ExtResource("5_80jft")
+script = ExtResource("27_q1y2b")
+board = NodePath("../Outer Frame")
 stuck_time = 8000
 tray = NodePath("../Pickup Tray Area")
 insta_teleport = NodePath("../Bottom Box Conveyor/Bottom Box Conveyor Col")

@@ -1,4 +1,5 @@
 extends Area3D
+class_name StuckDetector
 
 @export var stuck_time: int = 1000
 @export var tray: PickupArea

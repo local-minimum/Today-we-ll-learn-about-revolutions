@@ -1,6 +1,14 @@
 - [x] Faster ball return
 - [x] Checkpoint script
 - [x] Cones
+- [x] Reset tilts on death
+- [x] Reduce default tilt speed
+
+# Settings
+- [ ] Tilt speed
+- [ ] Acessibility: Traffic cones
+- [ ] Game modes: Checkpoints
+
 
 # France
 - [x] Guilliotine actions
