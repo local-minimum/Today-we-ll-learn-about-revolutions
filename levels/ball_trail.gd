@@ -17,11 +17,16 @@ func can_trigger_line() -> bool:
     return previous_trail == null || previous_trail.is_triggered()
 
 func force_trigger_line() -> void:
-    _triggered = 1.0
-    var mat: StandardMaterial3D = get_surface_override_material(0)
-    mat.albedo_color.a = _triggered
+    _cascade_forward(1.0)
 
 func _ready() -> void:
+    if previous_trail == self:
+        push_error("%s previous trail is self" % [self])
+    if next_trail == self:
+        push_error("%s next trail is self" % [self])
+    if next_trail && next_trail == previous_trail:
+        push_error("%s has same previous and next trail" % [self])
+
     area.body_entered.connect(_on_body_entered)
 
     var mat: StandardMaterial3D = mesh.surface_get_material(0).duplicate()
@@ -47,7 +52,7 @@ func _cascade_forward(trigger_value: float) -> void:
 
 func reset_from_here() -> void:
     var t: BallTrail = self
-    while t:
+    while t && t._triggered > 0.0:
         t._triggered = 0.0
         var mat: StandardMaterial3D = t.get_surface_override_material(0)
         mat.albedo_color.a = t._triggered
