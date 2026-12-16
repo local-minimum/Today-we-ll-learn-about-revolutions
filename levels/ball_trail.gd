@@ -10,8 +10,11 @@ class_name BallTrail
 
 var _triggered: float
 
+func is_triggered() -> bool:
+    return _triggered > 0.0
+
 func can_trigger_line() -> bool:
-    return previous_trail == null || previous_trail._triggered > 0.0
+    return previous_trail == null || previous_trail.is_triggered()
 
 func force_trigger_line() -> void:
     _triggered = 1.0

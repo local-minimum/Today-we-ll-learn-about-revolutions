@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://cpmw1ucv0rkg8"]
 
+[ext_resource type="Script" uid="uid://dgpqbqclc56rq" path="res://levels/industrial/smokestack.gd" id="1_512vk"]
 [ext_resource type="Material" uid="uid://cflhcmt5bi7aj" path="res://levels/industrial/props/smokestack/smokestack_mat.tres" id="1_v7t6p"]
 [ext_resource type="Shader" uid="uid://b5lc8p811j2fo" path="res://levels/industrial/props/smokestack/smoke_shader.tres" id="2_ktr83"]
 [ext_resource type="Texture2D" uid="uid://b7rcywdsww64a" path="res://levels/industrial/props/smokestack/dissolve_noise.png" id="3_512vk"]
@@ -73,12 +74,14 @@ alpha_curve = SubResource("CurveTexture_knqmf")
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ktr83"]
 points = PackedVector3Array(0.13218707, 3.8816, 0.09916123, -0.19779998, 0.5162784, -0.09879999, -0.16477415, -0.012399912, -0.09879999, -0.09879999, 0.5162784, 0.19819999, 0.19819999, 0.5162784, -0.09879999, -0.06577415, 3.8816, -0.16477415, -0.16477415, 3.8816, 0.06613539, 0.09916123, -0.012399912, 0.16517416, 0.09916123, -0.012399912, -0.16477415, 0.16517416, 3.8816, -0.06577415, 0.06613539, 3.8816, 0.16517416, 0.19819999, 0.6477809, 0.09916123, -0.09879999, 0.5162784, -0.19779998, 0.06613539, 3.8816, -0.16477415, -0.19779998, 0.5162784, 0.09916123, -0.06577415, 3.8816, 0.16517416, -0.16477415, 3.8816, -0.06577415, 0.09916123, 0.6477809, -0.19779998, 0.09916123, 0.6477809, 0.19819999, -0.09879999, -0.012399912, 0.16517416, 0.16517416, -0.012399912, 0.09916123, 0.16517416, 3.8816, 0.06613539, 0.16517416, -0.012399912, -0.09879999, -0.16477415, -0.012399912, 0.09916123, -0.09879999, -0.012399912, -0.16477415, -0.19779998, 0.6477809, 0.09916123, -0.19779998, 0.6477809, -0.09879999, 0.19819999, 0.6477809, -0.09879999, -0.09879999, 0.6477809, 0.19819999, -0.09879999, 0.6477809, -0.19779998, 0.19819999, 0.5162784, 0.09916123, 0.09916123, 0.5162784, -0.19779998)
 
-[node name="Smokestack" type="Node3D" unique_id=1167099480]
+[node name="Smokestack" type="Node3D" unique_id=1167099480 node_paths=PackedStringArray("smoke")]
+script = ExtResource("1_512vk")
+smoke = NodePath("SmokestackMesh/Smoke Particles")
 
 [node name="SmokestackMesh" type="MeshInstance3D" parent="." unique_id=1199285754]
 mesh = SubResource("ArrayMesh_wenvh")
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="SmokestackMesh" unique_id=387226372]
+[node name="Smoke Particles" type="GPUParticles3D" parent="SmokestackMesh" unique_id=387226372]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9443793, 0)
 material_override = SubResource("ShaderMaterial_lvymj")
 emitting = false
@@ -87,7 +90,7 @@ lifetime = 4.0
 process_material = SubResource("ParticleProcessMaterial_bfdhi")
 draw_pass_1 = ExtResource("4_cavtk")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="SmokestackMesh" unique_id=1660983453]
+[node name="Smokestack Body" type="StaticBody3D" parent="SmokestackMesh" unique_id=1660983453]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SmokestackMesh/StaticBody3D" unique_id=403408079]
+[node name="Smokestack Collider" type="CollisionShape3D" parent="SmokestackMesh/Smokestack Body" unique_id=403408079]
 shape = SubResource("ConvexPolygonShape3D_ktr83")
