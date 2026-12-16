@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://d2sip6r27520o"]
 
+[ext_resource type="Script" uid="uid://ci65guw2bgmpc" path="res://levels/industrial/props/pusher/pusher.gd" id="1_6w5sy"]
 [ext_resource type="Material" uid="uid://diloggusmnma3" path="res://levels/common/copper_mat.tres" id="1_fuhaq"]
 [ext_resource type="Material" uid="uid://2waocevygnrg" path="res://levels/common/steel_mat.tres" id="2_6w5sy"]
 [ext_resource type="Shader" uid="uid://codpsst4oh3d0" path="res://shaders/base_pbr_shader.gdshader" id="3_imva5"]
@@ -117,6 +118,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_2wyj1")
 
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fuhaq"]
+points = PackedVector3Array(-0.009, -0.058588777, -0.069468774, 0.011127377, 0.06391504, 0.075784124, 0.01823492, 0.061570894, 0.06630369, 0.011127377, -0.075784124, 0.06391504, 0.01823492, 0.061570894, -0.06630369, -0.009, 0.069468774, 0.058588777, 0.01823492, -0.06391504, -0.06391504, -0.009, -0.058588777, 0.069468774, -0.009, 0.069468774, -0.058588777, 0.01823492, -0.061570894, 0.06630369, 0.011127377, 0.075784124, -0.06391504, 0.011127377, 0.06391504, -0.075784124, -0.009, -0.069468774, -0.058588777, 0.011127377, -0.06391504, -0.075784124, 0.011127377, 0.075784124, 0.06391504, 0.011127377, -0.075784124, -0.06391504, 0.011127377, -0.06391504, 0.075784124, -0.009, 0.058588777, -0.069468774, -0.009, 0.058588777, 0.069468774, -0.009, -0.069468774, 0.058588777, 0.01823492, 0.06630369, -0.06391504, 0.01823492, 0.06630369, 0.06391504, 0.01823492, -0.06391504, 0.06391504, 0.01823492, -0.061570894, -0.06630369)
+
 [sub_resource type="Animation" id="Animation_8k2gm"]
 length = 0.001
 tracks/0/type = "value"
@@ -158,6 +162,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_yac45"]
 resource_name = "push"
+length = 2.0
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -166,10 +171,10 @@ tracks/0/path = NodePath("PusherHead:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.36666667, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.36666667, 1, 1.2, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(-0.09403537, 0.05, 0), Vector3(0, 0.05, 0), Vector3(-0.09403537, 0.05, 0)]
+"values": [Vector3(-0.09403537, 0.05, 0), Vector3(0, 0.05, 0), Vector3(-0.09403537, 0.05, 0), Vector3(-0.09403537, 0.05, 0), Vector3(-0.09403537, 0.05, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -178,10 +183,10 @@ tracks/1/path = NodePath("PusherHead/PipeStraight:scale")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.36666667, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.36666667, 1, 1.2, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(1, 1, 0.1), Vector3(1, 1, 1), Vector3(1, 1, 0.1)]
+"values": [Vector3(1, 1, 0.1), Vector3(1, 1, 1), Vector3(1, 1, 0.1), Vector3(1, 1, 0.1), Vector3(1, 1, 0.1)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -190,10 +195,10 @@ tracks/2/path = NodePath("PusherHead/PipeStraight:position")
 tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.36, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.36, 1, 1.2, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0.1, -0.05, 0), Vector3(0.050084814, -0.05, 0), Vector3(0.1, -0.05, 0)]
+"values": [Vector3(0.1, -0.05, 0), Vector3(0.050084814, -0.05, 0), Vector3(0.1, -0.05, 0), Vector3(0.1, -0.05, 0), Vector3(0.1, -0.05, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ljy0x"]
@@ -202,7 +207,9 @@ _data = {
 &"push": SubResource("Animation_yac45")
 }
 
-[node name="Pusher" type="Node3D" unique_id=2043899797]
+[node name="Pusher" type="Node3D" unique_id=2043899797 node_paths=PackedStringArray("anim")]
+script = ExtResource("1_6w5sy")
+anim = NodePath("AnimationPlayer")
 
 [node name="PusherHead" type="MeshInstance3D" parent="." unique_id=1950022622]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09403537, 0.05, 0)
@@ -213,7 +220,8 @@ mesh = SubResource("ArrayMesh_7xn5x")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.050084814, -0.05, 0)
 mesh = SubResource("ArrayMesh_5av5v")
 
-[node name="RigidBody3D" type="RigidBody3D" parent="PusherHead" unique_id=1793440368]
+[node name="RigidBody3D" type="StaticBody3D" parent="PusherHead" unique_id=365137532]
+input_ray_pickable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PusherHead/RigidBody3D" unique_id=647754631]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.0991658, 0, 0)
@@ -224,5 +232,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 material_override = SubResource("ShaderMaterial_wajk1")
 mesh = SubResource("ArrayMesh_emymt")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="PusherHousing" unique_id=1076029233]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PusherHousing/StaticBody3D" unique_id=1723588343]
+shape = SubResource("ConvexPolygonShape3D_fuhaq")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1071500211]
 libraries/ = SubResource("AnimationLibrary_ljy0x")
+next/push = &"push"
