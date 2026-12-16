@@ -9,6 +9,8 @@
 - [ ] Acessibility: Traffic cones
 - [ ] Game modes: Checkpoints
 
+# Start screen
+- [ ] Level selection
 
 # France
 - [x] Guilliotine actions
@@ -18,4 +20,6 @@
 - [x] Appearing fries
 
 # Industrial
-- [ ] Layout
+- [x] Layout
+- [x] Fix line
+- [ ] Improve small gears a little?
