@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c44aioqkwe3q"]
+
+[ext_resource type="Shader" uid="uid://codpsst4oh3d0" path="res://shaders/base_pbr_shader.gdshader" id="1_lghxa"]
+[ext_resource type="Texture2D" uid="uid://c4vma10il2ami" path="res://levels/industrial/props/spindle/spindle_BaseColor.png" id="2_d28mc"]
+[ext_resource type="Texture2D" uid="uid://dpvqev88dpyqp" path="res://levels/industrial/props/spindle/spindle_Normal.png" id="3_agwv8"]
+[ext_resource type="Texture2D" uid="uid://blmo0xm46sn3o" path="res://levels/industrial/props/spindle/spindle_OcclusionRoughnessMetallic.png" id="4_h443k"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_lghxa")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("2_d28mc")
+shader_parameter/texture_normal = ExtResource("3_agwv8")
+shader_parameter/texture_orm = ExtResource("4_h443k")
+shader_parameter/normal_scale = 1.0
