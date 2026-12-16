@@ -1443,7 +1443,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05055, 0)
 shape = SubResource("BoxShape3D_bu8im")
 
 [node name="Nut5" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=1306341852]
-transform = Transform3D(0.99943364, -0.033651438, 1.470951e-09, 0, -4.371139e-08, -1, 0.033651438, 0.99943364, -4.3686633e-08, -0.9997471, 0.03643711, -0.85756147)
+transform = Transform3D(0.99943364, -0.033651438, 1.470951e-09, 0, -4.371139e-08, -1, 0.033651438, 0.99943364, -4.3686633e-08, -0.8839633, 0.03643711, -0.8236927)
 mesh = ExtResource("11_5ajt6")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nut5" unique_id=2113651117]
@@ -1485,6 +1485,15 @@ mesh = ExtResource("11_5ajt6")
 [node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nut7" unique_id=639284929]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nut7/StaticBody3D" unique_id=966780978]
+shape = SubResource("ConvexPolygonShape3D_uveag")
+
+[node name="Nut11" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=1539451721]
+transform = Transform3D(0.981749, 0.19018124, -8.313087e-09, 0, -4.371139e-08, -1, -0.19018124, 0.981749, -4.291361e-08, 0.75415885, 0.03643723, 1.1075054)
+mesh = ExtResource("11_5ajt6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nut11" unique_id=2144462597]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nut11/StaticBody3D" unique_id=1421277702]
 shape = SubResource("ConvexPolygonShape3D_uveag")
 
 [node name="Nut8" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=726389439]
@@ -1532,6 +1541,45 @@ mesh = ExtResource("11_5ajt6")
 [node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nutstack 1/Nut4" unique_id=548733506]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nutstack 1/Nut4/StaticBody3D" unique_id=657709186]
+shape = SubResource("ConvexPolygonShape3D_uveag")
+
+[node name="Nutstack 4" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=1132130557]
+transform = Transform3D(-0.22333513, 0, -0.9747419, 0, 1, 0, 0.9747419, 0, -0.22333513, 0.09330404, 0, -0.32073256)
+
+[node name="Nut" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nutstack 4" unique_id=809354264]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.66691756, 0.03643711, -0.07078567)
+mesh = ExtResource("11_5ajt6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nutstack 4/Nut" unique_id=1163341684]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nutstack 4/Nut/StaticBody3D" unique_id=1440505264]
+shape = SubResource("ConvexPolygonShape3D_uveag")
+
+[node name="Nut2" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nutstack 4" unique_id=1118272792]
+transform = Transform3D(0.88268536, -0.4699644, 2.0542798e-08, 0, -4.371139e-08, -1, 0.4699644, 0.88268536, -3.85834e-08, -0.66691756, 0.03643711, -0.14316621)
+mesh = ExtResource("11_5ajt6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nutstack 4/Nut2" unique_id=869581898]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nutstack 4/Nut2/StaticBody3D" unique_id=1141070559]
+shape = SubResource("ConvexPolygonShape3D_uveag")
+
+[node name="Nut3" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nutstack 4" unique_id=747948680]
+transform = Transform3D(0.88268536, -0.4699644, 2.0542798e-08, 0, -4.371139e-08, -1, 0.4699644, 0.88268536, -3.85834e-08, -0.59613734, 0.03643711, -0.11943914)
+mesh = ExtResource("11_5ajt6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nutstack 4/Nut3" unique_id=516120628]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nutstack 4/Nut3/StaticBody3D" unique_id=662430850]
+shape = SubResource("ConvexPolygonShape3D_uveag")
+
+[node name="Nut4" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nutstack 4" unique_id=208885098]
+transform = Transform3D(0.881613, 0.47197294, -2.0630592e-08, 0, -4.371139e-08, -1, -0.47197294, 0.881613, -3.8536527e-08, -0.67793417, 0.056874827, -0.09868978)
+mesh = ExtResource("11_5ajt6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nutstack 4/Nut4" unique_id=295841059]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Nutstack 4/Nut4/StaticBody3D" unique_id=441171077]
 shape = SubResource("ConvexPolygonShape3D_uveag")
 
 [node name="Nutstack 3" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=1648697774]
