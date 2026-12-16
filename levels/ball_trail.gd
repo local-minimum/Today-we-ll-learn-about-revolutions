@@ -10,14 +10,16 @@ class_name BallTrail
 
 var _triggered: float
 
-func is_triggered() -> bool:
-    return _triggered > 0.0
+func is_triggered(threshold: float = 0.0) -> bool:
+    return _triggered > threshold
 
 func can_trigger_line() -> bool:
     return previous_trail == null || previous_trail.is_triggered()
 
 func force_trigger_line() -> void:
     _triggered = 1.0
+    var mat: StandardMaterial3D = get_surface_override_material(0)
+    mat.albedo_color.a = _triggered
 
 func _ready() -> void:
     area.body_entered.connect(_on_body_entered)
@@ -42,3 +44,12 @@ func _cascade_forward(trigger_value: float) -> void:
     if next_trail && trigger_value > 0.0:
         await get_tree().create_timer(cascade_delay).timeout
         next_trail._cascade_forward(trigger_value)
+
+func reset_from_here() -> void:
+    var t: BallTrail = self
+    while t:
+        t._triggered = 0.0
+        var mat: StandardMaterial3D = t.get_surface_override_material(0)
+        mat.albedo_color.a = t._triggered
+
+        t = t.next_trail

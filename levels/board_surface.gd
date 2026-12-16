@@ -4,16 +4,24 @@ class_name BoardSurface
 @export var start_point: Node3D:
     get():
         if allow_checkpoints && checkpoint:
-            if !checkpoint.ball_start_trail.can_trigger_line():
-                checkpoint.ball_start_trail.force_trigger_line()
+            if _reset_trail_on_respawn:
+                checkpoint.ball_start_trail.reset_from_here()
+
+            checkpoint.ball_start_trail.force_trigger_line()
 
             return checkpoint.checkpoint_spawn
+
+        if _reset_trail_on_respawn:
+            _trail_start.reset_from_here()
+
         return start_point
 
 @export var allow_checkpoints: bool = true
 @export var _board_collision_shape: CollisionShape3D
 @export var _movable_holes: Array[MovableHole]
 @export var _limits: Rect2 = Rect2(Vector2(-4.5, -4.5), Vector2(9.0, 9.0))
+@export var _reset_trail_on_respawn: bool = false
+@export var _trail_start: BallTrail
 @export var checkpoint: Checkpoint
 @export_range(0, 5) var cone_level: int = 0:
     set(value):
