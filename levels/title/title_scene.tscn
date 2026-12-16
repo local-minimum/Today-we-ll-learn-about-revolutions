@@ -1,0 +1,244 @@
+[gd_scene format=3 uid="uid://b6bqqcdsoy65c"]
+
+[ext_resource type="Script" uid="uid://hnkctrp47vd0" path="res://levels/title/title_scene.gd" id="1_2pivk"]
+[ext_resource type="Texture2D" uid="uid://dmjx8g4b5ml0a" path="res://levels/title/timeline/timeline_bg.png" id="1_2wlno"]
+[ext_resource type="Texture2D" uid="uid://dinugs36kq8yj" path="res://levels/title/timeline/timeline_french_unknown.png" id="2_dhvib"]
+[ext_resource type="Texture2D" uid="uid://bwt0wcmyydas1" path="res://levels/title/timeline/timeline_french.png" id="3_hjujf"]
+[ext_resource type="Texture2D" uid="uid://dwjft5rihhyog" path="res://levels/title/timeline/timeline_ind_unknown.png" id="4_nqtjr"]
+[ext_resource type="Texture2D" uid="uid://cdni380j8x3h3" path="res://levels/title/timeline/timeline_ind.png" id="5_2pivk"]
+[ext_resource type="Texture2D" uid="uid://bb2571dfyo63k" path="res://levels/title/timeline/timeline_69_unknown.png" id="6_iua3v"]
+[ext_resource type="Texture2D" uid="uid://cii1qo7gcy0rf" path="res://levels/title/timeline/timeline_69.png" id="7_qc87r"]
+[ext_resource type="Texture2D" uid="uid://bhf40puu63qyr" path="res://levels/title/timeline/timeline_ddr_unknown.png" id="8_cbiwj"]
+[ext_resource type="Texture2D" uid="uid://cf7l6v0cro7ka" path="res://levels/title/timeline/timeline_ddr.png" id="9_ahjwm"]
+[ext_resource type="Script" uid="uid://bi60k1byosh6o" path="res://levels/title/level_select_button.gd" id="11_iua3v"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_nqtjr"]
+font_size = 72
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2pivk"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_iua3v"]
+
+[node name="Menu" type="Control" unique_id=871713044 node_paths=PackedStringArray("unknown_labels", "known_labels", "level_buttons")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2pivk")
+unlock_level = 0
+levels = Array[String](["uid://mhcx5215l3cd", "uid://bh4rfvcpakn7r", "uid://bdmaun7gxy2dy", "uid://c4vlvluu3pmpu"])
+unknown_labels = [NodePath("MarginContainer/Timeline/French unknown"), NodePath("MarginContainer/Timeline/Industrial unknown"), NodePath("MarginContainer/Timeline/69 unknown"), NodePath("MarginContainer/Timeline/DDR unknown")]
+known_labels = [NodePath("MarginContainer/Timeline/French"), NodePath("MarginContainer/Timeline/Industrial"), NodePath("MarginContainer/Timeline/69"), NodePath("MarginContainer/Timeline/DDR")]
+level_buttons = [NodePath("MarginContainer/Timeline/French Button")]
+hover_color = Color(0.97287554, 0.6750444, 0.74766684, 1)
+hover_press_color = Color(0.9504455, 0.3957184, 0.5719616, 1)
+disable_color = Color(0.18431373, 0.18431373, 0.18431373, 0.9019608)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=55900567]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=1885203174]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Today we'll learn about revolutions!"
+label_settings = SubResource("LabelSettings_nqtjr")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Timeline" type="Control" parent="MarginContainer" unique_id=1933495211]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 8
+
+[node name="Background" type="TextureRect" parent="MarginContainer/Timeline" unique_id=302022271]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("1_2wlno")
+
+[node name="French unknown" type="TextureRect" parent="MarginContainer/Timeline" unique_id=1321420978]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("2_dhvib")
+
+[node name="French" type="TextureRect" parent="MarginContainer/Timeline" unique_id=359256972]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -511.0
+offset_top = -256.0
+offset_right = 513.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("3_hjujf")
+
+[node name="Industrial unknown" type="TextureRect" parent="MarginContainer/Timeline" unique_id=1438730611]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -511.0
+offset_top = -256.0
+offset_right = 513.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("4_nqtjr")
+
+[node name="Industrial" type="TextureRect" parent="MarginContainer/Timeline" unique_id=605658852]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -511.0
+offset_top = -256.0
+offset_right = 513.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("5_2pivk")
+
+[node name="69 unknown" type="TextureRect" parent="MarginContainer/Timeline" unique_id=101717214]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -511.0
+offset_top = -256.0
+offset_right = 513.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("6_iua3v")
+
+[node name="69" type="TextureRect" parent="MarginContainer/Timeline" unique_id=1965611750]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -511.0
+offset_top = -256.0
+offset_right = 513.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("7_qc87r")
+
+[node name="DDR unknown" type="TextureRect" parent="MarginContainer/Timeline" unique_id=581461158]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -511.0
+offset_top = -256.0
+offset_right = 513.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("8_cbiwj")
+
+[node name="DDR" type="TextureRect" parent="MarginContainer/Timeline" unique_id=517368438]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -511.0
+offset_top = -256.0
+offset_right = 513.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("9_ahjwm")
+
+[node name="French Button" type="Button" parent="MarginContainer/Timeline" unique_id=984814833 node_paths=PackedStringArray("title", "unkown", "known")]
+layout_mode = 0
+offset_left = 48.0
+offset_top = -190.0
+offset_right = 227.0
+offset_bottom = -27.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2pivk")
+button_group = SubResource("ButtonGroup_iua3v")
+script = ExtResource("11_iua3v")
+title = NodePath("../../..")
+unkown = NodePath("../French unknown")
+known = NodePath("../French")
+
+[node name="Industrial Button" type="Button" parent="MarginContainer/Timeline" unique_id=803342572 node_paths=PackedStringArray("title", "unkown", "known")]
+layout_mode = 0
+offset_left = 232.0
+offset_top = -190.0
+offset_right = 509.0
+offset_bottom = -27.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2pivk")
+button_group = SubResource("ButtonGroup_iua3v")
+script = ExtResource("11_iua3v")
+idx = 1
+title = NodePath("../../..")
+unkown = NodePath("../Industrial unknown")
+known = NodePath("../Industrial")
+
+[node name="69 Button" type="Button" parent="MarginContainer/Timeline" unique_id=1699908502 node_paths=PackedStringArray("title", "unkown", "known")]
+layout_mode = 0
+offset_left = 684.0
+offset_top = -190.0
+offset_right = 859.0
+offset_bottom = -27.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2pivk")
+button_group = SubResource("ButtonGroup_iua3v")
+script = ExtResource("11_iua3v")
+idx = 2
+title = NodePath("../../..")
+unkown = NodePath("../69 unknown")
+known = NodePath("../69")
+
+[node name="DDR Button" type="Button" parent="MarginContainer/Timeline" unique_id=59652914 node_paths=PackedStringArray("title", "unkown", "known")]
+layout_mode = 0
+offset_left = 869.0
+offset_top = -190.0
+offset_right = 1044.0
+offset_bottom = -27.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2pivk")
+button_group = SubResource("ButtonGroup_iua3v")
+script = ExtResource("11_iua3v")
+idx = 3
+title = NodePath("../../..")
+unkown = NodePath("../DDR unknown")
+known = NodePath("../DDR")

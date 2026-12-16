@@ -410,12 +410,12 @@ size = Vector3(10, 10, 10)
 
 [node name="game_box" parent="." unique_id=600929688 instance=ExtResource("1_1250b")]
 
-[node name="Outer Frame" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 861719083) index="0" unique_id=1906529659 node_paths=PackedStringArray("_inner_frame", "_pickup")]
+[node name="Outer Frame" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="0" unique_id=845001151 node_paths=PackedStringArray("_inner_frame", "_pickup")]
 script = ExtResource("2_bl33i")
 _inner_frame = NodePath("Inner Frame")
 _pickup = NodePath("../Pickup Tray Area")
 
-[node name="Inner Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 418870932) index="0" unique_id=1408551461]
+[node name="Inner Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="0" unique_id=1408551461]
 
 [node name="Inner Frame West" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Inner Frame Body" unique_id=363537283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.232, 0.075, 0)
@@ -433,7 +433,7 @@ shape = SubResource("BoxShape3D_ujget")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.075, 1.232)
 shape = SubResource("BoxShape3D_ujget")
 
-[node name="Board Surface" type="CSGBox3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 418870932) index="1" unique_id=147474440 node_paths=PackedStringArray("start_point", "_board_collision_shape")]
+[node name="Board Surface" type="CSGBox3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="1" unique_id=147474440 node_paths=PackedStringArray("start_point", "_board_collision_shape")]
 size = Vector3(2.5, 0.1, 2.5)
 material = SubResource("StandardMaterial3D_cgb6x")
 script = ExtResource("4_noem2")
@@ -601,7 +601,7 @@ shape = SubResource("ConvexPolygonShape3D_ry7ec")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.061948866, 0.029999994, -0.3)
 mesh = SubResource("ArrayMesh_2oc3o")
 script = ExtResource("9_bu8im")
-speed = -200.0
+speed = -125.0
 
 [node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/GearSmall" unique_id=2018303268]
 physics_material_override = SubResource("PhysicsMaterial_lpeye")
@@ -625,7 +625,7 @@ shape = SubResource("ConcavePolygonShape3D_lpeye")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49421772, 0.029999994, 0.9059048)
 mesh = SubResource("ArrayMesh_2oc3o")
 script = ExtResource("9_bu8im")
-speed = 100.0
+speed = 60.0
 
 [node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/GearSmall5" unique_id=1548827148]
 physics_material_override = SubResource("PhysicsMaterial_lpeye")
@@ -637,7 +637,7 @@ shape = SubResource("ConcavePolygonShape3D_lpeye")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9274137, 0.029999994, 0.5059048)
 mesh = SubResource("ArrayMesh_2oc3o")
 script = ExtResource("9_bu8im")
-speed = 100.0
+speed = 90.0
 
 [node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/GearSmall6" unique_id=879173742]
 physics_material_override = SubResource("PhysicsMaterial_lpeye")
@@ -649,7 +649,7 @@ shape = SubResource("ConcavePolygonShape3D_lpeye")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28864428, 0.029999994, -0.3)
 mesh = SubResource("ArrayMesh_2oc3o")
 script = ExtResource("9_bu8im")
-speed = 200.0
+speed = 75.0
 
 [node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/GearSmall2" unique_id=2070113559]
 physics_material_override = SubResource("PhysicsMaterial_lpeye")
@@ -2226,7 +2226,7 @@ shape = SubResource("BoxShape3D_ahwro")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.075, 1.327)
 shape = SubResource("BoxShape3D_ahwro")
 
-[node name="Box Body" type="StaticBody3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 861719083) index="3" unique_id=1400670398]
+[node name="Box Body" type="StaticBody3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="3" unique_id=1400670398]
 
 [node name="Box West" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1764025402]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4234122, -0.41333008, 0)
@@ -2290,7 +2290,7 @@ shape = SubResource("BoxShape3D_qi8x7")
 transform = Transform3D(-4.371139e-08, 0.9999999, 4.371139e-08, 0, -4.3711385e-08, 1, 1, 4.3711385e-08, 1.9106855e-15, 0.97595847, -0.9140873, 1.5638093)
 shape = SubResource("BoxShape3D_qi8x7")
 
-[node name="Bottom Box Conveyor" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 861719083) index="4" unique_id=1272001110]
+[node name="Bottom Box Conveyor" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="4" unique_id=1272001110]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2878006, -0.80228496, 1.181224)
 collision_layer = 0
 collision_mask = 16
@@ -2302,7 +2302,7 @@ _force = 100.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.034936547)
 shape = SubResource("BoxShape3D_7itv5")
 
-[node name="Stuck Detector" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 861719083) index="5" unique_id=96902442 node_paths=PackedStringArray("board", "tray", "insta_teleport")]
+[node name="Stuck Detector" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="5" unique_id=96902442 node_paths=PackedStringArray("board", "tray", "insta_teleport")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5595284, 0)
 collision_layer = 0
 collision_mask = 16
@@ -2317,7 +2317,7 @@ insta_teleport = NodePath("../Pickup Tray Area/Pickup Tray Area Collider")
 transform = Transform3D(0.9975811, 0.06951251, 0, -0.06939101, 0.99583745, -0.05909978, -0.0041081747, 0.05895683, 0.9982521, 0, -0.27984697, 0)
 shape = SubResource("BoxShape3D_a0k4t")
 
-[node name="Pickup Tray Area" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 861719083) index="6" unique_id=676301357 node_paths=PackedStringArray("board", "resque_position")]
+[node name="Pickup Tray Area" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="6" unique_id=676301357 node_paths=PackedStringArray("board", "resque_position")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1901104, -0.79340684, 1.5749717)
 collision_mask = 16
 monitorable = false
