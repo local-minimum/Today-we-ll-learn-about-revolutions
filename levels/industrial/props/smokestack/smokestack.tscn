@@ -44,16 +44,16 @@ render_priority = 0
 shader = ExtResource("2_ktr83")
 shader_parameter/dissolve_texture = ExtResource("3_512vk")
 
-[sub_resource type="Curve" id="Curve_a5ii3"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.63740945, 0.43425727), 1.3344699, 1.3344699, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+[sub_resource type="Curve" id="Curve_qx0to"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.39610392, 0.7415731), 0.0, 0.0, 0, 0, Vector2(1, 0.8764045), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_knqmf"]
 texture_mode = 1
-curve = SubResource("Curve_a5ii3")
+curve = SubResource("Curve_qx0to")
 
 [sub_resource type="Gradient" id="Gradient_ti7on"]
-offsets = PackedFloat32Array(0, 0.7109375, 1)
+offsets = PackedFloat32Array(0, 0.390625, 1)
 colors = PackedColorArray(0, 0, 0, 1, 0.3046875, 0.3046875, 0.3046875, 1, 1, 1, 1, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_lesw7"]
@@ -66,8 +66,8 @@ angle_max = 180.00002
 initial_velocity_min = 0.099999994
 initial_velocity_max = 0.19999999
 gravity = Vector3(0, 0.5, 0)
-scale_min = 0.79999995
-scale_max = 1.1999999
+scale_min = 0.5
+scale_max = 0.79999995
 color_ramp = SubResource("GradientTexture1D_lesw7")
 alpha_curve = SubResource("CurveTexture_knqmf")
 
@@ -84,7 +84,6 @@ mesh = SubResource("ArrayMesh_wenvh")
 [node name="Smoke Particles" type="GPUParticles3D" parent="SmokestackMesh" unique_id=387226372]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9443793, 0)
 material_override = SubResource("ShaderMaterial_lvymj")
-emitting = false
 amount = 20
 lifetime = 4.0
 process_material = SubResource("ParticleProcessMaterial_bfdhi")
