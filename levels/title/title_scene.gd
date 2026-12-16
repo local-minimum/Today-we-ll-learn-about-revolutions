@@ -1,7 +1,7 @@
 extends Control
 class_name TitleScene
 
-@export var unlock_level: int = 4
+@export var unlock_level: int = 0
 @export_file("*.tscn") var levels: Array[String]
 @export var unknown_labels: Array[Control]
 @export var known_labels: Array[Control]
@@ -25,8 +25,8 @@ func _ready() -> void:
             known_labels[idx].hide()
             if idx != unlock_level:
                 unknown_labels[idx].modulate *= 0.5
-            else:
                 level_buttons[idx].disabled = true
+                level_buttons[idx].mouse_default_cursor_shape = Control.CURSOR_ARROW
 
 
 func load_level(idx: int) -> void:

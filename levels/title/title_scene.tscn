@@ -17,7 +17,15 @@ font_size = 72
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2pivk"]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_iua3v"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eo8t6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8kesk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_do6aw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7g6mk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cgik1"]
 
 [node name="Menu" type="Control" unique_id=871713044 node_paths=PackedStringArray("unknown_labels", "known_labels", "level_buttons")]
 layout_mode = 3
@@ -27,11 +35,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2pivk")
-unlock_level = 0
+unlock_level = 2
 levels = Array[String](["uid://mhcx5215l3cd", "uid://bh4rfvcpakn7r", "uid://bdmaun7gxy2dy", "uid://c4vlvluu3pmpu"])
 unknown_labels = [NodePath("MarginContainer/Timeline/French unknown"), NodePath("MarginContainer/Timeline/Industrial unknown"), NodePath("MarginContainer/Timeline/69 unknown"), NodePath("MarginContainer/Timeline/DDR unknown")]
 known_labels = [NodePath("MarginContainer/Timeline/French"), NodePath("MarginContainer/Timeline/Industrial"), NodePath("MarginContainer/Timeline/69"), NodePath("MarginContainer/Timeline/DDR")]
-level_buttons = [NodePath("MarginContainer/Timeline/French Button")]
+level_buttons = [NodePath("MarginContainer/Timeline/French Button"), NodePath("MarginContainer/Timeline/Industrial Button"), NodePath("MarginContainer/Timeline/69 Button"), NodePath("MarginContainer/Timeline/DDR Button")]
 hover_color = Color(0.97287554, 0.6750444, 0.74766684, 1)
 hover_press_color = Color(0.9504455, 0.3957184, 0.5719616, 1)
 disable_color = Color(0.18431373, 0.18431373, 0.18431373, 0.9019608)
@@ -194,8 +202,13 @@ offset_left = 48.0
 offset_top = -190.0
 offset_right = 227.0
 offset_bottom = -27.0
+mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_2pivk")
-button_group = SubResource("ButtonGroup_iua3v")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_eo8t6")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_8kesk")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_do6aw")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_7g6mk")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cgik1")
 script = ExtResource("11_iua3v")
 title = NodePath("../../..")
 unkown = NodePath("../French unknown")
@@ -207,8 +220,13 @@ offset_left = 232.0
 offset_top = -190.0
 offset_right = 509.0
 offset_bottom = -27.0
+mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_2pivk")
-button_group = SubResource("ButtonGroup_iua3v")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_eo8t6")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_8kesk")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_do6aw")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_7g6mk")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cgik1")
 script = ExtResource("11_iua3v")
 idx = 1
 title = NodePath("../../..")
@@ -221,8 +239,13 @@ offset_left = 684.0
 offset_top = -190.0
 offset_right = 859.0
 offset_bottom = -27.0
+mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_2pivk")
-button_group = SubResource("ButtonGroup_iua3v")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_eo8t6")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_8kesk")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_do6aw")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_7g6mk")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cgik1")
 script = ExtResource("11_iua3v")
 idx = 2
 title = NodePath("../../..")
@@ -235,8 +258,13 @@ offset_left = 869.0
 offset_top = -190.0
 offset_right = 1044.0
 offset_bottom = -27.0
+mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_2pivk")
-button_group = SubResource("ButtonGroup_iua3v")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_eo8t6")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_8kesk")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_do6aw")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_7g6mk")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cgik1")
 script = ExtResource("11_iua3v")
 idx = 3
 title = NodePath("../../..")
