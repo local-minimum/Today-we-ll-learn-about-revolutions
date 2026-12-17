@@ -84,6 +84,7 @@ mesh = SubResource("ArrayMesh_wenvh")
 [node name="Smoke Particles" type="GPUParticles3D" parent="SmokestackMesh" unique_id=387226372]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9443793, 0)
 material_override = SubResource("ShaderMaterial_lvymj")
+emitting = false
 amount = 20
 lifetime = 4.0
 process_material = SubResource("ParticleProcessMaterial_bfdhi")
