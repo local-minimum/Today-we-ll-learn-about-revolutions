@@ -35,7 +35,7 @@
 # 69
 - [ ] Delay ball drop
 - [x] Launch rocket
-- [ ] Can miss rocket launcher
+- [x] Can miss rocket launcher
 - [ ] Land rocket on the moon?
 - [ ] Can you revert to previous checkpt?
 
