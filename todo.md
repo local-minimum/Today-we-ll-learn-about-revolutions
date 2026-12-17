@@ -3,6 +3,9 @@
 - [x] Cones
 - [x] Reset tilts on death
 - [x] Reduce default tilt speed
+- [ ] Reuse new cam
+- [ ] Refactor impulse control
+- [ ]
 
 # Settings
 - [ ] Tilt speed
@@ -23,3 +26,7 @@
 - [x] Layout
 - [x] Fix line
 - [ ] Improve small gears a little?
+
+# 69
+- [ ] Delay ball drop
+- [ ] Launch rocket
