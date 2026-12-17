@@ -37,4 +37,5 @@
 - [ ] Can you revert to previous checkpt?
 
 # DDR
-- [ ] Force zone on machine
+- [x] Force zone on machine
+- [ ] Replace basic fences with something

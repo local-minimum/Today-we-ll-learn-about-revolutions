@@ -190,7 +190,7 @@ collision_mask = 16
 input_ray_pickable = false
 monitorable = false
 script = ExtResource("9_dhgla")
-_force = 60.0
+_force = 45.0
 
 [node name="Force Zone Col" type="CollisionShape3D" parent="Force Zone" unique_id=1658793096]
 shape = SubResource("BoxShape3D_ctjjv")
