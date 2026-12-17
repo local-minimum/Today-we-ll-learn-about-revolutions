@@ -406,14 +406,13 @@ size = Vector3(0.54342043, 0.32109374, 0.30964357)
 [sub_resource type="BoxShape3D" id="BoxShape3D_yh5nt"]
 size = Vector3(10, 10, 10)
 
-[node name="Game Root" type="Node3D" unique_id=813584800]
+[node name="Game Root" type="Node3D" unique_id=813584800 node_paths=PackedStringArray("_outer_frame", "_inner_frame", "_pickup")]
+script = ExtResource("2_bl33i")
+_outer_frame = NodePath("game_box/Box/Outer Frame")
+_inner_frame = NodePath("game_box/Box/Outer Frame/Inner Frame")
+_pickup = NodePath("game_box/Box/Pickup Tray Area")
 
 [node name="game_box" parent="." unique_id=600929688 instance=ExtResource("1_1250b")]
-
-[node name="Outer Frame" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="0" unique_id=845001151 node_paths=PackedStringArray("_inner_frame", "_pickup")]
-script = ExtResource("2_bl33i")
-_inner_frame = NodePath("Inner Frame")
-_pickup = NodePath("../Pickup Tray Area")
 
 [node name="Inner Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="0" unique_id=1408551461]
 
@@ -2208,7 +2207,7 @@ next_trail = NodePath("../Trail End")
 transform = Transform3D(-1.299676, 0.029025828, 1.2687592e-09, 0, -5.6824803e-08, 1.3, 0.029025828, 1.299676, 5.6810638e-08, 1.1139894, 0.025505496, -0.50989616)
 previous_trail = NodePath("../Trail Straight38")
 
-[node name="Outer Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame" index="1" unique_id=1738686774]
+[node name="Outer Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame" parent_id_path=PackedInt32Array(600929688, 845001151) index="1" unique_id=1738686774]
 
 [node name="OuterFrame West" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Outer Frame Body" unique_id=2104036508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.327, 0.075, 0)
@@ -2308,7 +2307,7 @@ collision_layer = 0
 collision_mask = 16
 monitorable = false
 script = ExtResource("14_5ajt6")
-board = NodePath("../Outer Frame")
+board = NodePath("../../..")
 stuck_time = 8000
 tray = NodePath("../Pickup Tray Area")
 insta_teleport = NodePath("../Pickup Tray Area/Pickup Tray Area Collider")
