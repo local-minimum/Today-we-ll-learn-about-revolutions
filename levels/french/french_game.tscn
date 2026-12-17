@@ -551,16 +551,6 @@ mesh = ExtResource("15_bml2k")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Croissant/StaticBody3D" unique_id=250761539]
 shape = SubResource("ConcavePolygonShape3D_w6xor")
 
-[node name="Croissant2" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1678846789]
-transform = Transform3D(0.5735763, 0, -0.819152, 0, 1, 0, 0.819152, 0, 0.5735763, 0.7800001, 0.014999999, 0.24000001)
-material_override = ExtResource("15_o3xis")
-mesh = ExtResource("15_bml2k")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Croissant2" unique_id=2021946560]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Croissant2/StaticBody3D" unique_id=715127236]
-shape = SubResource("ConcavePolygonShape3D_w6xor")
-
 [node name="Croissant5" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=950081752]
 transform = Transform3D(0.6427876, 0, 0.7660442, 0, 1, 0, -0.7660442, 0, 0.6427876, 0.6400001, 0.014999999, 0.76)
 material_override = ExtResource("15_o3xis")
@@ -582,7 +572,7 @@ mesh = ExtResource("15_bml2k")
 shape = SubResource("ConcavePolygonShape3D_w6xor")
 
 [node name="Croissant3" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1182661143]
-transform = Transform3D(0.5735763, 0, -0.819152, 0, 1, 0, 0.819152, 0, 0.5735763, 0.7800001, 0.014999999, 0.24000001)
+transform = Transform3D(0.5735763, 0, -0.819152, 0, 1, 0, 0.819152, 0, 0.5735763, 0.8266561, 0.014999999, 0.24000001)
 material_override = ExtResource("15_o3xis")
 mesh = ExtResource("15_bml2k")
 
