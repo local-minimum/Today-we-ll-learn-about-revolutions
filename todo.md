@@ -5,7 +5,8 @@
 - [x] Reduce default tilt speed
 - [x] Reuse new cam
 - [x] Refactor impulse control
-- [ ] Move grid center in shader
+- [ ] ~Move grid center in shader~ We don't use grid
+- [ ] Investigate triggering end too early
 
 # Settings
 - [ ] Tilt speed
@@ -13,7 +14,9 @@
 - [ ] Game modes: Checkpoints
 
 # Start screen
+- [ ] Make nice
 - [ ] Level selection
+- [ ] Current layout don't work in fullscreen
 
 # France
 - [x] Guilliotine actions
