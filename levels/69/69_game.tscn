@@ -732,7 +732,7 @@ previous_trail = NodePath("../Trail Straight51")
 next_trail = NodePath("../Trail Straight53")
 
 [node name="Rocket Launcher" type="Area3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Straight52" unique_id=2091917150 node_paths=PackedStringArray("board", "rocket", "required_trail")]
-transform = Transform3D(1, 7.450581e-09, 2.1827873e-11, 0, 1, 1.1641532e-10, -4.3655746e-11, 0, 1, 0.02717907, 0.020267248, 3.5069883e-05)
+transform = Transform3D(1, 1.4901161e-08, 2.910383e-11, 0, 1, 2.3283064e-10, -1.0186341e-10, 0, 1, 0.1290161, 0.033007264, 0.000104833394)
 collision_layer = 0
 collision_mask = 16
 input_ray_pickable = false
@@ -742,7 +742,7 @@ board = NodePath("../../../../../../../..")
 rocket = NodePath("../../../Decorations/Props/Rocket")
 required_trail = NodePath("..")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Straight52/Rocket Launcher" unique_id=34557652]
+[node name="Rocket Launcher Col" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Straight52/Rocket Launcher" unique_id=34557652]
 transform = Transform3D(1, 7.450581e-09, 2.1827873e-11, 0, 1, 1.1641532e-10, -4.3655746e-11, 0, 1, -4.992634e-05, -8.6426735e-05, 0.08866632)
 shape = SubResource("SphereShape3D_lpeye")
 

@@ -31,6 +31,7 @@
 
 # 69
 - [ ] Delay ball drop
-- [ ] Launch rocket
+- [x] Launch rocket
+- [ ] Can miss rocket launcher
 
 # DDR
