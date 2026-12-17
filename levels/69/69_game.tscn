@@ -105,6 +105,10 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_pls3c")
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_61qp6"]
+height = 0.011111001
+radius = 0.049327
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qx0to"]
 albedo_color = Color(0.756642, 0.2785108, 0, 1)
 roughness = 0.6
@@ -318,7 +322,7 @@ _pickup = NodePath("game_box/Box/Pickup Tray Area")
 
 [node name="game_box" parent="." unique_id=600929688 instance=ExtResource("1_ddja3")]
 
-[node name="Inner Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 418870932) index="0" unique_id=1408551461]
+[node name="Inner Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="0" unique_id=1408551461]
 
 [node name="Inner Frame West" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Inner Frame Body" unique_id=363537283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.232, 0.075, 0)
@@ -336,7 +340,7 @@ shape = SubResource("BoxShape3D_ujget")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.075, 1.232)
 shape = SubResource("BoxShape3D_ujget")
 
-[node name="Board Surface" type="CSGBox3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 418870932) index="1" unique_id=147474440 node_paths=PackedStringArray("start_point", "_board_collision_shape", "_trail_start")]
+[node name="Board Surface" type="CSGBox3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="1" unique_id=147474440 node_paths=PackedStringArray("start_point", "_board_collision_shape", "_trail_start")]
 size = Vector3(2.5, 0.1, 2.5)
 material = SubResource("ShaderMaterial_g1jnf")
 script = ExtResource("4_krpaj")
@@ -344,7 +348,6 @@ start_point = NodePath("Ball Spawn")
 _board_collision_shape = NodePath("Board Body/Board Body Shape")
 _reset_trail_on_respawn = true
 _trail_start = NodePath("Trail/Trail Start")
-cone_level = 1
 
 [node name="Board Body" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=731463649]
 collision_layer = 2
@@ -403,16 +406,224 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 [node name="Props" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=110518184]
 
 [node name="Flower" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=1565414269]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.055120286, 0.050169975, 0.60945535)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.117383, 0.050169975, 0.5320986)
 mesh = SubResource("ArrayMesh_5fhoy")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower" unique_id=508635658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower/StaticBody3D" unique_id=1801768517]
+shape = SubResource("CylinderShape3D_61qp6")
+
 [node name="Flower2" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=1847057748]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06164125, 0.050169975, 0.60945535)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13333777, 0.050169975, 0.60379505)
 mesh = SubResource("ArrayMesh_mtuuk")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower2" unique_id=2140694714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower2/StaticBody3D" unique_id=1155552921]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower22" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=424827233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1425978, 0.050169975, 0.5653803)
+mesh = SubResource("ArrayMesh_mtuuk")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower22" unique_id=1090484648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower22/StaticBody3D" unique_id=697457326]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower17" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=2108946580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.71062243, 0.050169975, 0.9087848)
+mesh = SubResource("ArrayMesh_mtuuk")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower17" unique_id=256776153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower17/StaticBody3D" unique_id=939477445]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower20" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=978591310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.60119855, 0.050169975, 0.6619992)
+mesh = SubResource("ArrayMesh_mtuuk")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower20" unique_id=1642817689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower20/StaticBody3D" unique_id=1945165255]
+shape = SubResource("CylinderShape3D_61qp6")
+
 [node name="Flower3" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=570443130]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007888526, 0.050169975, 0.51922894)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008517414, 0.050169975, 0.54187)
 mesh = SubResource("ArrayMesh_j0w7l")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower3" unique_id=1064576090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower3/StaticBody3D" unique_id=2051810964]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower21" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=1458737537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1376779, 0.050169975, 1.1169268)
+mesh = SubResource("ArrayMesh_j0w7l")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower21" unique_id=1005659046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower21/StaticBody3D" unique_id=235036555]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower4" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=1756060199]
+transform = Transform3D(0.3470571, 0, 0.937844, 0, 1, 0, -0.937844, 0, 0.3470571, -0.79861563, 0.050169975, -0.27180094)
+mesh = SubResource("ArrayMesh_5fhoy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower4" unique_id=1041274426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower4/StaticBody3D" unique_id=53800962]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower5" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=1938891142]
+transform = Transform3D(0.3470571, 0, 0.937844, 0, 1, 0, -0.937844, 0, 0.3470571, -0.81838995, 0.050169975, -0.011781253)
+mesh = SubResource("ArrayMesh_mtuuk")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower5" unique_id=592213583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower5/StaticBody3D" unique_id=690167348]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower6" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=1759696526]
+transform = Transform3D(0.3470571, 0, 0.937844, 0, 1, 0, -0.937844, 0, 0.3470571, -0.8331462, 0.050169975, -0.1503348)
+mesh = SubResource("ArrayMesh_j0w7l")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower6" unique_id=821443117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower6/StaticBody3D" unique_id=1541345532]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower7" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=1429306044]
+transform = Transform3D(0.99433595, 0, -0.106282294, 0, 1, 0, 0.106282294, 0, 0.99433595, 0.1316765, 0.050169975, -0.83512783)
+mesh = SubResource("ArrayMesh_5fhoy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower7" unique_id=567124430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower7/StaticBody3D" unique_id=2058248554]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower8" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=1279114682]
+transform = Transform3D(0.99433595, 0, -0.106282294, 0, 1, 0, 0.106282294, 0, 0.99433595, -0.1252442, 0.050169975, -0.7904847)
+mesh = SubResource("ArrayMesh_mtuuk")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower8" unique_id=1619515853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower8/StaticBody3D" unique_id=741958499]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower9" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=1748481089]
+transform = Transform3D(0.99433595, 0, -0.106282294, 0, 1, 0, 0.106282294, 0, 0.99433595, 0.0054507256, 0.050169975, -0.8387928)
+mesh = SubResource("ArrayMesh_j0w7l")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower9" unique_id=1386489377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower9/StaticBody3D" unique_id=2052311135]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower10" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=607340167]
+transform = Transform3D(0.91281134, 0, -0.4083814, 0, 1, 0, 0.4083814, 0, 0.91281134, -0.55293876, 0.050169975, -0.8044907)
+mesh = SubResource("ArrayMesh_5fhoy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower10" unique_id=1161518831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower10/StaticBody3D" unique_id=1925797451]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower15" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=602541330]
+transform = Transform3D(0.91281134, 0, -0.4083814, 0, 1, 0, 0.4083814, 0, 0.91281134, 0.49302214, 0.050169975, 0.921942)
+mesh = SubResource("ArrayMesh_5fhoy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower15" unique_id=1380560161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower15/StaticBody3D" unique_id=819622609]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower18" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=145245199]
+transform = Transform3D(0.91281134, 0, -0.4083814, 0, 1, 0, 0.4083814, 0, 0.91281134, 0.7549407, 0.050169975, 0.809026)
+mesh = SubResource("ArrayMesh_5fhoy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower18" unique_id=1723700778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower18/StaticBody3D" unique_id=747156090]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower11" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=454441396]
+transform = Transform3D(0.91281134, 0, -0.4083814, 0, 1, 0, 0.4083814, 0, 0.91281134, -0.81107897, 0.050169975, -0.84143513)
+mesh = SubResource("ArrayMesh_mtuuk")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower11" unique_id=2132650955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower11/StaticBody3D" unique_id=775268817]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower14" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=365179464]
+transform = Transform3D(0.91281134, 0, -0.4083814, 0, 1, 0, 0.4083814, 0, 0.91281134, -0.20609719, 0.050169975, -0.53260934)
+mesh = SubResource("ArrayMesh_mtuuk")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower14" unique_id=1342384034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower14/StaticBody3D" unique_id=127270889]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower12" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=1898877216]
+transform = Transform3D(0.91281134, 0, -0.4083814, 0, 1, 0, 0.4083814, 0, 0.91281134, -0.67185247, 0.050169975, -0.84698665)
+mesh = SubResource("ArrayMesh_j0w7l")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower12" unique_id=985558882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower12/StaticBody3D" unique_id=509581321]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower13" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=2071309990]
+transform = Transform3D(0.91281134, 0, -0.4083814, 0, 1, 0, 0.4083814, 0, 0.91281134, 0.7122662, 0.050169975, 0.2525221)
+mesh = SubResource("ArrayMesh_j0w7l")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower13" unique_id=1741748941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower13/StaticBody3D" unique_id=1087597671]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower16" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=1529246707]
+transform = Transform3D(0.91281134, 0, -0.4083814, 0, 1, 0, 0.4083814, 0, 0.91281134, 0.6063349, 0.050169975, 0.9439875)
+mesh = SubResource("ArrayMesh_j0w7l")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower16" unique_id=585282408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower16/StaticBody3D" unique_id=639876626]
+shape = SubResource("CylinderShape3D_61qp6")
+
+[node name="Flower19" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=571877293]
+transform = Transform3D(0.91281134, 0, -0.4083814, 0, 1, 0, 0.4083814, 0, 0.91281134, 0.70062566, 0.050169975, 0.71931946)
+mesh = SubResource("ArrayMesh_j0w7l")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower19" unique_id=1766953366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0010685003, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Flower19/StaticBody3D" unique_id=2063416024]
+shape = SubResource("CylinderShape3D_61qp6")
 
 [node name="Bra" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=1111629885 node_paths=PackedStringArray("ball_start_trail") instance=ExtResource("8_lp2fh")]
 transform = Transform3D(-4.3685862e-08, -0.034170855, -0.999416, -1.4936555e-09, 0.999416, -0.034170855, 1, 0, -4.371139e-08, -1.0794997, 0.0240354, -1.0454165)
@@ -1075,7 +1286,7 @@ _next_scene = "uid://c4vlvluu3pmpu"
 _delay = 0.5
 previous_trail = NodePath("../Trail Straight82")
 
-[node name="Outer Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame" parent_id_path=PackedInt32Array(600929688, 1906529659) index="1" unique_id=1738686774]
+[node name="Outer Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame" parent_id_path=PackedInt32Array(600929688, 845001151) index="1" unique_id=1738686774]
 
 [node name="OuterFrame West" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Outer Frame Body" unique_id=2104036508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.327, 0.075, 0)
@@ -1093,7 +1304,7 @@ shape = SubResource("BoxShape3D_ahwro")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.075, 1.327)
 shape = SubResource("BoxShape3D_ahwro")
 
-[node name="Box Body" type="StaticBody3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 861719083) index="3" unique_id=1400670398]
+[node name="Box Body" type="StaticBody3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="3" unique_id=1400670398]
 
 [node name="Box West" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1764025402]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4234122, -0.41333008, 0)
@@ -1157,7 +1368,7 @@ shape = SubResource("BoxShape3D_qi8x7")
 transform = Transform3D(-4.371139e-08, 0.9999999, 4.371139e-08, 0, -4.3711385e-08, 1, 1, 4.3711385e-08, 1.9106855e-15, 0.97595847, -0.9140873, 1.5638093)
 shape = SubResource("BoxShape3D_qi8x7")
 
-[node name="Bottom Box Conveyor" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 861719083) index="4" unique_id=1272001110]
+[node name="Bottom Box Conveyor" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="4" unique_id=1272001110]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2878006, -0.80228496, 1.181224)
 collision_layer = 0
 collision_mask = 16
@@ -1169,7 +1380,7 @@ _force = 100.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.034936547)
 shape = SubResource("BoxShape3D_7itv5")
 
-[node name="Stuck Detector" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 861719083) index="5" unique_id=96902442 node_paths=PackedStringArray("board", "tray", "insta_teleport")]
+[node name="Stuck Detector" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="5" unique_id=96902442 node_paths=PackedStringArray("board", "tray", "insta_teleport")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5595284, 0)
 collision_layer = 0
 collision_mask = 16
@@ -1184,7 +1395,7 @@ insta_teleport = NodePath("../Pickup Tray Area/Pickup Tray Area Collider")
 transform = Transform3D(0.9975811, 0.06951251, 0, -0.06939101, 0.99583745, -0.05909978, -0.0041081747, 0.05895683, 0.9982521, 0, -0.27984697, 0)
 shape = SubResource("BoxShape3D_a0k4t")
 
-[node name="Pickup Tray Area" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 861719083) index="6" unique_id=676301357 node_paths=PackedStringArray("board", "resque_position")]
+[node name="Pickup Tray Area" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="6" unique_id=676301357 node_paths=PackedStringArray("board", "resque_position")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1901104, -0.79340684, 1.5749717)
 collision_mask = 16
 monitorable = false
