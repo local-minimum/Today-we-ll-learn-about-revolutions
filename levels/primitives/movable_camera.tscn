@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b5sefsldqm64w"]
+
+[ext_resource type="Script" uid="uid://cefrmdgnpj6ih" path="res://levels/industrial/camera_mover.gd" id="1_j7f0d"]
+
+[node name="MovableCamera" type="Node3D" unique_id=1005127135 node_paths=PackedStringArray("ball")]
+script = ExtResource("1_j7f0d")
+ball = NodePath("")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=826025978]
+transform = Transform3D(1, 0, 0, 0, 0.3233497, 0.9462795, 0, -0.9462795, 0.3233497, 0, 4.921, 1.882)
+fov = 40.0
+size = 3.74

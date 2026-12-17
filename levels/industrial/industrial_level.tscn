@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://it40dif0rjle" path="res://levels/industrial/industrial_game.tscn" id="1_70ees"]
 [ext_resource type="Script" uid="uid://yiputluxcpbq" path="res://levels/player_ball.gd" id="2_ysag4"]
-[ext_resource type="Script" uid="uid://cefrmdgnpj6ih" path="res://levels/industrial/camera_mover.gd" id="3_p477v"]
+[ext_resource type="PackedScene" uid="uid://b5sefsldqm64w" path="res://levels/primitives/movable_camera.tscn" id="3_p477v"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ibyl7"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -52,11 +52,5 @@ mesh = SubResource("SphereMesh_6sncr")
 [node name="Player Ball Collision" type="CollisionShape3D" parent="Player Ball" unique_id=833630532]
 shape = SubResource("SphereShape3D_ufef1")
 
-[node name="MovableCamera" type="Node3D" parent="." unique_id=1053029314 node_paths=PackedStringArray("ball")]
-script = ExtResource("3_p477v")
+[node name="MovableCamera" parent="." unique_id=1005127135 node_paths=PackedStringArray("ball") instance=ExtResource("3_p477v")]
 ball = NodePath("../Player Ball")
-
-[node name="Camera3D" type="Camera3D" parent="MovableCamera" unique_id=1667657883]
-transform = Transform3D(1, 0, 0, 0, 0.3233497, 0.9462795, 0, -0.9462795, 0.3233497, 0, 4.921, 1.882)
-fov = 40.0
-size = 3.74

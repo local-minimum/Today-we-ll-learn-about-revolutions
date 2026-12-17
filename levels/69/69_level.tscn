@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://brfbaqiey82a2" path="res://levels/69/69_game.tscn" id="1_r27fj"]
 [ext_resource type="Script" uid="uid://yiputluxcpbq" path="res://levels/player_ball.gd" id="2_w7iu1"]
+[ext_resource type="PackedScene" uid="uid://b5sefsldqm64w" path="res://levels/primitives/movable_camera.tscn" id="3_ces08"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ibyl7"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -51,7 +52,5 @@ mesh = SubResource("SphereMesh_6sncr")
 [node name="Player Ball Collision" type="CollisionShape3D" parent="Player Ball" unique_id=833630532]
 shape = SubResource("SphereShape3D_ufef1")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1667657883]
-transform = Transform3D(1, 0, 0, 0, 0.3233497, 0.9462795, 0, -0.9462795, 0.3233497, -0.9773545, 4.92103, 1.881987)
-projection = 1
-size = 3.74
+[node name="MovableCamera" parent="." unique_id=1005127135 node_paths=PackedStringArray("ball") instance=ExtResource("3_ces08")]
+ball = NodePath("../Player Ball")

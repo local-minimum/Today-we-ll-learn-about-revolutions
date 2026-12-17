@@ -4,8 +4,8 @@
 - [x] Reset tilts on death
 - [x] Reduce default tilt speed
 - [ ] Reuse new cam
-- [ ] Refactor impulse control
-- [ ]
+- [x] Refactor impulse control
+- [ ] Move grid center in shader
 
 # Settings
 - [ ] Tilt speed
