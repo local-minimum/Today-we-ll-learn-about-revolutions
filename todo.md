@@ -34,6 +34,7 @@
 - [x] Launch rocket
 - [ ] Can miss rocket launcher
 - [ ] Land rocket on the moon?
+- [ ] Can you revert to previous checkpt?
 
 # DDR
 - [ ] Force zone on machine

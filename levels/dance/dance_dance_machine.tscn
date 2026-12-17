@@ -104,12 +104,17 @@ shadow_mesh = SubResource("ArrayMesh_2g6mb")
 [sub_resource type="BoxShape3D" id="BoxShape3D_ctjjv"]
 size = Vector3(0.6, 0.3, 0.6)
 
-[node name="DanceDanceMachine" type="Node3D" unique_id=595910747 node_paths=PackedStringArray("light_up_tiles", "force_zone")]
+[sub_resource type="SphereShape3D" id="SphereShape3D_dhgla"]
+radius = 0.044209674
+
+[node name="DanceDanceMachine" type="Node3D" unique_id=595910747 node_paths=PackedStringArray("light_up_tiles", "force_zone", "checkpoint_spawn", "area")]
 script = ExtResource("1_q02j3")
 pink_material = ExtResource("5_q02j3")
 blue_material = ExtResource("9_u88pk")
 light_up_tiles = [NodePath("LightTiles/TileN"), NodePath("LightTiles/TileS"), NodePath("LightTiles/TileE"), NodePath("LightTiles/TileW")]
 force_zone = NodePath("Force Zone")
+checkpoint_spawn = NodePath("BallSpawn")
+area = NodePath("Checkpoint Area")
 
 [node name="LightTiles" type="Node3D" parent="." unique_id=850509845]
 
@@ -189,3 +194,16 @@ _force = 60.0
 
 [node name="Force Zone Col" type="CollisionShape3D" parent="Force Zone" unique_id=1658793096]
 shape = SubResource("BoxShape3D_ctjjv")
+
+[node name="BallSpawn" type="Node3D" parent="." unique_id=1048739103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.6)
+
+[node name="Checkpoint Area" type="Area3D" parent="." unique_id=1313374127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999994, 0.96)
+collision_layer = 0
+collision_mask = 16
+input_ray_pickable = false
+monitorable = false
+
+[node name="Checkpoint Area Col" type="CollisionShape3D" parent="Checkpoint Area" unique_id=198343545]
+shape = SubResource("SphereShape3D_dhgla")

@@ -1,5 +1,5 @@
+extends Checkpoint
 class_name DanceMachine
-extends Node3D
 
 enum Tile {
     NORTH = 0,
@@ -14,6 +14,8 @@ enum Tile {
 @export var bpm: int = 120
 @export var max_beats_between_lights = 6
 @export var force_zone: Node3D
+@export var particles: GPUParticles3D
+
 const LIGHT_UP_TIME: float = 1.0
 
 
@@ -21,10 +23,17 @@ var _next_light: float
 var _active: Array[Tile]
 
 func _ready() -> void:
+    super._ready()
     light_up_tiles[Tile.NORTH].set_surface_override_material(0, pink_material.duplicate())
     light_up_tiles[Tile.SOUTH].set_surface_override_material(0, pink_material.duplicate())
     light_up_tiles[Tile.EAST].set_surface_override_material(0, blue_material.duplicate())
     light_up_tiles[Tile.WEST].set_surface_override_material(0, blue_material.duplicate())
+
+func _on_body_enter(body: Node3D) -> void:
+    if body is PlayerBall && ball_start_trail.is_triggered(0.5) && !_checked:
+        super._on_body_enter(body)
+        if particles:
+            particles.emitting = true
 
 func light_up_tile(tile: Tile) -> void:
     _next_light += 60.0 / float(bpm) * randi_range(1, max_beats_between_lights)
