@@ -5,13 +5,15 @@ class_name BallTrail
 @export var next_trail: BallTrail
 
 @export var area: Area3D
-@export_range(0.0, 1.0) var cascade_decay: float = 0.25
+@export_range(0.0, 1.0) var cascade_decay: float = 1.0 / 3.0
 @export var cascade_delay: float = 0.1
 
 var _triggered: float
 
 func is_triggered(threshold: float = 0.0) -> bool:
-    return _triggered > threshold
+    if threshold == 0.0:
+        return _triggered > 0.0
+    return _triggered >= threshold
 
 func can_trigger_line() -> bool:
     return previous_trail == null || previous_trail.is_triggered()
@@ -33,7 +35,10 @@ func _ready() -> void:
     set_surface_override_material(0, mat)
     mat.albedo_color.a = _triggered
 
-func _on_body_entered(_body: Node3D) -> void:
+func _on_body_entered(body: Node3D) -> void:
+    if body is not PlayerBall:
+        return
+
     if !can_trigger_line():
         return
 

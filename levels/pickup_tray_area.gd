@@ -9,11 +9,11 @@ func _ready() -> void:
     body_entered.connect(_handle_body_entered)
     body_exited.connect(_handle_body_exited)
 
-
 func resque_ball(ball: PlayerBall) -> void:
-    ball.linear_velocity = Vector3.ZERO
-    ball.angular_velocity = Vector3.ZERO
-    ball.global_position = resque_position.global_position
+    if ball.is_inside_tree() && resque_position.is_inside_tree():
+        ball.linear_velocity = Vector3.ZERO
+        ball.angular_velocity = Vector3.ZERO
+        ball.global_position = resque_position.global_position
 
 var _ball: PlayerBall
 

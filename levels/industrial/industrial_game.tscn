@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://w6lt8wqqsrim" path="res://levels/primitives/trail_straight.tscn" id="14_uveag"]
 [ext_resource type="PackedScene" uid="uid://b6m3cn7mopm0c" path="res://levels/primitives/trail_turn_right.tscn" id="15_lpeye"]
 [ext_resource type="PackedScene" uid="uid://cks03l26ntd1r" path="res://levels/primitives/trail_turn_left.tscn" id="16_cmni4"]
+[ext_resource type="Script" uid="uid://cnl2pa1ftmv4r" path="res://levels/ball_trail_end.gd" id="19_cmni4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ujget"]
 size = Vector3(0.065, 0.2, 2.5)
@@ -2203,8 +2204,13 @@ transform = Transform3D(0.035139937, -0.99938226, -4.368437e-08, -1.3243998e-16,
 previous_trail = NodePath("../Trail Turn Right31")
 next_trail = NodePath("../Trail End")
 
-[node name="Trail End" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=432908960 node_paths=PackedStringArray("previous_trail") instance=ExtResource("13_aj4il")]
+[node name="Trail End" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=432908960 node_paths=PackedStringArray("board", "previous_trail") instance=ExtResource("13_aj4il")]
 transform = Transform3D(-1.299676, 0.029025828, 1.2687592e-09, 0, -5.6824803e-08, 1.3, 0.029025828, 1.299676, 5.6810638e-08, 1.1139894, 0.025505496, -0.50989616)
+script = ExtResource("19_cmni4")
+board = NodePath("../../../../../../..")
+_level_id = 1
+_next_scene = "uid://bdmaun7gxy2dy"
+_delay = 0.5
 previous_trail = NodePath("../Trail Straight38")
 
 [node name="Outer Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame" parent_id_path=PackedInt32Array(600929688, 845001151) index="1" unique_id=1738686774]

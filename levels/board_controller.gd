@@ -14,12 +14,16 @@ signal on_restore_game()
 var _prev_movemnt: Vector2
 var _movement: Vector2
 var _restoring: bool
+var refuse_inputs: bool
 
 func _ready() -> void:
     _outer_frame.rotation_degrees = Vector3.ZERO
     _inner_frame.rotation_degrees = Vector3.ZERO
 
 func _input(event: InputEvent) -> void:
+    if refuse_inputs:
+        return
+
     if event.is_action("board_east") || event.is_action("board_west") || event.is_action("board_north") || event.is_action("board_south"):
         _prev_movemnt = _movement
         _movement = Input.get_vector("board_west", "board_east", "board_north", "board_south")
@@ -51,13 +55,13 @@ func _impulse_ball() -> void:
     if impulse != Vector2.ZERO:
         _ball.push(impulse)
 
-
-func restore_to_original_tilt() -> void:
+func restore_to_original_tilt(ending: bool = false) -> void:
     if _restoring:
         return
 
     _restoring = true
-    on_restore_game.emit()
+    if !ending:
+        on_restore_game.emit()
 
     var t: Tween = create_tween()
     t.set_parallel(true)

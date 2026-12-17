@@ -28,6 +28,7 @@
 [ext_resource type="ArrayMesh" uid="uid://cca0weo8sk6jy" path="res://levels/french/props/baguette/baguette.obj" id="20_2dd0s"]
 [ext_resource type="Script" uid="uid://didvltkhq87sq" path="res://levels/trigger_appearance.gd" id="20_2hg4f"]
 [ext_resource type="PackedScene" uid="uid://co7i3xblvs7ir" path="res://levels/primitives/trail_end.tscn" id="22_cvr3k"]
+[ext_resource type="Script" uid="uid://cnl2pa1ftmv4r" path="res://levels/ball_trail_end.gd" id="26_iyarv"]
 [ext_resource type="Script" uid="uid://dtyk7ntemmqim" path="res://levels/reset_stuck_detector.gd" id="27_q1y2b"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ujget"]
@@ -1092,8 +1093,13 @@ transform = Transform3D(-0.9996489, 0.026496606, 1.1582335e-09, 6.37434e-16, -4.
 previous_trail = NodePath("../Trail Straight36")
 next_trail = NodePath("../Trail End")
 
-[node name="Trail End" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=2095502871 node_paths=PackedStringArray("previous_trail") instance=ExtResource("22_cvr3k")]
+[node name="Trail End" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=2095502871 node_paths=PackedStringArray("board", "previous_trail") instance=ExtResource("22_cvr3k")]
 transform = Transform3D(-0.03408544, -0.999419, -4.3685986e-08, 1.109564e-16, -4.371139e-08, 1, -0.999419, 0.03408544, 1.4899225e-09, 0.5497709, 0.028995825, 0.5244329)
+script = ExtResource("26_iyarv")
+board = NodePath("../../../../../../..")
+_level_id = 0
+_next_scene = "uid://bh4rfvcpakn7r"
+_delay = 0.5
 previous_trail = NodePath("../Trail Straight37")
 
 [node name="Outer Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame" parent_id_path=PackedInt32Array(600929688, 845001151) index="1" unique_id=1738686774]
