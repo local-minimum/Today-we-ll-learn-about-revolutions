@@ -3,7 +3,7 @@
 - [x] Cones
 - [x] Reset tilts on death
 - [x] Reduce default tilt speed
-- [ ] Reuse new cam
+- [x] Reuse new cam
 - [x] Refactor impulse control
 - [ ] Move grid center in shader
 
@@ -21,12 +21,16 @@
   - [x] As dangers
 - [x] Break through the guarding baugettes in front of the bastille
 - [x] Appearing fries
+- [ ] Bake ground and give it texture
 
 # Industrial
 - [x] Layout
 - [x] Fix line
 - [ ] Improve small gears a little?
+- [ ] Bake ground and give it texture
 
 # 69
 - [ ] Delay ball drop
 - [ ] Launch rocket
+
+# DDR
