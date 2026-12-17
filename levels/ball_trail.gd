@@ -31,7 +31,11 @@ func _ready() -> void:
 
     area.body_entered.connect(_on_body_entered)
 
-    var mat: StandardMaterial3D = mesh.surface_get_material(0).duplicate()
+    var mat: StandardMaterial3D
+    if get_surface_override_material_count() > 0:
+        mat = get_surface_override_material(0).duplicate()
+    else:
+        mat = mesh.surface_get_material(0).duplicate()
     set_surface_override_material(0, mat)
     mat.albedo_color.a = _triggered
 
