@@ -16,6 +16,7 @@ func _handle_body_entered(body: Node3D) -> void:
     if _bodies.is_empty():
         set_process(true)
     if body is PlayerBall && !_bodies.has(body):
+        (body as PlayerBall).in_play = false
         _bodies[body as PlayerBall] = Time.get_ticks_msec()
         if insta_teleport:
             _teleport.call_deferred(body)

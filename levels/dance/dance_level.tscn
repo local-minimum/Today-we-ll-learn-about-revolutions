@@ -32,7 +32,8 @@ environment = SubResource("Environment_d3gdv")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Game Root" parent="." unique_id=813584800 instance=ExtResource("1_y86gt")]
+[node name="Game Root" parent="." unique_id=813584800 node_paths=PackedStringArray("_ball") instance=ExtResource("1_y86gt")]
+_ball = NodePath("../Player Ball")
 
 [node name="Player Ball" type="RigidBody3D" parent="." unique_id=265220541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3022724, -0.7906934, 1.5693026)

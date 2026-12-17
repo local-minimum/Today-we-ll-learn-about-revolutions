@@ -37,6 +37,4 @@ func respawn_ball() -> void:
     if _ball == null:
         return
 
-    _ball.linear_velocity = Vector3.ZERO
-    _ball.angular_velocity = Vector3.ZERO
-    _ball.global_position = board.start_point.global_position
+    board.put_ball_into_play(_ball)

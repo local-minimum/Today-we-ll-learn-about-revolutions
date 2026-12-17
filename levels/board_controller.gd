@@ -1,6 +1,7 @@
 extends Node3D
 class_name BoardController
 
+@export var _ball: PlayerBall
 @export var _outer_frame: Node3D
 @export var _inner_frame: Node3D
 @export_range(0.0, 30.0) var _max_angle: float = 5.0
@@ -8,6 +9,7 @@ class_name BoardController
 @export var _pickup: PickupArea
 @export var _restore_time: float = 0.3
 
+var _prev_movemnt: Vector2
 var _movement: Vector2
 var _restoring: bool
 
@@ -17,6 +19,7 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
     if event.is_action("board_east") || event.is_action("board_west") || event.is_action("board_north") || event.is_action("board_south"):
+        _prev_movemnt = _movement
         _movement = Input.get_vector("board_west", "board_east", "board_north", "board_south")
 
     elif event.is_action("respawn_ball") && _pickup && _pickup.has_ball():
@@ -30,6 +33,21 @@ func _physics_process(delta: float) -> void:
 
     _outer_frame.rotation_degrees.x = clampf(_outer_frame.rotation_degrees.x + d.y, -_max_angle, _max_angle)
     _inner_frame.rotation_degrees.z = clampf(_inner_frame.rotation_degrees.z - d.x, -_max_angle, _max_angle)
+
+    _impulse_ball()
+
+func _impulse_ball() -> void:
+    if !_ball || !_ball.in_play:
+        return
+
+    var impulse: Vector2 = Vector2.ZERO
+    if _movement.x != 0 && signf(_movement.x) != signf(_prev_movemnt.x):
+        impulse.x = signf(_movement.x)
+    if _movement.y != 0 && signf(_movement.y) != signf(_prev_movemnt.y):
+        impulse.y = signf(_movement.y)
+
+    if impulse != Vector2.ZERO:
+        _ball.push(impulse)
 
 
 func restore_to_original_tilt() -> void:

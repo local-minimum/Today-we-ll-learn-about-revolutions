@@ -1,21 +1,7 @@
 extends CSGShape3D
 class_name BoardSurface
 
-@export var start_point: Node3D:
-    get():
-        if allow_checkpoints && checkpoint:
-            if _reset_trail_on_respawn:
-                checkpoint.ball_start_trail.reset_from_here()
-
-            checkpoint.ball_start_trail.force_trigger_line()
-
-            return checkpoint.checkpoint_spawn
-
-        if _reset_trail_on_respawn:
-            _trail_start.reset_from_here()
-
-        return start_point
-
+@export var start_point: Node3D
 @export var allow_checkpoints: bool = true
 @export var _board_collision_shape: CollisionShape3D
 @export var _movable_holes: Array[MovableHole]
@@ -57,6 +43,25 @@ func clamp_board_feature(feature: Node3D) -> void:
     elif feature.position.z > _limits.end.y:
         feature.position.z = _limits.end.y
 
+func _get_spawn_point() -> Node3D:
+    if allow_checkpoints && checkpoint:
+        if _reset_trail_on_respawn:
+            checkpoint.ball_start_trail.reset_from_here()
+
+        checkpoint.ball_start_trail.force_trigger_line()
+
+        return checkpoint.checkpoint_spawn
+
+    if _reset_trail_on_respawn:
+        _trail_start.reset_from_here()
+
+    return start_point
+
+func put_ball_into_play(ball: PlayerBall) -> void:
+    ball.linear_velocity = Vector3.ZERO
+    ball.angular_velocity = Vector3.ZERO
+    ball.global_position = _get_spawn_point().global_position
+    ball.in_play = true
 
 static func get_board_parent(node: Node) -> BoardSurface:
     if node is BoardSurface:
