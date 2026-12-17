@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://w6lt8wqqsrim" path="res://levels/primitives/trail_straight.tscn" id="13_wi6as"]
 [ext_resource type="PackedScene" uid="uid://b6m3cn7mopm0c" path="res://levels/primitives/trail_turn_right.tscn" id="14_oqdfj"]
 [ext_resource type="PackedScene" uid="uid://cks03l26ntd1r" path="res://levels/primitives/trail_turn_left.tscn" id="15_dutt2"]
+[ext_resource type="Script" uid="uid://cwv344noakla0" path="res://levels/69/rocket_launcher.gd" id="16_lp2fh"]
 [ext_resource type="Script" uid="uid://dtyk7ntemmqim" path="res://levels/reset_stuck_detector.gd" id="18_lp2fh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ujget"]
@@ -114,6 +115,9 @@ albedo_color = Color(0, 0.7490196, 1, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lp2fh"]
 albedo_color = Color(1, 0.078431375, 0.57254905, 1)
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_lpeye"]
+radius = 0.12590906
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_ahwro"]
 size = Vector3(0.065, 0.2, 2.72)
 
@@ -188,7 +192,7 @@ shape = SubResource("BoxShape3D_ujget")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.075, 1.232)
 shape = SubResource("BoxShape3D_ujget")
 
-[node name="Board Surface" type="CSGBox3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="1" unique_id=147474440 node_paths=PackedStringArray("start_point", "_board_collision_shape", "_trail_start")]
+[node name="Board Surface" type="CSGBox3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="1" unique_id=147474440 node_paths=PackedStringArray("start_point", "_board_collision_shape", "_trail_start", "checkpoint")]
 size = Vector3(2.5, 0.1, 2.5)
 material = SubResource("ShaderMaterial_g1jnf")
 script = ExtResource("4_krpaj")
@@ -196,6 +200,7 @@ start_point = NodePath("Ball Spawn")
 _board_collision_shape = NodePath("Board Body/Board Body Shape")
 _reset_trail_on_respawn = true
 _trail_start = NodePath("Trail/Trail Start")
+checkpoint = NodePath("Decorations/Props/Bra3")
 
 [node name="Board Body" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=731463649]
 collision_layer = 2
@@ -716,6 +721,21 @@ next_trail = NodePath("../Trail Straight52")
 transform = Transform3D(0.9978315, -0.06582543, 0.0004976321, -0.0005630503, -0.00097527716, 1, -0.06582494, -0.9978305, -0.0010102235, 0.09780048, 0.026226958, 1.1355228)
 previous_trail = NodePath("../Trail Straight51")
 next_trail = NodePath("../Trail Straight53")
+
+[node name="Rocket Launcher" type="Area3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Straight52" unique_id=2091917150 node_paths=PackedStringArray("board", "rocket", "required_trail")]
+transform = Transform3D(1, 7.450581e-09, 2.1827873e-11, 0, 1, 1.1641532e-10, -4.3655746e-11, 0, 1, 0.02717907, 0.020267248, 3.5069883e-05)
+collision_layer = 0
+collision_mask = 16
+input_ray_pickable = false
+monitorable = false
+script = ExtResource("16_lp2fh")
+board = NodePath("../../../../../../../..")
+rocket = NodePath("../../../Decorations/Props/Rocket")
+required_trail = NodePath("..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail/Trail Straight52/Rocket Launcher" unique_id=34557652]
+transform = Transform3D(1, 7.450581e-09, 2.1827873e-11, 0, 1, 1.1641532e-10, -4.3655746e-11, 0, 1, -4.992634e-05, -8.6426735e-05, 0.08866632)
+shape = SubResource("SphereShape3D_lpeye")
 
 [node name="Trail Straight53" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=183384056 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_wi6as")]
 transform = Transform3D(0.9978315, -0.06582543, 0.0004976321, -0.0005630503, -0.00097527716, 1, -0.06582494, -0.9978305, -0.0010102235, 0.28669113, 0.026226958, 1.1174926)

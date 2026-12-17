@@ -1,6 +1,8 @@
 extends Node3D
 class_name BoardController
 
+signal on_restore_game()
+
 @export var _ball: PlayerBall
 @export var _outer_frame: Node3D
 @export var _inner_frame: Node3D
@@ -55,6 +57,7 @@ func restore_to_original_tilt() -> void:
         return
 
     _restoring = true
+    on_restore_game.emit()
 
     var t: Tween = create_tween()
     t.set_parallel(true)
