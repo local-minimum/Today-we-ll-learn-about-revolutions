@@ -7,9 +7,9 @@
 
 [node name="Hole" type="CSGBox3D" parent="." unique_id=967551610]
 calculate_tangents = false
-size = Vector3(0.21, 0.05, 0.21)
+size = Vector3(0.21, 0.1, 0.21)
 
 [node name="HoleShape" parent="Hole" unique_id=1838658508 instance=ExtResource("1_u7nu1")]
 
-[node name="HoleCollisionShape" type="CollisionShape3D" parent="." unique_id=1557676148]
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="." unique_id=481205183]
 shape = ExtResource("2_yjrgl")

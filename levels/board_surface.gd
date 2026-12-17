@@ -16,7 +16,6 @@ class_name BoardSurface
             for hole: HoleShape in find_children("", "HoleShape"):
                 hole.sync(self)
 
-
 func _ready() -> void:
     if _board_collision_shape:
         _board_collision_shape.shape = bake_collision_shape()
@@ -26,7 +25,7 @@ func _ready() -> void:
 func _claim_holes() -> void:
     for hole: MovableHole in _movable_holes:
         hole.reparent(self)
-        hole.board = self
+        hole.sync(self)
 
 
 func clamp_board_feature(feature: Node3D) -> void:

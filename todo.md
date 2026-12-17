@@ -33,5 +33,7 @@
 - [ ] Delay ball drop
 - [x] Launch rocket
 - [ ] Can miss rocket launcher
+- [ ] Land rocket on the moon?
 
 # DDR
+- [ ] Force zone on machine

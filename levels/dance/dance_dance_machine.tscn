@@ -7,6 +7,7 @@
 [ext_resource type="Material" uid="uid://2waocevygnrg" path="res://levels/common/steel_mat.tres" id="4_ctjjv"]
 [ext_resource type="ArrayMesh" uid="uid://dch4hvcceem8b" path="res://levels/dance/props/dancegame/frame.obj" id="5_dhgla"]
 [ext_resource type="Material" uid="uid://bmrf8vl17glb" path="res://levels/dance/props/dancegame/dancepink_mat.tres" id="5_q02j3"]
+[ext_resource type="Script" uid="uid://cjyirhnarwsbp" path="res://levels/conveyor_zone.gd" id="9_dhgla"]
 [ext_resource type="Material" uid="uid://dj1a8po1p5t8j" path="res://levels/dance/props/dancegame/danceblue_mat.tres" id="9_u88pk"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_2g6mb"]
@@ -71,6 +72,18 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_2g6mb")
 
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ctjjv"]
+points = PackedVector3Array(-0.11226782, 0.48863092, 0.37471545, -0.16455793, 0.00054207444, 0.3398639, -0.15583609, 0.00054207444, 0.3311472, -0.15583609, 0.48863092, 0.3311472, -0.16455793, 0.47119236, 0.37471545, -0.12970127, 0.00054207444, 0.38343218, -0.12098455, 0.00054207444, 0.3311472, -0.11226782, 0.48863092, 0.3398639, -0.16455793, 0.00054207444, 0.37471545, -0.11226782, 0.00054207444, 0.36599872, -0.14711937, 0.48863092, 0.38343218, -0.12098455, 0.48863092, 0.3311472, -0.16455793, 0.47983998, 0.3398639, -0.12098455, 0.47983998, 0.38343218, -0.14711937, 0.00054207444, 0.38343218, -0.11226782, 0.00054207444, 0.34858063, -0.16455793, 0.48863092, 0.36599872, -0.11226782, 0.4624492, 0.37471545, -0.12098455, 0.48863092, 0.38343218, -0.11226782, 0.4624492, 0.3398639, -0.16455793, 0.48863092, 0.34858063)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dhgla"]
+points = PackedVector3Array(-0.15584207, 0.48863095, 0.3398639, -0.051261827, 0.5583511, 0.37471545, -0.051261827, 0.5583511, 0.3398639, -0.051261827, 0.50607467, 0.36599872, -0.13839838, 0.54091424, 0.37471545, -0.14710999, 0.48863095, 0.38343218, -0.051261827, 0.51478964, 0.3311472, -0.12096493, 0.54091424, 0.3311472, -0.112253316, 0.48863095, 0.3311472, -0.051261827, 0.523491, 0.38343218, -0.09484034, 0.5583511, 0.34858063, -0.112253316, 0.54091424, 0.38343218, -0.15584207, 0.51478964, 0.3398639, -0.10355195, 0.48863095, 0.37471545, -0.15584207, 0.51478964, 0.37471545, -0.13839838, 0.54091424, 0.3398639, -0.14710999, 0.48863095, 0.3311472, -0.051261827, 0.5496293, 0.3311472, -0.09484034, 0.5583511, 0.36599872, -0.051261827, 0.50607467, 0.34858063, -0.051261827, 0.54091424, 0.38343218, -0.09484034, 0.5496293, 0.3311472, -0.15584207, 0.48863095, 0.37471545, -0.12096493, 0.48863095, 0.38343218, -0.14710999, 0.51478964, 0.3311472, -0.12968677, 0.5321992, 0.38343218, -0.12096493, 0.5496293, 0.3398639, -0.10355195, 0.48863095, 0.3398639, -0.14710999, 0.5321992, 0.36599872, -0.06869528, 0.5583511, 0.37471545, -0.14710999, 0.50607467, 0.38343218, -0.07740688, 0.5583511, 0.3398639)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_q02j3"]
+points = PackedVector3Array(0.16664521, 0.47991505, 0.36599872, 0.1143551, 0.00054207444, 0.3398639, 0.12307183, 0.00054207444, 0.3311472, 0.1143551, 0.47991505, 0.3398639, 0.13178855, 0.00054207444, 0.38343218, 0.16664521, 0.00054207444, 0.3398639, 0.12307183, 0.47991505, 0.38343218, 0.15792337, 0.47991505, 0.3311472, 0.14920664, 0.00054207444, 0.38343218, 0.1143551, 0.00054207444, 0.37471545, 0.16664521, 0.00054207444, 0.36599872, 0.14920664, 0.47991505, 0.38343218, 0.1143551, 0.47991505, 0.37471545, 0.12307183, 0.47991505, 0.3311472, 0.15792337, 0.00054207444, 0.3311472, 0.16664521, 0.47118723, 0.3398639, 0.12307183, 0.46245944, 0.38343218, 0.16664521, 0.47991505, 0.34858063)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ui0lk"]
+points = PackedVector3Array(0.10559316, 0.47992274, 0.34858063, 0.096911415, 0.55835015, 0.36599872, 0.114336334, 0.5496283, 0.37471545, -0.05125159, 0.52348584, 0.38343218, -0.05125159, 0.5496283, 0.3311472, 0.14918616, 0.5147871, 0.3311472, 0.14918616, 0.47992274, 0.38343218, -0.05125159, 0.52348584, 0.3311472, -0.05125159, 0.55835015, 0.37471545, 0.14918616, 0.47992274, 0.3311472, 0.07944554, 0.55835015, 0.3398639, 0.13176125, 0.53220004, 0.38343218, -0.05125159, 0.5147871, 0.37471545, 0.14046347, 0.5409142, 0.34858063, 0.15792935, 0.5147871, 0.36599872, -0.05125159, 0.5147871, 0.3398639, 0.096911415, 0.5496283, 0.3311472, 0.123059034, 0.47992274, 0.38343218, -0.05125159, 0.55835015, 0.3398639, 0.114336334, 0.47992274, 0.3311472, -0.05125159, 0.5409142, 0.38343218, 0.07074332, 0.55835015, 0.37471545, 0.15792935, 0.47992274, 0.37471545, 0.15792935, 0.5147871, 0.3398639, 0.10559316, 0.5409142, 0.38343218, 0.14046347, 0.5409142, 0.36599872, 0.10559316, 0.47992274, 0.36599872, 0.15792935, 0.5060729, 0.37471545, 0.123059034, 0.5409142, 0.3311472, 0.123059034, 0.5496283, 0.34858063, 0.096911415, 0.55835015, 0.34858063, 0.14918616, 0.49735874, 0.38343218)
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_q02j3"]
 _surfaces = [{
 "aabb": AABB(-0.1, -0.025, -0.3, 0.2, 0.05, 0.20000002),
@@ -88,11 +101,15 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_2g6mb")
 
-[node name="DanceDanceMachine" type="Node3D" unique_id=595910747 node_paths=PackedStringArray("light_up_tiles")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ctjjv"]
+size = Vector3(0.6, 0.3, 0.6)
+
+[node name="DanceDanceMachine" type="Node3D" unique_id=595910747 node_paths=PackedStringArray("light_up_tiles", "force_zone")]
 script = ExtResource("1_q02j3")
 pink_material = ExtResource("5_q02j3")
 blue_material = ExtResource("9_u88pk")
 light_up_tiles = [NodePath("LightTiles/TileN"), NodePath("LightTiles/TileS"), NodePath("LightTiles/TileE"), NodePath("LightTiles/TileW")]
+force_zone = NodePath("Force Zone")
 
 [node name="LightTiles" type="Node3D" parent="." unique_id=850509845]
 
@@ -116,6 +133,20 @@ mesh = SubResource("ArrayMesh_t8u1y")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.6)
 material_override = ExtResource("2_6xr6k")
 mesh = ExtResource("3_g2e24")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Handle" unique_id=1489727422]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Handle/StaticBody3D" unique_id=1145457165]
+shape = SubResource("ConvexPolygonShape3D_ctjjv")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Handle/StaticBody3D" unique_id=301646267]
+shape = SubResource("ConvexPolygonShape3D_dhgla")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Handle/StaticBody3D" unique_id=1451156481]
+shape = SubResource("ConvexPolygonShape3D_q02j3")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Handle/StaticBody3D" unique_id=900540017]
+shape = SubResource("ConvexPolygonShape3D_ui0lk")
 
 [node name="Frame" type="MeshInstance3D" parent="." unique_id=918508585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.6)
@@ -146,3 +177,15 @@ mesh = SubResource("ArrayMesh_q02j3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.8)
 material_override = ExtResource("4_ctjjv")
 mesh = SubResource("ArrayMesh_q02j3")
+
+[node name="Force Zone" type="Area3D" parent="." unique_id=273840474]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.099999994, 0.6)
+collision_layer = 0
+collision_mask = 16
+input_ray_pickable = false
+monitorable = false
+script = ExtResource("9_dhgla")
+_force = 60.0
+
+[node name="Force Zone Col" type="CollisionShape3D" parent="Force Zone" unique_id=1658793096]
+shape = SubResource("BoxShape3D_ctjjv")
