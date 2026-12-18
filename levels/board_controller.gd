@@ -5,11 +5,11 @@ static var active: BoardController
 
 signal on_restore_game()
 
+@export var _pause_menu: PackedScene
 @export var _ball: PlayerBall
 @export var _outer_frame: Node3D
 @export var _inner_frame: Node3D
 @export_range(0.0, 30.0) var _max_angle: float = 5.0
-@export_range(0.0, 100.0) var _speed: float = 20.0
 @export var _pickup: PickupArea
 @export var _restore_time: float = 0.3
 
@@ -30,6 +30,11 @@ func _exit_tree() -> void:
         active = null
 
 func _input(event: InputEvent) -> void:
+    if event.is_action_pressed("pause") && _pause_menu:
+        var menu: Control = _pause_menu.instantiate()
+        add_child(menu)
+        get_tree().paused = true
+
     if refuse_inputs:
         return
 
@@ -44,7 +49,7 @@ func _physics_process(delta: float) -> void:
     if _movement == Vector2.ZERO || _restoring:
         return
 
-    var d: Vector2 = _movement * delta * _speed
+    var d: Vector2 = _movement * delta * PauseMenu.tilt_sensitivity_scaled
 
     _outer_frame.rotation_degrees.x = clampf(_outer_frame.rotation_degrees.x + d.y, -_max_angle, _max_angle)
     _inner_frame.rotation_degrees.z = clampf(_inner_frame.rotation_degrees.z - d.x, -_max_angle, _max_angle)
