@@ -1,19 +1,12 @@
 [gd_scene format=3 uid="uid://mhcx5215l3cd"]
 
-[ext_resource type="PackedScene" uid="uid://cqgdj3payl5a1" path="res://levels/french/french_game.tscn" id="1_ibyl7"]
+[ext_resource type="PackedScene" uid="uid://cir5fx7spk0yw" path="res://levels/french/french_game.tscn" id="1_ibyl7"]
 [ext_resource type="Script" uid="uid://yiputluxcpbq" path="res://levels/player_ball.gd" id="2_85rpw"]
 [ext_resource type="PackedScene" uid="uid://b5sefsldqm64w" path="res://levels/primitives/movable_camera.tscn" id="3_uqm5v"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ibyl7"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_ufef1"]
-sky_material = SubResource("ProceduralSkyMaterial_ibyl7")
-
-[sub_resource type="Environment" id="Environment_d3gdv"]
-background_mode = 2
-sky = SubResource("Sky_ufef1")
+[sub_resource type="Environment" id="Environment_uqm5v"]
+background_mode = 1
+background_color = Color(0.6402322, 0.335737, 0.20512632, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_6sncr"]
 radius = 0.08
@@ -26,12 +19,13 @@ radius = 0.08
 
 [node name="FrenchLevel" type="Node3D" unique_id=464824140]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=451797174]
-environment = SubResource("Environment_d3gdv")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=753563981]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1409786355]
+transform = Transform3D(-0.5365746, -0.8182949, -0.20611003, 0.46137452, -0.4889943, 0.74028254, -0.70655596, 0.3021229, 0.6399224, -0.79860455, 1.84752, 1.0525929)
+light_color = Color(0.90910757, 0.7701014, 0.72755843, 1)
 shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=451797174]
+environment = SubResource("Environment_uqm5v")
 
 [node name="Game Hull" parent="." unique_id=813584800 node_paths=PackedStringArray("_ball") instance=ExtResource("1_ibyl7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0011571348, -0.0023507476, 0.0010761619)

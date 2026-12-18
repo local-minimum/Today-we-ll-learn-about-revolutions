@@ -1,4 +1,4 @@
-extends CSGShape3D
+extends Node3D
 class_name BoardSurface
 
 @export var start_point: Node3D
@@ -17,8 +17,8 @@ class_name BoardSurface
                 hole.sync(self)
 
 func _ready() -> void:
-    if _board_collision_shape:
-        _board_collision_shape.shape = bake_collision_shape()
+    #if _board_collision_shape:
+        #_board_collision_shape.shape = bake_collision_shape()
 
     _claim_holes.call_deferred()
 
