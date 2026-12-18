@@ -1,9 +1,8 @@
-extends Node3D
+extends MeshInstance3D
 class_name BoardSurface
 
 @export var start_point: Node3D
 @export var allow_checkpoints: bool = true
-@export var _board_collision_shape: CollisionShape3D
 @export var _movable_holes: Array[MovableHole]
 @export var _limits: Rect2 = Rect2(Vector2(-4.5, -4.5), Vector2(9.0, 9.0))
 @export var _reset_trail_on_respawn: bool = false
@@ -17,9 +16,6 @@ class_name BoardSurface
                 hole.sync(self)
 
 func _ready() -> void:
-    #if _board_collision_shape:
-        #_board_collision_shape.shape = bake_collision_shape()
-
     _claim_holes.call_deferred()
 
 func _claim_holes() -> void:
