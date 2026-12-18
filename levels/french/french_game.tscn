@@ -133,7 +133,6 @@ start_point = NodePath("Ball Spawn")
 _board_collision_shape = NodePath("StaticBody3D/CollisionShape3D")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=833664755]
-visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/StaticBody3D" unique_id=797698568]
 shape = ExtResource("5_iyarv")
@@ -143,7 +142,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.2, -1.1)
 
 [node name="Decorations" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1977496364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
-visible = false
 
 [node name="FrenchFlag" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=58921674 instance=ExtResource("6_cvr3k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010189056, -2.4214387e-08, 0.055653214)
@@ -488,7 +486,6 @@ shape = SubResource("ConcavePolygonShape3D_w6xor")
 
 [node name="Trail" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=28680394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
-visible = false
 
 [node name="Trail Start" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=996496516 node_paths=PackedStringArray("next_trail") instance=ExtResource("22_cvr3k")]
 transform = Transform3D(1.3113416e-07, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, -1.3113416e-07, -5.7320566e-15, 0.5004103, 0.028995825, -1.1021024)
