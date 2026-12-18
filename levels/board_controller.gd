@@ -1,13 +1,15 @@
 extends Node3D
 class_name BoardController
 
+static var active: BoardController
+
 signal on_restore_game()
 
+@export var _pause_menu: PackedScene
 @export var _ball: PlayerBall
 @export var _outer_frame: Node3D
 @export var _inner_frame: Node3D
 @export_range(0.0, 30.0) var _max_angle: float = 5.0
-@export_range(0.0, 100.0) var _speed: float = 20.0
 @export var _pickup: PickupArea
 @export var _restore_time: float = 0.3
 
@@ -16,11 +18,23 @@ var _movement: Vector2
 var _restoring: bool
 var refuse_inputs: bool
 
+func _enter_tree() -> void:
+    active = self
+
 func _ready() -> void:
     _outer_frame.rotation_degrees = Vector3.ZERO
     _inner_frame.rotation_degrees = Vector3.ZERO
 
+func _exit_tree() -> void:
+    if active == self:
+        active = null
+
 func _input(event: InputEvent) -> void:
+    if event.is_action_pressed("pause") && _pause_menu:
+        var menu: Control = _pause_menu.instantiate()
+        add_child(menu)
+        get_tree().paused = true
+
     if refuse_inputs:
         return
 
@@ -28,14 +42,14 @@ func _input(event: InputEvent) -> void:
         _prev_movemnt = _movement
         _movement = Input.get_vector("board_west", "board_east", "board_north", "board_south")
 
-    elif event.is_action("respawn_ball") && _pickup && _pickup.has_ball():
+    elif event.is_action_pressed("respawn_ball") && _pickup && _pickup.has_ball():
         _pickup.respawn_ball.call_deferred()
 
 func _physics_process(delta: float) -> void:
     if _movement == Vector2.ZERO || _restoring:
         return
 
-    var d: Vector2 = _movement * delta * _speed
+    var d: Vector2 = _movement * delta * PauseMenu.tilt_sensitivity_scaled
 
     _outer_frame.rotation_degrees.x = clampf(_outer_frame.rotation_degrees.x + d.y, -_max_angle, _max_angle)
     _inner_frame.rotation_degrees.z = clampf(_inner_frame.rotation_degrees.z - d.x, -_max_angle, _max_angle)

@@ -1,0 +1,214 @@
+[gd_scene format=3 uid="uid://dutd1fyjsyrfa"]
+
+[ext_resource type="Script" uid="uid://cw0l102x2llqd" path="res://levels/primitives/pause_menu.gd" id="1_2c016"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1jicj"]
+font_size = 60
+
+[sub_resource type="LabelSettings" id="LabelSettings_2c016"]
+font_size = 40
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_1jicj"]
+
+[node name="Pause Menu" type="Control" unique_id=1028008589 node_paths=PackedStringArray("checkpoints", "sensitivity", "holes_buttons", "music_volume_slider", "dialog_volume_slider", "sfx_volume_slider", "resume_btn", "main_menu_btn")]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2c016")
+checkpoints = NodePath("Background/MarginContainer/VBoxContainer/Lvl Checkpoints")
+sensitivity = NodePath("Background/MarginContainer/VBoxContainer/Sensitivity/HBoxContainer/Sensitivity Slider")
+holes_buttons = [NodePath("Background/MarginContainer/VBoxContainer/Holes/HBoxContainer/Holes Cover lvl 0"), NodePath("Background/MarginContainer/VBoxContainer/Holes/HBoxContainer/Holes Cover lvl 1"), NodePath("Background/MarginContainer/VBoxContainer/Holes/HBoxContainer/Holes Cover lvl 2")]
+music_volume_slider = NodePath("Background/MarginContainer/VBoxContainer/Music Volume/HBoxContainer/Music slider")
+dialog_volume_slider = NodePath("Background/MarginContainer/VBoxContainer/Dialog Volume/HBoxContainer/Dialog slider")
+sfx_volume_slider = NodePath("Background/MarginContainer/VBoxContainer/SFX Volume/HBoxContainer/sfx slider")
+resume_btn = NodePath("Background/MarginContainer/VBoxContainer/Resume Button")
+main_menu_btn = NodePath("Background/MarginContainer/VBoxContainer/Main Menu")
+main_menu = "uid://b6bqqcdsoy65c"
+
+[node name="Background Shadow" type="ColorRect" parent="." unique_id=1206997269]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -305.0
+offset_right = 305.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(2, 0)
+color = Color(0.22352941, 0.22352941, 0.22352941, 0.8039216)
+
+[node name="Background" type="ColorRect" parent="." unique_id=671244630]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_right = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.061817802, 0.061817802, 0.061817788, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="Background" unique_id=1113389213]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 150
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/MarginContainer" unique_id=1674052603]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Game Name" type="Label" parent="Background/MarginContainer/VBoxContainer" unique_id=239319714]
+layout_mode = 2
+size_flags_vertical = 2
+text = "Today we'll learn
+about
+Revolutions!"
+label_settings = SubResource("LabelSettings_1jicj")
+horizontal_alignment = 1
+
+[node name="Menu Title" type="Label" parent="Background/MarginContainer/VBoxContainer" unique_id=1543422653]
+layout_mode = 2
+text = "Game Paused"
+label_settings = SubResource("LabelSettings_2c016")
+horizontal_alignment = 1
+
+[node name="Lvl Checkpoints" type="CheckButton" parent="Background/MarginContainer/VBoxContainer" unique_id=71448340]
+layout_mode = 2
+button_pressed = true
+text = "Level Checkpoints"
+
+[node name="Sensitivity" type="MarginContainer" parent="Background/MarginContainer/VBoxContainer" unique_id=2137912920]
+layout_mode = 2
+theme_override_constants/margin_left = 7
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer/VBoxContainer/Sensitivity" unique_id=1421013010]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Label" type="Label" parent="Background/MarginContainer/VBoxContainer/Sensitivity/HBoxContainer" unique_id=1567880001]
+layout_mode = 2
+text = "Sensitivity"
+
+[node name="Sensitivity Slider" type="HSlider" parent="Background/MarginContainer/VBoxContainer/Sensitivity/HBoxContainer" unique_id=575936669]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 50.0
+
+[node name="Holes" type="VBoxContainer" parent="Background/MarginContainer/VBoxContainer" unique_id=1210529246]
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Background/MarginContainer/VBoxContainer/Holes" unique_id=1530889597]
+layout_mode = 2
+theme_override_constants/margin_left = 7
+
+[node name="Label" type="Label" parent="Background/MarginContainer/VBoxContainer/Holes/MarginContainer2" unique_id=571672731]
+layout_mode = 2
+text = "Holes:"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer/VBoxContainer/Holes" unique_id=2139400314]
+layout_mode = 2
+
+[node name="Holes Cover lvl 0" type="Button" parent="Background/MarginContainer/VBoxContainer/Holes/HBoxContainer" unique_id=723628689]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_1jicj")
+text = "Not Covered"
+metadata/holes_level = 0
+
+[node name="Holes Cover lvl 1" type="Button" parent="Background/MarginContainer/VBoxContainer/Holes/HBoxContainer" unique_id=1641515895]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_1jicj")
+text = "Some Covered"
+metadata/holes_level = 1
+
+[node name="Holes Cover lvl 2" type="Button" parent="Background/MarginContainer/VBoxContainer/Holes/HBoxContainer" unique_id=212009277]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_1jicj")
+text = "All Covered"
+metadata/holes_level = 2
+
+[node name="Music Volume" type="MarginContainer" parent="Background/MarginContainer/VBoxContainer" unique_id=132678503]
+layout_mode = 2
+theme_override_constants/margin_left = 7
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer/VBoxContainer/Music Volume" unique_id=1682177590]
+layout_mode = 2
+theme_override_constants/separation = 84
+
+[node name="Label" type="Label" parent="Background/MarginContainer/VBoxContainer/Music Volume/HBoxContainer" unique_id=1339339458]
+layout_mode = 2
+text = "Music"
+
+[node name="Music slider" type="HSlider" parent="Background/MarginContainer/VBoxContainer/Music Volume/HBoxContainer" unique_id=38587081]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 50.0
+
+[node name="Dialog Volume" type="MarginContainer" parent="Background/MarginContainer/VBoxContainer" unique_id=457918526]
+layout_mode = 2
+theme_override_constants/margin_left = 7
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer/VBoxContainer/Dialog Volume" unique_id=118177057]
+layout_mode = 2
+theme_override_constants/separation = 81
+
+[node name="Label" type="Label" parent="Background/MarginContainer/VBoxContainer/Dialog Volume/HBoxContainer" unique_id=1017599261]
+layout_mode = 2
+text = "Dialog"
+
+[node name="Dialog slider" type="HSlider" parent="Background/MarginContainer/VBoxContainer/Dialog Volume/HBoxContainer" unique_id=1875233976]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 50.0
+
+[node name="SFX Volume" type="MarginContainer" parent="Background/MarginContainer/VBoxContainer" unique_id=682426432]
+layout_mode = 2
+theme_override_constants/margin_left = 7
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer/VBoxContainer/SFX Volume" unique_id=1822057148]
+layout_mode = 2
+theme_override_constants/separation = 102
+
+[node name="Label" type="Label" parent="Background/MarginContainer/VBoxContainer/SFX Volume/HBoxContainer" unique_id=465188221]
+layout_mode = 2
+text = "SFX"
+
+[node name="sfx slider" type="HSlider" parent="Background/MarginContainer/VBoxContainer/SFX Volume/HBoxContainer" unique_id=1139867559]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 50.0
+
+[node name="Resume Button" type="Button" parent="Background/MarginContainer/VBoxContainer" unique_id=813343560]
+layout_mode = 2
+text = "Resume"
+
+[node name="Main Menu" type="Button" parent="Background/MarginContainer/VBoxContainer" unique_id=488605829]
+layout_mode = 2
+text = "Main Menu"
