@@ -1,6 +1,8 @@
 extends Node3D
 class_name BoardController
 
+static var active: BoardController
+
 signal on_restore_game()
 
 @export var _ball: PlayerBall
@@ -16,9 +18,16 @@ var _movement: Vector2
 var _restoring: bool
 var refuse_inputs: bool
 
+func _enter_tree() -> void:
+    active = self
+
 func _ready() -> void:
     _outer_frame.rotation_degrees = Vector3.ZERO
     _inner_frame.rotation_degrees = Vector3.ZERO
+
+func _exit_tree() -> void:
+    if active == self:
+        active = null
 
 func _input(event: InputEvent) -> void:
     if refuse_inputs:
@@ -28,7 +37,7 @@ func _input(event: InputEvent) -> void:
         _prev_movemnt = _movement
         _movement = Input.get_vector("board_west", "board_east", "board_north", "board_south")
 
-    elif event.is_action("respawn_ball") && _pickup && _pickup.has_ball():
+    elif event.is_action_pressed("respawn_ball") && _pickup && _pickup.has_ball():
         _pickup.respawn_ball.call_deferred()
 
 func _physics_process(delta: float) -> void:

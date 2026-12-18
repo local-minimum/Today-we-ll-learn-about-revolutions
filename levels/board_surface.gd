@@ -1,5 +1,7 @@
-extends MeshInstance3D
+extends VisualInstance3D
 class_name BoardSurface
+
+static var active: BoardSurface
 
 @export var start_point: Node3D
 @export var allow_checkpoints: bool = true
@@ -8,15 +10,24 @@ class_name BoardSurface
 @export var _reset_trail_on_respawn: bool = false
 @export var _trail_start: BallTrail
 @export var checkpoint: Checkpoint
-@export_range(0, 5) var cone_level: int = 0:
-    set(value):
-        cone_level = value
-        if !Engine.is_editor_hint() && is_node_ready():
-            for hole: HoleShape in find_children("", "HoleShape"):
-                hole.sync(self)
+
+func update_cones_level() -> void:
+    if !Engine.is_editor_hint() && is_node_ready():
+        for hole: HoleShape in find_children("", "HoleShape"):
+            hole.sync()
+
+func _enter_tree() -> void:
+    active = self
 
 func _ready() -> void:
+    if _board_collision_shape && has_method("bake_collision_shape"):
+         _board_collision_shape.shape = ((self as VisualInstance3D) as CSGShape3D).bake_collision_shape()
+
     _claim_holes.call_deferred()
+
+func _exit_tree() -> void:
+    if active == self:
+        active = null
 
 func _claim_holes() -> void:
     for hole: MovableHole in _movable_holes:
