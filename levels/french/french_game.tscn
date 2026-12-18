@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dnidmcvto80ly" path="res://levels/board_surface.gd" id="1_jwwls"]
 [ext_resource type="Script" uid="uid://dcwhhgaxgpbqd" path="res://levels/board_controller.gd" id="1_q8vc3"]
+[ext_resource type="PackedScene" uid="uid://dutd1fyjsyrfa" path="res://levels/primitives/pause_menu.tscn" id="2_dumqf"]
 [ext_resource type="ArrayMesh" uid="uid://g5njhwetjayg" path="res://levels/french/board/french_board_mesh_res.tres" id="3_q1y2b"]
 [ext_resource type="PackedScene" uid="uid://c02t62yqkjknu" path="res://levels/primitives/game_box.blend" id="3_ujget"]
 [ext_resource type="Script" uid="uid://cjyirhnarwsbp" path="res://levels/conveyor_zone.gd" id="4_ahwro"]
@@ -102,6 +103,7 @@ size = Vector3(10, 10, 10)
 
 [node name="Game Root" type="Node3D" unique_id=813584800 node_paths=PackedStringArray("_outer_frame", "_inner_frame", "_pickup")]
 script = ExtResource("1_q8vc3")
+_pause_menu = ExtResource("2_dumqf")
 _outer_frame = NodePath("game_box/Box/Outer Frame")
 _inner_frame = NodePath("game_box/Box/Outer Frame/Inner Frame")
 _pickup = NodePath("game_box/Box/Pickup Tray Area")
@@ -126,11 +128,10 @@ shape = SubResource("BoxShape3D_ujget")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.075, 1.232)
 shape = SubResource("BoxShape3D_ujget")
 
-[node name="Board Surface" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="1" unique_id=696550169 node_paths=PackedStringArray("start_point", "_board_collision_shape")]
+[node name="Board Surface" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="1" unique_id=696550169 node_paths=PackedStringArray("start_point")]
 mesh = ExtResource("3_q1y2b")
 script = ExtResource("1_jwwls")
 start_point = NodePath("Ball Spawn")
-_board_collision_shape = NodePath("StaticBody3D/CollisionShape3D")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=833664755]
 

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bdmva30fmktqk"]
 
 [ext_resource type="PackedScene" uid="uid://c02t62yqkjknu" path="res://levels/primitives/game_box.blend" id="1_iehho"]
+[ext_resource type="PackedScene" uid="uid://dutd1fyjsyrfa" path="res://levels/primitives/pause_menu.tscn" id="2_0jnco"]
 [ext_resource type="Script" uid="uid://dcwhhgaxgpbqd" path="res://levels/board_controller.gd" id="2_b8wk2"]
 [ext_resource type="PackedScene" uid="uid://c31cfy8sjudsl" path="res://levels/primitives/movable_hole_shape.tscn" id="3_w2340"]
 [ext_resource type="Script" uid="uid://dnidmcvto80ly" path="res://levels/board_surface.gd" id="4_rxsp6"]
@@ -114,6 +115,7 @@ size = Vector3(10, 10, 10)
 
 [node name="Game Root" type="Node3D" unique_id=813584800 node_paths=PackedStringArray("_outer_frame", "_inner_frame", "_pickup")]
 script = ExtResource("2_b8wk2")
+_pause_menu = ExtResource("2_0jnco")
 _outer_frame = NodePath("game_box/Box/Outer Frame")
 _inner_frame = NodePath("game_box/Box/Outer Frame/Inner Frame")
 _pickup = NodePath("game_box/Box/Pickup Tray Area")
