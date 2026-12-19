@@ -23,7 +23,8 @@ func _ready() -> void:
     if _board_collision_shape && has_method("bake_collision_shape"):
          _board_collision_shape.shape = ((self as VisualInstance3D) as CSGShape3D).bake_collision_shape()
 
-    _claim_holes.call_deferred()
+    if _movable_holes:
+        _claim_holes.call_deferred()
 
 func _exit_tree() -> void:
     if active == self:
