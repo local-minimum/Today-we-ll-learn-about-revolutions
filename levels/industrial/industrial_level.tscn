@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://cail7kj8ylbeb" path="res://levels/industrial/props/common/metal_BaseColor.png" id="4_n5hyb"]
 [ext_resource type="Texture2D" uid="uid://dwnqwsty8jhfs" path="res://levels/industrial/props/common/metal_Normal.png" id="5_qthk2"]
 [ext_resource type="Texture2D" uid="uid://dkpx1sltrdccq" path="res://levels/industrial/props/common/metal_OcclusionRoughnessMetallic.png" id="6_ee785"]
+[ext_resource type="PackedScene" uid="uid://crbchah6mqq80" path="res://levels/common/intertitle.tscn" id="8_qthk2"]
+[ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="9_ee785"]
 
 [sub_resource type="Environment" id="Environment_p477v"]
 background_mode = 1
@@ -55,13 +57,25 @@ rings = 16
 [sub_resource type="SphereShape3D" id="SphereShape3D_ufef1"]
 radius = 0.08
 
-[node name="IndustrialLevel" type="Node3D" unique_id=464824140 node_paths=PackedStringArray("board")]
+[sub_resource type="LabelSettings" id="LabelSettings_kponw"]
+font = ExtResource("9_ee785")
+font_size = 260
+
+[sub_resource type="LabelSettings" id="LabelSettings_hpkql"]
+font = ExtResource("9_ee785")
+font_size = 140
+
+[node name="IndustrialLevel" type="Node3D" unique_id=464824140 node_paths=PackedStringArray("cam", "board", "_intertitle_layer", "_intertitle_bg", "_intertitle_contents")]
 script = ExtResource("1_tqsm8")
+cam = NodePath("MovableCamera")
 board = NodePath("Game Root")
 _level_id = 1
 _next_scene = "uid://bdmaun7gxy2dy"
 _narration = "uid://bpkv37lia55mv"
 _music = "uid://bo1gaknh38cva"
+_intertitle_layer = NodePath("Intro Intertitle")
+_intertitle_bg = NodePath("Intro Intertitle/Background")
+_intertitle_contents = NodePath("Intro Intertitle/Content")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=941029676]
 transform = Transform3D(-0.78916407, -0.47113684, 0.39401814, 0.20124671, 0.40775865, 0.89063615, -0.5802758, 0.7821529, -0.22697371, 0, 2.1736746, 0)
@@ -102,3 +116,36 @@ shape = SubResource("SphereShape3D_ufef1")
 
 [node name="MovableCamera" parent="." unique_id=1005127135 node_paths=PackedStringArray("ball") instance=ExtResource("3_p477v")]
 ball = NodePath("../Player Ball")
+
+[node name="Intro Intertitle" type="CanvasLayer" parent="." unique_id=1362744705]
+
+[node name="Background" parent="Intro Intertitle" unique_id=1339853255 instance=ExtResource("8_qthk2")]
+
+[node name="Content" type="MarginContainer" parent="Intro Intertitle" unique_id=97658319]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="CenterContainer" type="CenterContainer" parent="Intro Intertitle/Content" unique_id=985868666]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Intro Intertitle/Content/CenterContainer" unique_id=158308608]
+layout_mode = 2
+
+[node name="Year" type="Label" parent="Intro Intertitle/Content/CenterContainer/VBoxContainer" unique_id=706655575]
+layout_mode = 2
+text = "1840"
+label_settings = SubResource("LabelSettings_kponw")
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Intro Intertitle/Content/CenterContainer/VBoxContainer" unique_id=195926137]
+layout_mode = 2
+text = "The Industrial Revolution"
+label_settings = SubResource("LabelSettings_hpkql")
+horizontal_alignment = 1

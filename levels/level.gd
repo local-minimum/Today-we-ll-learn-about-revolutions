@@ -17,23 +17,33 @@ enum LevelId {
     DDR = 3,
 }
 
+@export var cam: MoveableCamera
+
 @export var board: BoardController
 @export var _level_id: LevelId
 @export_file("*.tscn") var _next_scene: String
 @export var _next_scene_delay: float = 0.5
 
+@export var _delay_narration: float = 1.0
 @export_file("*.mp3") var _narration: String
 @export_file("*.mp3") var _music: String
+
+@export var _intertitle_layer: CanvasLayer
+@export var _intertitle_bg: Control
+@export var _intertitle_contents: Control
+@export var _intertitle_modulate_color: Color = Color.ANTIQUE_WHITE
+@export var _intertitle_show_time: float  = 2.0
 
 func _ready() -> void:
     _highest_level_revealed = maxi(_highest_level_revealed, _level_id)
 
+    board.refuse_inputs = true
     board.game_completed.connect(_on_game_completed)
 
-    if _narration:
-        AudioHub.play_dialog(_narration)
     if _music:
         AudioHub.play_music(_music)
+
+    _show_intertitle()
 
 func _on_game_completed() -> void:
     _highest_level_completed = maxi(_highest_level_completed, _level_id)
@@ -42,3 +52,30 @@ func _on_game_completed() -> void:
 
     if !_next_scene.is_empty():
         get_tree().change_scene_to_file(_next_scene)
+
+
+func _show_intertitle() -> void:
+    _intertitle_bg.modulate = _intertitle_modulate_color
+    _intertitle_contents.modulate = Color(_intertitle_modulate_color, 0)
+    var t: Tween = create_tween()
+    t.tween_property(_intertitle_contents, "modulate", Color(_intertitle_modulate_color, 1.0), 0.3)
+    t.finished.connect(func() -> void:
+        _hide_intertitle()
+    )
+
+func _hide_intertitle() -> void:
+    await get_tree().create_timer(_intertitle_show_time).timeout
+
+    var t: Tween = create_tween()
+    t.set_parallel(true)
+    t.tween_property(_intertitle_contents, "modulate", Color(_intertitle_modulate_color, 0), 0.5)
+    t.tween_property(_intertitle_bg, "modulate", Color(_intertitle_modulate_color, 0), 0.75)
+    t.finished.connect(func() -> void:
+        _intertitle_layer.queue_free()
+        board.refuse_inputs = false
+        cam.set_process(true)
+
+        if _narration:
+            await get_tree().create_timer(_delay_narration).timeout
+            AudioHub.play_dialog(_narration)
+    )
