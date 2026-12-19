@@ -345,8 +345,8 @@ shape = SubResource("BoxShape3D_ujget")
 material_override = SubResource("ShaderMaterial_mtuuk")
 mesh = ExtResource("4_61qp6")
 script = ExtResource("4_krpaj")
-_reset_trail_on_respawn = true
 start_point = NodePath("Ball Spawn")
+_reset_trail_on_respawn = true
 _trail_start = NodePath("Trail/Trail Start")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=21334520]

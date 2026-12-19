@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cw0l102x2llqd" path="res://levels/primitives/pause_menu.gd" id="1_2c016"]
 [ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="2_wbdki"]
+[ext_resource type="Texture2D" uid="uid://bgtu2r4wgbhq0" path="res://levels/title/intertitle corner.svg" id="3_axpea"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1jicj"]
 font = ExtResource("2_wbdki")
@@ -66,9 +67,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 10
+theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 50
-theme_override_constants/margin_right = 10
+theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 150
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Background/MarginContainer" unique_id=1674052603]
@@ -242,3 +243,57 @@ text = "Resume"
 [node name="Main Menu" type="Button" parent="Background/MarginContainer/VBoxContainer" unique_id=488605829]
 layout_mode = 2
 text = "Main Menu"
+
+[node name="Intertitle Corner" type="TextureRect" parent="Background" unique_id=2143754757]
+layout_mode = 1
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 241.0
+offset_bottom = 241.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_axpea")
+
+[node name="Intertitle Corner3" type="TextureRect" parent="Background" unique_id=1666720218]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -10.0
+offset_right = 241.0
+offset_bottom = 221.0
+grow_vertical = 0
+rotation = 4.712389
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_axpea")
+
+[node name="Intertitle Corner4" type="TextureRect" parent="Background" unique_id=1930593910]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 221.0
+offset_bottom = 221.0
+grow_horizontal = 0
+grow_vertical = 0
+rotation = 3.1415927
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_axpea")
+
+[node name="Intertitle Corner2" type="TextureRect" parent="Background" unique_id=965040406]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -10.0
+offset_top = 10.0
+offset_right = 221.0
+offset_bottom = 241.0
+grow_horizontal = 0
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_axpea")

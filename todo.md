@@ -14,9 +14,9 @@
 - [x] Game modes: Checkpoints
 
 # Start screen
-- [ ] Make nice
-- [ ] Level selection
-- [ ] Current layout don't work in fullscreen
+- [x] Make nice
+- [x] Level selection
+- [x] Current layout don't work in fullscreen
 
 # France
 - [x] Guilliotine actions

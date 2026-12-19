@@ -9,7 +9,7 @@ func _ready() -> void:
 
 
 func _on_body_enter(body: Node3D) -> void:
-    if body is PlayerBall && ball_start_trail.is_triggered(_required_threshold):
+    if !_checked && body is PlayerBall && ball_start_trail.is_triggered(_required_threshold):
         super._on_body_enter(body)
         hearts.emitting = true
 
