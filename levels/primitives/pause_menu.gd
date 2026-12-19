@@ -43,6 +43,8 @@ func _ready() -> void:
     resume_btn.pressed.connect(_on_resume)
     main_menu_btn.pressed.connect(_on_main_menu)
 
+    resume_btn.grab_focus.call_deferred()
+
 func _unhandled_input(event: InputEvent) -> void:
     if event.is_action_pressed("pause"):
         _on_resume()
