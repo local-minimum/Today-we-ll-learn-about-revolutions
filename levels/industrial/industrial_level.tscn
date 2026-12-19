@@ -36,8 +36,9 @@ omni_range = 10.140075
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1777322772]
 environment = SubResource("Environment_p477v")
 
-[node name="Game Root" parent="." unique_id=813584800 node_paths=PackedStringArray("_ball") instance=ExtResource("1_70ees")]
+[node name="Game Root" parent="." unique_id=813584800 node_paths=PackedStringArray("_ball", "_movable_camera") instance=ExtResource("1_70ees")]
 _ball = NodePath("../Player Ball")
+_movable_camera = NodePath("../MovableCamera")
 
 [node name="Player Ball" type="RigidBody3D" parent="." unique_id=265220541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3022724, -0.7906934, 1.5693026)
