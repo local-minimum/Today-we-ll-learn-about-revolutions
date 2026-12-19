@@ -991,9 +991,6 @@ next_trail = NodePath("../Trail End")
 transform = Transform3D(-0.03408544, -0.999419, -4.3685986e-08, 1.109564e-16, -4.371139e-08, 1, -0.999419, 0.03408544, 1.4899225e-09, 0.5497709, 0.028995825, 0.5244329)
 script = ExtResource("26_iyarv")
 board = NodePath("../../../../../../..")
-_level_id = 0
-_next_scene = "uid://bh4rfvcpakn7r"
-_delay = 0.5
 previous_trail = NodePath("../Trail Straight37")
 
 [node name="Outer Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame" parent_id_path=PackedInt32Array(600929688, 845001151) index="1" unique_id=1738686774]

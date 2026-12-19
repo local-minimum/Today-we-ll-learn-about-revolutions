@@ -55,8 +55,11 @@ rings = 16
 [sub_resource type="SphereShape3D" id="SphereShape3D_ufef1"]
 radius = 0.08
 
-[node name="IndustrialLevel" type="Node3D" unique_id=464824140]
+[node name="IndustrialLevel" type="Node3D" unique_id=464824140 node_paths=PackedStringArray("board")]
 script = ExtResource("1_tqsm8")
+board = NodePath("Game Root")
+_level_id = 2
+_next_scene = "uid://c4vlvluu3pmpu"
 _narration = "uid://bpkv37lia55mv"
 _music = "uid://bo1gaknh38cva"
 

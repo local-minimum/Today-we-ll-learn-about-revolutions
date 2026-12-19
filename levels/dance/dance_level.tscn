@@ -27,9 +27,13 @@ rings = 16
 [sub_resource type="SphereShape3D" id="SphereShape3D_ufef1"]
 radius = 0.08
 
-[node name="DanceLevel" type="Node3D" unique_id=464824140]
+[node name="DanceLevel" type="Node3D" unique_id=464824140 node_paths=PackedStringArray("board")]
 script = ExtResource("1_3mcn3")
+board = NodePath("Game Root")
+_level_id = 3
+_next_scene = "uid://b6bqqcdsoy65c"
 _narration = "uid://clts4dt6km77"
+_music = "uid://cu2jwfjtrtyl3"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=451797174]
 environment = SubResource("Environment_d3gdv")

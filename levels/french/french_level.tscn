@@ -19,8 +19,10 @@ rings = 16
 [sub_resource type="SphereShape3D" id="SphereShape3D_ufef1"]
 radius = 0.08
 
-[node name="FrenchLevel" type="Node3D" unique_id=464824140]
+[node name="FrenchLevel" type="Node3D" unique_id=464824140 node_paths=PackedStringArray("board")]
 script = ExtResource("1_dybwx")
+board = NodePath("Game Hull")
+_next_scene = "uid://it40dif0rjle"
 _narration = "uid://cdxvcfygfnj53"
 _music = "uid://crg1q3bpytuh"
 

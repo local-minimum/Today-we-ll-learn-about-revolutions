@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/french_music.mp3-73a880a1b30077ebb64c40385eaf
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

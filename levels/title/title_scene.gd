@@ -17,13 +17,13 @@ func _ready() -> void:
         if idx == 0:
             level_buttons[idx].grab_focus.call_deferred()
 
-        if idx < unlock_level:
+        if idx < unlock_level || Level.may_display_level_name(idx):
             unknown_labels[idx].hide()
             known_labels[idx].show()
         else:
             unknown_labels[idx].show()
             known_labels[idx].hide()
-            if idx != unlock_level:
+            if !Level.may_select_level(idx):
                 unknown_labels[idx].modulate *= 0.5
                 level_buttons[idx].disabled = true
                 level_buttons[idx].mouse_default_cursor_shape = Control.CURSOR_ARROW

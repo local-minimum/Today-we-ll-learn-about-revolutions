@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://hnkctrp47vd0" path="res://levels/title/title_scene.gd" id="1_2pivk"]
 [ext_resource type="Texture2D" uid="uid://dmjx8g4b5ml0a" path="res://levels/title/timeline/timeline_bg.png" id="1_2wlno"]
 [ext_resource type="Texture2D" uid="uid://dinugs36kq8yj" path="res://levels/title/timeline/timeline_french_unknown.png" id="2_dhvib"]
+[ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="2_qc87r"]
 [ext_resource type="Texture2D" uid="uid://bwt0wcmyydas1" path="res://levels/title/timeline/timeline_french.png" id="3_hjujf"]
 [ext_resource type="Texture2D" uid="uid://dwjft5rihhyog" path="res://levels/title/timeline/timeline_ind_unknown.png" id="4_nqtjr"]
 [ext_resource type="Texture2D" uid="uid://cdni380j8x3h3" path="res://levels/title/timeline/timeline_ind.png" id="5_2pivk"]
@@ -13,6 +14,7 @@
 [ext_resource type="Script" uid="uid://bi60k1byosh6o" path="res://levels/title/level_select_button.gd" id="11_iua3v"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_nqtjr"]
+font = ExtResource("2_qc87r")
 font_size = 72
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2pivk"]
@@ -62,10 +64,13 @@ theme_override_constants/margin_bottom = 30
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 0
-text = "Today we'll learn about revolutions!"
+text = "Today we'll
+learn about
+revolutions!"
 label_settings = SubResource("LabelSettings_nqtjr")
 horizontal_alignment = 1
 autowrap_mode = 3
+uppercase = true
 
 [node name="Timeline" type="Control" parent="MarginContainer" unique_id=1933495211]
 layout_mode = 2
