@@ -43,6 +43,10 @@ func _ready() -> void:
     resume_btn.pressed.connect(_on_resume)
     main_menu_btn.pressed.connect(_on_main_menu)
 
+func _unhandled_input(event: InputEvent) -> void:
+    if event.is_action_pressed("pause"):
+        _on_resume()
+
 func _on_holes_button_pressed(btn: Button) -> void:
     holes_level = btn.get_meta("holes_level", 0)
     if BoardSurface.active:
