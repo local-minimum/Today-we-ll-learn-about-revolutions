@@ -13,7 +13,7 @@ static var active: BoardSurface
 
 func update_cones_level() -> void:
     if !Engine.is_editor_hint() && is_node_ready():
-        for hole: HoleShape in find_children("", "HoleShape"):
+        for hole: HoleCone in find_children("", "HoleCone"):
             hole.sync()
 
 func _enter_tree() -> void:

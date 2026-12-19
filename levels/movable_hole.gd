@@ -1,4 +1,4 @@
-extends HoleShape
+extends HoleCone
 class_name MovableHole
 
 const _BOARD_COLLISION_LAYER: int = 2

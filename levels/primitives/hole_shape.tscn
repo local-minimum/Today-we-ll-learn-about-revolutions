@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d1hv4n48fx0nw"]
 
-[ext_resource type="Script" uid="uid://2vom8ffqoefe" path="res://levels/primitives/cone_hole.gd" id="1_5akp6"]
+[ext_resource type="Script" uid="uid://2vom8ffqoefe" path="res://levels/primitives/hole_cone.gd" id="1_5akp6"]
 [ext_resource type="Material" uid="uid://dlcl07faiyvu8" path="res://levels/common/cone/cone_mat.tres" id="1_hp6un"]
 [ext_resource type="ArrayMesh" uid="uid://ba4gr1xt3pl7w" path="res://levels/common/cone/cone.obj" id="2_5akp6"]
 
