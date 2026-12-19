@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cir5fx7spk0yw" path="res://levels/french/french_game.tscn" id="1_ibyl7"]
 [ext_resource type="Script" uid="uid://yiputluxcpbq" path="res://levels/player_ball.gd" id="2_85rpw"]
+[ext_resource type="Material" uid="uid://dxhpu6j0vkdti" path="res://levels/french/props/cheese/cheese_mat.tres" id="3_ik3ov"]
 [ext_resource type="PackedScene" uid="uid://b5sefsldqm64w" path="res://levels/primitives/movable_camera.tscn" id="3_uqm5v"]
 
 [sub_resource type="Environment" id="Environment_uqm5v"]
@@ -27,9 +28,10 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=451797174]
 environment = SubResource("Environment_uqm5v")
 
-[node name="Game Hull" parent="." unique_id=813584800 node_paths=PackedStringArray("_ball") instance=ExtResource("1_ibyl7")]
+[node name="Game Hull" parent="." unique_id=813584800 node_paths=PackedStringArray("_ball", "_movable_camera") instance=ExtResource("1_ibyl7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0011571348, -0.0023507476, 0.0010761619)
 _ball = NodePath("../Player Ball")
+_movable_camera = NodePath("../MovableCamera")
 
 [node name="Player Ball" type="RigidBody3D" parent="." unique_id=265220541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3022724, -0.7906934, 1.5693026)
@@ -44,6 +46,7 @@ script = ExtResource("2_85rpw")
 
 [node name="Player Ball Mesh" type="MeshInstance3D" parent="Player Ball" unique_id=233279770]
 layers = 3
+material_override = ExtResource("3_ik3ov")
 mesh = SubResource("SphereMesh_6sncr")
 
 [node name="Player Ball Collision" type="CollisionShape3D" parent="Player Ball" unique_id=833630532]

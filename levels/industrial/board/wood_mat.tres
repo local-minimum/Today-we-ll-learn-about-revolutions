@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cjn4qjomatcg0"]
+
+[ext_resource type="Shader" uid="uid://codpsst4oh3d0" path="res://shaders/base_pbr_shader.gdshader" id="1_6vqhl"]
+[ext_resource type="Texture2D" uid="uid://dlciynfr1co6t" path="res://levels/industrial/board/wooden_planks_baseColor.png" id="2_slvun"]
+[ext_resource type="Texture2D" uid="uid://cj2ht2kfkj26" path="res://levels/industrial/board/wooden_planks_normal.png" id="3_jiqr4"]
+[ext_resource type="Texture2D" uid="uid://o61d1xo1tv01" path="res://levels/industrial/board/wooden_planks_occlusionRoughnessMetallic.png" id="4_4fgie"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_6vqhl")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("2_slvun")
+shader_parameter/texture_normal = ExtResource("3_jiqr4")
+shader_parameter/texture_orm = ExtResource("4_4fgie")
+shader_parameter/normal_scale = 3.0000009024999983

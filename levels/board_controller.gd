@@ -12,6 +12,7 @@ signal on_restore_game()
 @export_range(0.0, 30.0) var _max_angle: float = 5.0
 @export var _pickup: PickupArea
 @export var _restore_time: float = 0.3
+@export var _movable_camera: MoveableCamera
 
 var _prev_movemnt: Vector2
 var _movement: Vector2
@@ -44,6 +45,10 @@ func _input(event: InputEvent) -> void:
 
     elif event.is_action_pressed("respawn_ball") && _pickup && _pickup.has_ball():
         _pickup.respawn_ball.call_deferred()
+
+    elif event.is_action_pressed("camera_zoom"):
+        _movable_camera.toggle_zoom()
+
 
 func _physics_process(delta: float) -> void:
     if _movement == Vector2.ZERO || _restoring:

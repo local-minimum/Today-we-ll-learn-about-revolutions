@@ -1,9 +1,29 @@
+class_name MoveableCamera
 extends Node3D
 
 const CAM_SPEED = 1.0
+const ZOOM_SPEED = 1.0
+
+var _zoomed: bool = false;
+var _zoom_tween: Tween
 
 @export var ball: PlayerBall
+@export var cam: Camera3D
 
 func _process(delta: float) -> void:
     self.position.x = lerpf(self.position.x, ball.position.x, CAM_SPEED * delta)
     self.position.z = lerpf(self.position.z, ball.position.z, CAM_SPEED * delta)
+
+
+func toggle_zoom() -> void:
+    if _zoom_tween and _zoom_tween.is_running():
+        _zoom_tween.kill()
+
+    _zoom_tween = create_tween()
+
+    if _zoomed:
+        _zoom_tween.tween_property(cam, "fov", 20.0, ZOOM_SPEED)
+    else:
+        _zoom_tween.tween_property(cam, "fov", 40.0, ZOOM_SPEED)
+
+    _zoomed = !_zoomed

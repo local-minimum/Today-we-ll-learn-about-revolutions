@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dwn7qgbeulhox"]
+
+[ext_resource type="Shader" uid="uid://codpsst4oh3d0" path="res://shaders/base_pbr_shader.gdshader" id="1_mnnu2"]
+[ext_resource type="Texture2D" uid="uid://11q702j0oxdm" path="res://levels/industrial/board/coal_baseColor.png" id="2_k5dnt"]
+[ext_resource type="Texture2D" uid="uid://buuq2ms5bvfyf" path="res://levels/industrial/board/coal_normal.png" id="3_mjpfi"]
+[ext_resource type="Texture2D" uid="uid://dui3dtp28axmq" path="res://levels/industrial/board/coal_occlusionRoughnessMetallic.png" id="4_thkth"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_mnnu2")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("2_k5dnt")
+shader_parameter/texture_normal = ExtResource("3_mjpfi")
+shader_parameter/texture_orm = ExtResource("4_thkth")
+shader_parameter/normal_scale = 3.0000009024999983

@@ -4,10 +4,11 @@
 [ext_resource type="Script" uid="uid://dcwhhgaxgpbqd" path="res://levels/board_controller.gd" id="2_unkk7"]
 [ext_resource type="PackedScene" uid="uid://dutd1fyjsyrfa" path="res://levels/primitives/pause_menu.tscn" id="2_yfm8p"]
 [ext_resource type="Shader" uid="uid://cs336wq5jxvmx" path="res://levels/69/69_board_shader.gdshader" id="3_lp2fh"]
+[ext_resource type="ArrayMesh" uid="uid://d4abdghtdef1e" path="res://levels/69/board/69board.obj" id="4_61qp6"]
 [ext_resource type="Script" uid="uid://dnidmcvto80ly" path="res://levels/board_surface.gd" id="4_krpaj"]
-[ext_resource type="PackedScene" uid="uid://d1hv4n48fx0nw" path="res://levels/primitives/hole_shape.tscn" id="5_7tja4"]
 [ext_resource type="PackedScene" uid="uid://dtk6i358qxlx" path="res://levels/69/props/rocket/rocket.tscn" id="7_dutt2"]
 [ext_resource type="Material" uid="uid://d30crylgh4s7p" path="res://levels/69/props/earth_moon/earth_mat.tres" id="7_oqdfj"]
+[ext_resource type="Shape3D" uid="uid://bq75ko0uhjwvn" path="res://levels/69/board/69_board_collider.tres" id="7_s5wju"]
 [ext_resource type="Material" uid="uid://dyhjb8775hjdb" path="res://levels/69/props/earth_moon/moon_mat.tres" id="8_dutt2"]
 [ext_resource type="PackedScene" uid="uid://cr2nen2bki84" path="res://levels/69/props/bra/bra.tscn" id="8_lp2fh"]
 [ext_resource type="Script" uid="uid://b5xdndaflugt0" path="res://levels/rotator.gd" id="9_o4e70"]
@@ -26,7 +27,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_ujget"]
 size = Vector3(0.065, 0.2, 2.5)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_g1jnf"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mtuuk"]
 render_priority = 0
 shader = ExtResource("3_lp2fh")
 shader_parameter/resolution = Vector2(200, 100)
@@ -36,10 +37,7 @@ shader_parameter/frequency = 1.0
 shader_parameter/amplitude = 1.0
 shader_parameter/time_shift = 1.0
 shader_parameter/zoom = 5.0
-shader_parameter/radiance = 0.70000001043084
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_80jft"]
-data = PackedVector3Array(-1.25, -0.025, 1.25, -1.25, -0.025, -1.25, -1.25, 0.025, -1.25, 1.25, -0.025, -1.25, -1.25, -0.025, -1.25, -1.25, -0.025, 1.25, -1.25, 0.025, -1.25, -1.25, -0.025, -1.25, 1.25, -0.025, -1.25, -1.25, 0.025, -1.25, -1.25, 0.025, 1.25, -1.25, -0.025, 1.25, -1.25, -0.025, 1.25, -1.25, 0.025, 1.25, 1.25, 0.025, 1.25, 1.25, 0.025, 1.25, -1.25, 0.025, 1.25, -1.25, 0.025, -1.25, -1.25, -0.025, 1.25, 1.25, -0.025, 1.25, 1.25, -0.025, -1.25, 1.25, 0.025, 1.25, 1.25, -0.025, 1.25, -1.25, -0.025, 1.25, 1.25, -0.025, -1.25, 1.25, -0.025, 1.25, 1.25, 0.025, 1.25, 1.25, -0.025, -1.25, 1.25, 0.025, -1.25, -1.25, 0.025, -1.25, -1.25, 0.025, -1.25, 1.25, 0.025, -1.25, 1.25, 0.025, 1.25, 1.25, 0.025, 1.25, 1.25, 0.025, -1.25, 1.25, -0.025, -1.25)
+shader_parameter/radiance = 1.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wjjfc"]
 albedo_color = Color(0.78469753, 0.00041642727, 0.77081585, 1)
@@ -324,7 +322,7 @@ _pickup = NodePath("game_box/Box/Pickup Tray Area")
 
 [node name="game_box" parent="." unique_id=600929688 instance=ExtResource("1_ddja3")]
 
-[node name="Inner Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="0" unique_id=1408551461]
+[node name="Inner Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 418870932) index="0" unique_id=1408551461]
 
 [node name="Inner Frame West" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Inner Frame Body" unique_id=363537283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.232, 0.075, 0)
@@ -342,62 +340,18 @@ shape = SubResource("BoxShape3D_ujget")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.075, 1.232)
 shape = SubResource("BoxShape3D_ujget")
 
-[node name="Board Surface" type="CSGBox3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="1" unique_id=147474440 node_paths=PackedStringArray("start_point", "_board_collision_shape", "_trail_start")]
-size = Vector3(2.5, 0.1, 2.5)
-material = SubResource("ShaderMaterial_g1jnf")
+[node name="Board Surface" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 418870932) index="1" unique_id=462592292 node_paths=PackedStringArray("start_point", "_trail_start")]
+material_override = SubResource("ShaderMaterial_mtuuk")
+mesh = ExtResource("4_61qp6")
 script = ExtResource("4_krpaj")
 start_point = NodePath("Ball Spawn")
-_board_collision_shape = NodePath("Board Body/Board Body Shape")
 _reset_trail_on_respawn = true
 _trail_start = NodePath("Trail/Trail Start")
 
-[node name="Board Body" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=731463649]
-collision_layer = 2
-collision_mask = 17
+[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=21334520]
 
-[node name="Board Body Shape" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Board Body" unique_id=932962681]
-shape = SubResource("ConcavePolygonShape3D_80jft")
-
-[node name="HoleShape" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1838658508 instance=ExtResource("5_7tja4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5983514, 0, -0.39822766)
-
-[node name="HoleShape9" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=792457419 instance=ExtResource("5_7tja4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0983515, 0, -0.5982276)
-level = 2
-
-[node name="HoleShape3" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1246177957 instance=ExtResource("5_7tja4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26164857, 0, -1.0982276)
-level = 2
-
-[node name="HoleShape4" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=215600456 instance=ExtResource("5_7tja4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.60164857, 0, -0.8382276)
-
-[node name="HoleShape7" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=4801790 instance=ExtResource("5_7tja4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10164857, 0, -0.49822763)
-
-[node name="HoleShape5" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1117468180 instance=ExtResource("5_7tja4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1016486, 0, -0.5982276)
-
-[node name="HoleShape6" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=782300785 instance=ExtResource("5_7tja4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1016486, 0, 0.24177238)
-level = 2
-
-[node name="HoleShape2" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=986036004 instance=ExtResource("5_7tja4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39875248, 5.9604645e-08, 0.6045367)
-level = 2
-
-[node name="HoleShape10" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1516905102 instance=ExtResource("5_7tja4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3012475, 5.9604645e-08, 0.96453667)
-
-[node name="HoleShape12" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1292609622 instance=ExtResource("5_7tja4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7012475, 5.9604645e-08, 0.5645367)
-
-[node name="HoleShape11" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1690488524 instance=ExtResource("5_7tja4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1012474, 5.9604645e-08, 1.1045367)
-level = 2
-
-[node name="HoleShape8" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=609316386 instance=ExtResource("5_7tja4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0987525, 5.9604645e-08, 0.40453672)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/StaticBody3D" unique_id=967066713]
+shape = ExtResource("7_s5wju")
 
 [node name="Ball Spawn" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1199372789]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0999999, 0.2, -1.1)
@@ -1288,7 +1242,7 @@ _next_scene = "uid://c4vlvluu3pmpu"
 _delay = 0.5
 previous_trail = NodePath("../Trail Straight82")
 
-[node name="Outer Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame" parent_id_path=PackedInt32Array(600929688, 845001151) index="1" unique_id=1738686774]
+[node name="Outer Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame" parent_id_path=PackedInt32Array(600929688, 1906529659) index="1" unique_id=1738686774]
 
 [node name="OuterFrame West" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Outer Frame Body" unique_id=2104036508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.327, 0.075, 0)
@@ -1306,7 +1260,7 @@ shape = SubResource("BoxShape3D_ahwro")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.075, 1.327)
 shape = SubResource("BoxShape3D_ahwro")
 
-[node name="Box Body" type="StaticBody3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="3" unique_id=1400670398]
+[node name="Box Body" type="StaticBody3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 861719083) index="3" unique_id=1400670398]
 
 [node name="Box West" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1764025402]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4234122, -0.41333008, 0)
@@ -1370,7 +1324,7 @@ shape = SubResource("BoxShape3D_qi8x7")
 transform = Transform3D(-4.371139e-08, 0.9999999, 4.371139e-08, 0, -4.3711385e-08, 1, 1, 4.3711385e-08, 1.9106855e-15, 0.97595847, -0.9140873, 1.5638093)
 shape = SubResource("BoxShape3D_qi8x7")
 
-[node name="Bottom Box Conveyor" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="4" unique_id=1272001110]
+[node name="Bottom Box Conveyor" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 861719083) index="4" unique_id=1272001110]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2878006, -0.80228496, 1.181224)
 collision_layer = 0
 collision_mask = 16
@@ -1382,7 +1336,7 @@ _force = 100.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.034936547)
 shape = SubResource("BoxShape3D_7itv5")
 
-[node name="Stuck Detector" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="5" unique_id=96902442 node_paths=PackedStringArray("board", "tray", "insta_teleport")]
+[node name="Stuck Detector" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 861719083) index="5" unique_id=96902442 node_paths=PackedStringArray("board", "tray", "insta_teleport")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5595284, 0)
 collision_layer = 0
 collision_mask = 16
@@ -1397,7 +1351,7 @@ insta_teleport = NodePath("../Pickup Tray Area/Pickup Tray Area Collider")
 transform = Transform3D(0.9975811, 0.06951251, 0, -0.06939101, 0.99583745, -0.05909978, -0.0041081747, 0.05895683, 0.9982521, 0, -0.27984697, 0)
 shape = SubResource("BoxShape3D_a0k4t")
 
-[node name="Pickup Tray Area" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="6" unique_id=676301357 node_paths=PackedStringArray("board", "resque_position")]
+[node name="Pickup Tray Area" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 861719083) index="6" unique_id=676301357 node_paths=PackedStringArray("board", "resque_position")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1901104, -0.79340684, 1.5749717)
 collision_mask = 16
 monitorable = false
