@@ -31,6 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://co7i3xblvs7ir" path="res://levels/primitives/trail_end.tscn" id="22_cvr3k"]
 [ext_resource type="Script" uid="uid://cnl2pa1ftmv4r" path="res://levels/ball_trail_end.gd" id="26_iyarv"]
 [ext_resource type="Script" uid="uid://dtyk7ntemmqim" path="res://levels/reset_stuck_detector.gd" id="27_q1y2b"]
+[ext_resource type="PackedScene" uid="uid://ddsjxrpxbr3ch" path="res://levels/primitives/only_cone.tscn" id="28_qeo6f"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ujget"]
 size = Vector3(0.065, 0.2, 2.5)
@@ -132,6 +133,8 @@ shape = SubResource("BoxShape3D_ujget")
 mesh = ExtResource("3_q1y2b")
 script = ExtResource("1_jwwls")
 start_point = NodePath("Ball Spawn")
+_limits = null
+_reset_trail_on_respawn = null
 
 [node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=833664755]
 
@@ -992,6 +995,78 @@ transform = Transform3D(-0.03408544, -0.999419, -4.3685986e-08, 1.109564e-16, -4
 script = ExtResource("26_iyarv")
 board = NodePath("../../../../../../..")
 previous_trail = NodePath("../Trail Straight37")
+
+[node name="Hole Cones" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=762560582]
+
+[node name="ConeRoot" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=298306051 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999994, 0, -0.9)
+level = 2
+
+[node name="ConeRoot2" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=1500404939 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.49999997)
+
+[node name="ConeRoot3" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=1576437160 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, -0.7)
+level = 2
+
+[node name="ConeRoot4" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=1351926695 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.099999964, 0, -0.29999998)
+
+[node name="ConeRoot5" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=17767341 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30000004, 0, -0.5)
+level = 2
+
+[node name="ConeRoot6" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=1657110802 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0, -0.7)
+level = 2
+
+[node name="ConeRoot7" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=413495679 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, -1.1)
+
+[node name="ConeRoot8" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=873089312 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.70000005, 0, -0.3)
+
+[node name="ConeRoot9" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=1454675328 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, 0.3)
+
+[node name="ConeRoot10" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=2070356839 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.3)
+level = 2
+
+[node name="ConeRoot12" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=614016035 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, 0.3)
+level = 2
+
+[node name="ConeRoot13" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=2086969734 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0999999, 0, 0.3)
+
+[node name="ConeRoot14" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=1619375394 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0999999, 0, 0.10000001)
+level = 2
+
+[node name="ConeRoot15" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=1930539907 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0999999, 0, 1.1)
+
+[node name="ConeRoot16" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=1919780749 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8999999, 0, 0.70000005)
+level = 2
+
+[node name="ConeRoot17" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=1767418748 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2999999, 0, 0.70000005)
+level = 2
+
+[node name="ConeRoot18" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=1062605495 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10000011, 0, 1.1)
+
+[node name="ConeRoot19" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=639031298 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5000001, 0, 0.90000004)
+level = 2
+
+[node name="ConeRoot20" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=600540710 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7000001, 0, 0.5)
+
+[node name="ConeRoot11" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Hole Cones" unique_id=1199687845 instance=ExtResource("28_qeo6f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.099999994)
 
 [node name="Outer Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame" parent_id_path=PackedInt32Array(600929688, 845001151) index="1" unique_id=1738686774]
 
