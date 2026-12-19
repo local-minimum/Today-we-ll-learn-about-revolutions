@@ -34,6 +34,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 19
 script = ExtResource("1_2pivk")
 unlock_level = 4
 levels = Array[String](["uid://mhcx5215l3cd", "uid://bh4rfvcpakn7r", "uid://bdmaun7gxy2dy", "uid://c4vlvluu3pmpu"])
@@ -198,9 +200,9 @@ texture = ExtResource("9_ahjwm")
 
 [node name="French Button" type="Button" parent="MarginContainer/Timeline" unique_id=984814833 node_paths=PackedStringArray("title", "unkown", "known")]
 layout_mode = 0
-offset_left = 48.0
+offset_left = 450.0
 offset_top = -190.0
-offset_right = 227.0
+offset_right = 629.0
 offset_bottom = -27.0
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_2pivk")
@@ -216,9 +218,9 @@ known = NodePath("../French")
 
 [node name="Industrial Button" type="Button" parent="MarginContainer/Timeline" unique_id=803342572 node_paths=PackedStringArray("title", "unkown", "known")]
 layout_mode = 0
-offset_left = 232.0
+offset_left = 634.0
 offset_top = -190.0
-offset_right = 509.0
+offset_right = 911.0
 offset_bottom = -27.0
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_2pivk")
@@ -235,9 +237,9 @@ known = NodePath("../Industrial")
 
 [node name="69 Button" type="Button" parent="MarginContainer/Timeline" unique_id=1699908502 node_paths=PackedStringArray("title", "unkown", "known")]
 layout_mode = 0
-offset_left = 684.0
+offset_left = 1086.0
 offset_top = -190.0
-offset_right = 859.0
+offset_right = 1261.0
 offset_bottom = -27.0
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_2pivk")
@@ -254,9 +256,9 @@ known = NodePath("../69")
 
 [node name="DDR Button" type="Button" parent="MarginContainer/Timeline" unique_id=59652914 node_paths=PackedStringArray("title", "unkown", "known")]
 layout_mode = 0
-offset_left = 869.0
+offset_left = 1271.0
 offset_top = -190.0
-offset_right = 1044.0
+offset_right = 1446.0
 offset_bottom = -27.0
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_2pivk")
