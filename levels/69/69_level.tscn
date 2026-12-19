@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://brfbaqiey82a2" path="res://levels/69/69_game.tscn" id="1_r27fj"]
 [ext_resource type="Script" uid="uid://yiputluxcpbq" path="res://levels/player_ball.gd" id="2_w7iu1"]
 [ext_resource type="PackedScene" uid="uid://b5sefsldqm64w" path="res://levels/primitives/movable_camera.tscn" id="3_ces08"]
+[ext_resource type="Material" uid="uid://dyhjb8775hjdb" path="res://levels/69/props/earth_moon/moon_mat.tres" id="3_x2m5q"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ibyl7"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -48,6 +49,7 @@ script = ExtResource("2_w7iu1")
 
 [node name="Player Ball Mesh" type="MeshInstance3D" parent="Player Ball" unique_id=233279770]
 layers = 3
+material_override = ExtResource("3_x2m5q")
 mesh = SubResource("SphereMesh_6sncr")
 
 [node name="Player Ball Collision" type="CollisionShape3D" parent="Player Ball" unique_id=833630532]

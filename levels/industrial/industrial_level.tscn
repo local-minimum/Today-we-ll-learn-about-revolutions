@@ -3,6 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://it40dif0rjle" path="res://levels/industrial/industrial_game.tscn" id="1_70ees"]
 [ext_resource type="Script" uid="uid://yiputluxcpbq" path="res://levels/player_ball.gd" id="2_ysag4"]
 [ext_resource type="PackedScene" uid="uid://b5sefsldqm64w" path="res://levels/primitives/movable_camera.tscn" id="3_p477v"]
+[ext_resource type="Texture2D" uid="uid://cail7kj8ylbeb" path="res://levels/industrial/props/common/metal_BaseColor.png" id="4_n5hyb"]
+[ext_resource type="Texture2D" uid="uid://dwnqwsty8jhfs" path="res://levels/industrial/props/common/metal_Normal.png" id="5_qthk2"]
+[ext_resource type="Texture2D" uid="uid://dkpx1sltrdccq" path="res://levels/industrial/props/common/metal_OcclusionRoughnessMetallic.png" id="6_ee785"]
 
 [sub_resource type="Environment" id="Environment_p477v"]
 background_mode = 1
@@ -10,6 +13,37 @@ background_color = Color(0.09620007, 0.1332565, 0.24791303, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.2405352, 0.22891045, 0.31300256, 1)
 reflected_light_source = 1
+
+[sub_resource type="Shader" id="Shader_t2qin"]
+code = "shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 albedo : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D texture_normal : hint_roughness_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D texture_orm : hint_roughness_g, filter_linear_mipmap, repeat_enable;
+uniform float normal_scale : hint_range(-16.0, 16.0) = 1.0;
+
+void fragment() {
+    vec4 albedo_tex = texture(texture_albedo, UV);
+    vec4 orm_tex = texture(texture_orm, UV);
+
+    ALBEDO = albedo.rgb * albedo_tex.rgb;
+    ROUGHNESS = orm_tex.g;
+    METALLIC = orm_tex.b;
+    NORMAL_MAP = texture(texture_normal, UV).rgb;
+    NORMAL_MAP_DEPTH = normal_scale;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n7ngh"]
+render_priority = 0
+shader = SubResource("Shader_t2qin")
+shader_parameter/albedo = Color(1.8247963, 1.8247963, 1.8247963, 1)
+shader_parameter/texture_albedo = ExtResource("4_n5hyb")
+shader_parameter/texture_normal = ExtResource("5_qthk2")
+shader_parameter/texture_orm = ExtResource("6_ee785")
+shader_parameter/normal_scale = 3.0000009024999983
 
 [sub_resource type="SphereMesh" id="SphereMesh_6sncr"]
 radius = 0.08
@@ -31,6 +65,7 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.704644, 1.9634991)
 light_color = Color(0.6270761, 0.76478744, 0.920686, 1)
 light_size = 1.0
+light_cull_mask = 4294966783
 omni_range = 10.140075
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1777322772]
@@ -50,7 +85,8 @@ continuous_cd = true
 script = ExtResource("2_ysag4")
 
 [node name="Player Ball Mesh" type="MeshInstance3D" parent="Player Ball" unique_id=233279770]
-layers = 3
+layers = 512
+material_override = SubResource("ShaderMaterial_n7ngh")
 mesh = SubResource("SphereMesh_6sncr")
 
 [node name="Player Ball Collision" type="CollisionShape3D" parent="Player Ball" unique_id=833630532]

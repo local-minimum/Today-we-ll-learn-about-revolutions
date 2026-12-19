@@ -12,4 +12,4 @@ shader_parameter/albedo = Color(0.9996597, 0.69954425, 0.54861736, 1)
 shader_parameter/texture_albedo = ExtResource("2_0o3rh")
 shader_parameter/texture_normal = ExtResource("3_xutb1")
 shader_parameter/texture_orm = ExtResource("4_awl7q")
-shader_parameter/normal_scale = 1.0
+shader_parameter/normal_scale = 3.0000009024999983

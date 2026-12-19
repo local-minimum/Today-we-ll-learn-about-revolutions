@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cir5fx7spk0yw" path="res://levels/french/french_game.tscn" id="1_ibyl7"]
 [ext_resource type="Script" uid="uid://yiputluxcpbq" path="res://levels/player_ball.gd" id="2_85rpw"]
+[ext_resource type="Material" uid="uid://dxhpu6j0vkdti" path="res://levels/french/props/cheese/cheese_mat.tres" id="3_ik3ov"]
 [ext_resource type="PackedScene" uid="uid://b5sefsldqm64w" path="res://levels/primitives/movable_camera.tscn" id="3_uqm5v"]
 
 [sub_resource type="Environment" id="Environment_uqm5v"]
@@ -45,6 +46,7 @@ script = ExtResource("2_85rpw")
 
 [node name="Player Ball Mesh" type="MeshInstance3D" parent="Player Ball" unique_id=233279770]
 layers = 3
+material_override = ExtResource("3_ik3ov")
 mesh = SubResource("SphereMesh_6sncr")
 
 [node name="Player Ball Collision" type="CollisionShape3D" parent="Player Ball" unique_id=833630532]
