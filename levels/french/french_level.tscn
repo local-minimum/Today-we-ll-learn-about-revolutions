@@ -22,7 +22,7 @@ radius = 0.08
 [node name="FrenchLevel" type="Node3D" unique_id=464824140 node_paths=PackedStringArray("board")]
 script = ExtResource("1_dybwx")
 board = NodePath("Game Hull")
-_next_scene = "uid://it40dif0rjle"
+_next_scene = "uid://bh4rfvcpakn7r"
 _narration = "uid://cdxvcfygfnj53"
 _music = "uid://crg1q3bpytuh"
 
