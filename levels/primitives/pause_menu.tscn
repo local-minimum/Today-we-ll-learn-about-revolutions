@@ -1,16 +1,19 @@
 [gd_scene format=3 uid="uid://dutd1fyjsyrfa"]
 
 [ext_resource type="Script" uid="uid://cw0l102x2llqd" path="res://levels/primitives/pause_menu.gd" id="1_2c016"]
+[ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="2_wbdki"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1jicj"]
-font_size = 60
+font = ExtResource("2_wbdki")
+font_size = 80
 
 [sub_resource type="LabelSettings" id="LabelSettings_2c016"]
+font = ExtResource("2_wbdki")
 font_size = 40
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_1jicj"]
 
-[node name="Pause Menu" type="Control" unique_id=1028008589 node_paths=PackedStringArray("checkpoints", "sensitivity", "holes_buttons", "music_volume_slider", "dialog_volume_slider", "sfx_volume_slider", "resume_btn", "main_menu_btn")]
+[node name="Pause Menu" type="Control" unique_id=1028008589 node_paths=PackedStringArray("checkpoints", "sensitivity", "holes_buttons", "master_volume_slider", "music_volume_slider", "dialog_volume_slider", "sfx_volume_slider", "resume_btn", "main_menu_btn")]
 process_mode = 2
 layout_mode = 3
 anchors_preset = 15
@@ -22,7 +25,8 @@ script = ExtResource("1_2c016")
 checkpoints = NodePath("Background/MarginContainer/VBoxContainer/Lvl Checkpoints")
 sensitivity = NodePath("Background/MarginContainer/VBoxContainer/Sensitivity/HBoxContainer/Sensitivity Slider")
 holes_buttons = [NodePath("Background/MarginContainer/VBoxContainer/Holes/HBoxContainer/Holes Cover lvl 0"), NodePath("Background/MarginContainer/VBoxContainer/Holes/HBoxContainer/Holes Cover lvl 1"), NodePath("Background/MarginContainer/VBoxContainer/Holes/HBoxContainer/Holes Cover lvl 2")]
-music_volume_slider = NodePath("Background/MarginContainer/VBoxContainer/Music Volume/HBoxContainer/Music slider")
+master_volume_slider = NodePath("Background/MarginContainer/VBoxContainer/Master Volume/HBoxContainer/Master slider")
+music_volume_slider = NodePath("Background/MarginContainer/VBoxContainer/Music Volume2/HBoxContainer/Music slider")
 dialog_volume_slider = NodePath("Background/MarginContainer/VBoxContainer/Dialog Volume/HBoxContainer/Dialog slider")
 sfx_volume_slider = NodePath("Background/MarginContainer/VBoxContainer/SFX Volume/HBoxContainer/sfx slider")
 resume_btn = NodePath("Background/MarginContainer/VBoxContainer/Resume Button")
@@ -77,8 +81,8 @@ alignment = 1
 [node name="Game Name" type="Label" parent="Background/MarginContainer/VBoxContainer" unique_id=239319714]
 layout_mode = 2
 size_flags_vertical = 2
-text = "Today we'll learn
-about
+text = "Today we'll
+learn about
 Revolutions!"
 label_settings = SubResource("LabelSettings_1jicj")
 horizontal_alignment = 1
@@ -151,23 +155,45 @@ button_group = SubResource("ButtonGroup_1jicj")
 text = "All Covered"
 metadata/holes_level = 2
 
-[node name="Music Volume" type="MarginContainer" parent="Background/MarginContainer/VBoxContainer" unique_id=132678503]
+[node name="Master Volume" type="MarginContainer" parent="Background/MarginContainer/VBoxContainer" unique_id=132678503]
 layout_mode = 2
 theme_override_constants/margin_left = 7
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer/VBoxContainer/Music Volume" unique_id=1682177590]
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer/VBoxContainer/Master Volume" unique_id=1682177590]
 layout_mode = 2
-theme_override_constants/separation = 84
+theme_override_constants/separation = 74
 
-[node name="Label" type="Label" parent="Background/MarginContainer/VBoxContainer/Music Volume/HBoxContainer" unique_id=1339339458]
+[node name="Label" type="Label" parent="Background/MarginContainer/VBoxContainer/Master Volume/HBoxContainer" unique_id=1339339458]
 layout_mode = 2
-text = "Music"
+text = "Master"
 
-[node name="Music slider" type="HSlider" parent="Background/MarginContainer/VBoxContainer/Music Volume/HBoxContainer" unique_id=38587081]
+[node name="Master slider" type="HSlider" parent="Background/MarginContainer/VBoxContainer/Master Volume/HBoxContainer" unique_id=38587081]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-value = 50.0
+max_value = 1.2
+step = 0.01
+value = 1.0
+
+[node name="Music Volume2" type="MarginContainer" parent="Background/MarginContainer/VBoxContainer" unique_id=344406984]
+layout_mode = 2
+theme_override_constants/margin_left = 7
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer/VBoxContainer/Music Volume2" unique_id=1227844531]
+layout_mode = 2
+theme_override_constants/separation = 84
+
+[node name="Label" type="Label" parent="Background/MarginContainer/VBoxContainer/Music Volume2/HBoxContainer" unique_id=183944349]
+layout_mode = 2
+text = "Music"
+
+[node name="Music slider" type="HSlider" parent="Background/MarginContainer/VBoxContainer/Music Volume2/HBoxContainer" unique_id=585576772]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.2
+step = 0.01
+value = 1.0
 
 [node name="Dialog Volume" type="MarginContainer" parent="Background/MarginContainer/VBoxContainer" unique_id=457918526]
 layout_mode = 2
@@ -185,7 +211,9 @@ text = "Dialog"
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-value = 50.0
+max_value = 1.2
+step = 0.01
+value = 1.0
 
 [node name="SFX Volume" type="MarginContainer" parent="Background/MarginContainer/VBoxContainer" unique_id=682426432]
 layout_mode = 2
@@ -203,7 +231,9 @@ text = "SFX"
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-value = 50.0
+max_value = 1.2
+step = 0.01
+value = 1.0
 
 [node name="Resume Button" type="Button" parent="Background/MarginContainer/VBoxContainer" unique_id=813343560]
 layout_mode = 2

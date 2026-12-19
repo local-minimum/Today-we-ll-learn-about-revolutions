@@ -4,6 +4,7 @@ class_name PauseMenu
 @export var checkpoints: CheckButton
 @export var sensitivity: HSlider
 @export var holes_buttons: Array[Button]
+@export var master_volume_slider: HSlider
 @export var music_volume_slider: HSlider
 @export var dialog_volume_slider: HSlider
 @export var sfx_volume_slider: HSlider
@@ -32,10 +33,12 @@ func _ready() -> void:
 
         btn.pressed.connect(_on_holes_button_pressed.bind(btn))
 
-    music_volume_slider.value = AudioHub.music_volume * 100.0
-    dialog_volume_slider.value = AudioHub.dialog_volume * 100.0
-    sfx_volume_slider.value = AudioHub.sfx_volume * 100.0
+    master_volume_slider.value = AudioHub.master_volume
+    music_volume_slider.value = AudioHub.music_volume
+    dialog_volume_slider.value = AudioHub.dialog_volume
+    sfx_volume_slider.value = AudioHub.sfx_volume
 
+    master_volume_slider.value_changed.connect(_on_volume_change.bind(master_volume_slider))
     music_volume_slider.value_changed.connect(_on_volume_change.bind(music_volume_slider))
     dialog_volume_slider.value_changed.connect(_on_volume_change.bind(dialog_volume_slider))
     sfx_volume_slider.value_changed.connect(_on_volume_change.bind(sfx_volume_slider))
@@ -62,11 +65,13 @@ func _on_sensitivity_changed(value: float) -> void:
 
 func _on_volume_change(value: float, slider: HSlider) -> void:
     if slider == music_volume_slider:
-        AudioHub.music_volume = value / 100.0
+        AudioHub.music_volume = value
     elif slider == dialog_volume_slider:
-        AudioHub.dialog_volume = value / 100.0
+        AudioHub.dialog_volume = value
     elif slider == sfx_volume_slider:
-        AudioHub.sfx_volume = value / 100.0
+        AudioHub.sfx_volume = value
+    elif slider == master_volume_slider:
+        AudioHub.master_volume = value
 
 func _on_resume() -> void:
     get_tree().paused = false

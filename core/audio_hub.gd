@@ -3,6 +3,7 @@ class_name _AudioHub
 
 signal dialog_finished(dialog: String)
 
+const _MASTER_BUS: String = "Master"
 const _MUSIC_BUS: String = "Music"
 const _DIALOG_BUS: String = "Dialog"
 const _SFX_BUS: String = "SFX"
@@ -12,6 +13,12 @@ var _dialog_player: AudioStreamPlayer
 var _music_player_1: AudioStreamPlayer
 var _music_player_2: AudioStreamPlayer
 var _sfx_players: Array[AudioStreamPlayer]
+
+var master_volume: float:
+    get():
+        return AudioServer.get_bus_volume_linear(AudioServer.get_bus_index(_MASTER_BUS))
+    set(value):
+        AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(_MASTER_BUS), value)
 
 var music_volume: float:
     get():

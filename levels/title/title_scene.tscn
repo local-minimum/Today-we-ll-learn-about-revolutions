@@ -13,6 +13,14 @@ font_size = 144
 font = ExtResource("2_qc87r")
 font_size = 42
 
+[sub_resource type="Theme" id="Theme_dhvib"]
+Button/font_sizes/font_size = 28
+Button/fonts/font = ExtResource("2_qc87r")
+
+[sub_resource type="LabelSettings" id="LabelSettings_dhvib"]
+font = ExtResource("2_qc87r")
+font_size = 28
+
 [node name="Menu" type="Control" unique_id=871713044 node_paths=PackedStringArray("unknown_buttons", "known_buttons")]
 layout_mode = 3
 anchors_preset = 15
@@ -25,8 +33,8 @@ size_flags_vertical = 19
 script = ExtResource("1_2pivk")
 unlock_level = -1
 levels = Array[String](["uid://mhcx5215l3cd", "uid://bh4rfvcpakn7r", "uid://bdmaun7gxy2dy", "uid://c4vlvluu3pmpu"])
-unknown_buttons = [NodePath("MarginContainer/VBoxContainer/HBoxContainer/French Btn"), NodePath("MarginContainer/VBoxContainer/HBoxContainer/Industrial Btn"), NodePath("MarginContainer/VBoxContainer/HBoxContainer/69 Btn"), NodePath("MarginContainer/VBoxContainer/HBoxContainer/DDR Btn")]
-known_buttons = [NodePath("MarginContainer/VBoxContainer/HBoxContainer/French Btn2"), NodePath("MarginContainer/VBoxContainer/HBoxContainer/Industrial Btn2"), NodePath("MarginContainer/VBoxContainer/HBoxContainer/69 Btn2"), NodePath("MarginContainer/VBoxContainer/HBoxContainer/DDR Btn2")]
+unknown_buttons = [NodePath("MarginContainer/Level Selection/HBoxContainer/French Btn"), NodePath("MarginContainer/Level Selection/HBoxContainer/Industrial Btn"), NodePath("MarginContainer/Level Selection/HBoxContainer/69 Btn"), NodePath("MarginContainer/Level Selection/HBoxContainer/DDR Btn")]
+known_buttons = [NodePath("MarginContainer/Level Selection/HBoxContainer/French Btn2"), NodePath("MarginContainer/Level Selection/HBoxContainer/Industrial Btn2"), NodePath("MarginContainer/Level Selection/HBoxContainer/69 Btn2"), NodePath("MarginContainer/Level Selection/HBoxContainer/DDR Btn2")]
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=55900567]
 layout_mode = 1
@@ -104,61 +112,80 @@ Approve!"
 label_settings = SubResource("LabelSettings_ahjwm")
 horizontal_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=147991180]
+[node name="Level Selection" type="VBoxContainer" parent="MarginContainer" unique_id=147991180]
 layout_mode = 2
 size_flags_vertical = 8
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=144061356]
+[node name="Label" type="Label" parent="MarginContainer/Level Selection" unique_id=144061356]
 layout_mode = 2
 text = "Select Revolution"
 label_settings = SubResource("LabelSettings_ahjwm")
 horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1516540192]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Level Selection" unique_id=1516540192]
 layout_mode = 2
 size_flags_vertical = 8
+theme = SubResource("Theme_dhvib")
 alignment = 1
 
-[node name="French Btn" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=102879134]
+[node name="French Btn" type="Button" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=102879134]
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
 text = "17XX"
 
-[node name="French Btn2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=126565973]
+[node name="French Btn2" type="Button" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=126565973]
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
 text = "1789
 French"
 
-[node name="Industrial Btn" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1975988284]
+[node name="Industrial Btn" type="Button" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=1975988284]
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
 text = "18XX"
 
-[node name="Industrial Btn2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1279391365]
+[node name="Industrial Btn2" type="Button" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=1279391365]
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
 text = "1840
 Industrial"
 
-[node name="69 Btn" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1496691934]
+[node name="69 Btn" type="Button" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=1496691934]
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
 text = "19XX"
 
-[node name="69 Btn2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2105686519]
+[node name="69 Btn2" type="Button" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=2105686519]
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
 text = "1969
 Women's Lib"
 
-[node name="DDR Btn" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=678946527]
+[node name="DDR Btn" type="Button" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=678946527]
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
 text = "19XX"
 
-[node name="DDR Btn2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1752627170]
+[node name="DDR Btn2" type="Button" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=1752627170]
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
 text = "1998/9
 DDR"
+
+[node name="Short Credits" type="Label" parent="MarginContainer" unique_id=1533926127]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "Made by:
+Local Minimum
+Slippers
+Polymonic
+xymidaz"
+label_settings = SubResource("LabelSettings_dhvib")
+
+[node name="Short Credits2" type="Label" parent="MarginContainer" unique_id=1948674413]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "Made for Godot Wild Jam #100"
+label_settings = SubResource("LabelSettings_dhvib")
