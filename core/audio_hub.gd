@@ -90,6 +90,8 @@ func play_dialog(sound_resouce_path: String, allow_queue: bool = true) -> void:
             _dialog_queue.append(sound_resouce_path)
         return
 
+    _play_dialog(sound_resouce_path)
+
 func _play_dialog(sound_resouce_path: String) -> void:
     _dialog_player.stream = load(sound_resouce_path)
     _dialog_player.finished.connect(
@@ -98,6 +100,7 @@ func _play_dialog(sound_resouce_path: String) -> void:
             ,
         CONNECT_ONE_SHOT
     )
+    _dialog_player.play()
 
 func _on_dialog_finished(_path: String) -> void:
     if _dialog_queue.is_empty():

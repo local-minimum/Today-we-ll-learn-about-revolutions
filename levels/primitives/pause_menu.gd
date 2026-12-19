@@ -18,9 +18,6 @@ static var tilt_sensitivity_scaled: float:
         return tilt_sensitivity / 100.0 * 60.0 + 5.0
 
 static var holes_level: int = 0
-static var music_volume: float = 50.0
-static var dialog_volume: float = 50.0
-static var sfx_volume: float = 50.0
 
 func _ready() -> void:
     checkpoints.button_pressed = use_checkpoints
@@ -34,6 +31,10 @@ func _ready() -> void:
             btn.press()
 
         btn.pressed.connect(_on_holes_button_pressed.bind(btn))
+
+    music_volume_slider.value = AudioHub.music_volume * 100.0
+    dialog_volume_slider.value = AudioHub.dialog_volume * 100.0
+    sfx_volume_slider.value = AudioHub.sfx_volume * 100.0
 
     music_volume_slider.value_changed.connect(_on_volume_change.bind(music_volume_slider))
     dialog_volume_slider.value_changed.connect(_on_volume_change.bind(dialog_volume_slider))
@@ -55,16 +56,17 @@ func _on_sensitivity_changed(value: float) -> void:
 
 func _on_volume_change(value: float, slider: HSlider) -> void:
     if slider == music_volume_slider:
-        music_volume = value
+        AudioHub.music_volume = value / 100.0
     elif slider == dialog_volume_slider:
-        dialog_volume = value
+        AudioHub.dialog_volume = value / 100.0
     elif slider == sfx_volume_slider:
-        sfx_volume = value
+        AudioHub.sfx_volume = value / 100.0
 
 func _on_resume() -> void:
     get_tree().paused = false
     queue_free()
 
 func _on_main_menu() -> void:
+    AudioHub.stop_dialog(true)
     get_tree().paused = false
     get_tree().change_scene_to_file(main_menu)

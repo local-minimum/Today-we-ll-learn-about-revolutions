@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bh4rfvcpakn7r"]
 
 [ext_resource type="PackedScene" uid="uid://it40dif0rjle" path="res://levels/industrial/industrial_game.tscn" id="1_70ees"]
+[ext_resource type="Script" uid="uid://dhu1dlh8tngwg" path="res://levels/level.gd" id="1_tqsm8"]
 [ext_resource type="Script" uid="uid://yiputluxcpbq" path="res://levels/player_ball.gd" id="2_ysag4"]
 [ext_resource type="PackedScene" uid="uid://b5sefsldqm64w" path="res://levels/primitives/movable_camera.tscn" id="3_p477v"]
 [ext_resource type="Texture2D" uid="uid://cail7kj8ylbeb" path="res://levels/industrial/props/common/metal_BaseColor.png" id="4_n5hyb"]
@@ -55,6 +56,9 @@ rings = 16
 radius = 0.08
 
 [node name="IndustrialLevel" type="Node3D" unique_id=464824140]
+script = ExtResource("1_tqsm8")
+_narration = "uid://bpkv37lia55mv"
+_music = "uid://bo1gaknh38cva"
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=941029676]
 transform = Transform3D(-0.78916407, -0.47113684, 0.39401814, 0.20124671, 0.40775865, 0.89063615, -0.5802758, 0.7821529, -0.22697371, 0, 2.1736746, 0)

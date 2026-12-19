@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c4vlvluu3pmpu"]
 
+[ext_resource type="Script" uid="uid://dhu1dlh8tngwg" path="res://levels/level.gd" id="1_3mcn3"]
 [ext_resource type="PackedScene" uid="uid://bdmva30fmktqk" path="res://levels/dance/dance_game.tscn" id="1_y86gt"]
 [ext_resource type="Script" uid="uid://yiputluxcpbq" path="res://levels/player_ball.gd" id="2_3y7n0"]
 [ext_resource type="PackedScene" uid="uid://b5sefsldqm64w" path="res://levels/primitives/movable_camera.tscn" id="3_virhf"]
@@ -27,6 +28,8 @@ rings = 16
 radius = 0.08
 
 [node name="DanceLevel" type="Node3D" unique_id=464824140]
+script = ExtResource("1_3mcn3")
+_narration = "uid://clts4dt6km77"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=451797174]
 environment = SubResource("Environment_d3gdv")

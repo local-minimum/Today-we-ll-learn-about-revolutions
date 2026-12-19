@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bdmaun7gxy2dy"]
 
+[ext_resource type="Script" uid="uid://dhu1dlh8tngwg" path="res://levels/level.gd" id="1_e0gm7"]
 [ext_resource type="PackedScene" uid="uid://brfbaqiey82a2" path="res://levels/69/69_game.tscn" id="1_r27fj"]
 [ext_resource type="Script" uid="uid://yiputluxcpbq" path="res://levels/player_ball.gd" id="2_w7iu1"]
 [ext_resource type="PackedScene" uid="uid://b5sefsldqm64w" path="res://levels/primitives/movable_camera.tscn" id="3_ces08"]
@@ -25,7 +26,10 @@ rings = 16
 [sub_resource type="SphereShape3D" id="SphereShape3D_ufef1"]
 radius = 0.08
 
-[node name="FrenchLevel" type="Node3D" unique_id=464824140]
+[node name="69Level" type="Node3D" unique_id=464824140]
+script = ExtResource("1_e0gm7")
+_narration = "uid://cutqx3utudqin"
+_music = "uid://h67v1u8fc6un"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=451797174]
 environment = SubResource("Environment_d3gdv")

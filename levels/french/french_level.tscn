@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://mhcx5215l3cd"]
 
+[ext_resource type="Script" uid="uid://dhu1dlh8tngwg" path="res://levels/level.gd" id="1_dybwx"]
 [ext_resource type="PackedScene" uid="uid://cir5fx7spk0yw" path="res://levels/french/french_game.tscn" id="1_ibyl7"]
 [ext_resource type="Script" uid="uid://yiputluxcpbq" path="res://levels/player_ball.gd" id="2_85rpw"]
 [ext_resource type="Material" uid="uid://dxhpu6j0vkdti" path="res://levels/french/props/cheese/cheese_mat.tres" id="3_ik3ov"]
@@ -19,6 +20,9 @@ rings = 16
 radius = 0.08
 
 [node name="FrenchLevel" type="Node3D" unique_id=464824140]
+script = ExtResource("1_dybwx")
+_narration = "uid://cdxvcfygfnj53"
+_music = "uid://crg1q3bpytuh"
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1409786355]
 transform = Transform3D(-0.5365746, -0.8182949, -0.20611003, 0.46137452, -0.4889943, 0.74028254, -0.70655596, 0.3021229, 0.6399224, -0.79860455, 1.84752, 1.0525929)
