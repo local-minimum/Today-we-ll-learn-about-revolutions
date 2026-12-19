@@ -4,16 +4,12 @@
 [ext_resource type="Script" uid="uid://yiputluxcpbq" path="res://levels/player_ball.gd" id="2_ysag4"]
 [ext_resource type="PackedScene" uid="uid://b5sefsldqm64w" path="res://levels/primitives/movable_camera.tscn" id="3_p477v"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ibyl7"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_ufef1"]
-sky_material = SubResource("ProceduralSkyMaterial_ibyl7")
-
-[sub_resource type="Environment" id="Environment_d3gdv"]
-background_mode = 2
-sky = SubResource("Sky_ufef1")
+[sub_resource type="Environment" id="Environment_p477v"]
+background_mode = 1
+background_color = Color(0.09620007, 0.1332565, 0.24791303, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.2405352, 0.22891045, 0.31300256, 1)
+reflected_light_source = 1
 
 [sub_resource type="SphereMesh" id="SphereMesh_6sncr"]
 radius = 0.08
@@ -26,12 +22,19 @@ radius = 0.08
 
 [node name="IndustrialLevel" type="Node3D" unique_id=464824140]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=451797174]
-environment = SubResource("Environment_d3gdv")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=753563981]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=941029676]
+transform = Transform3D(-0.78916407, -0.47113684, 0.39401814, 0.20124671, 0.40775865, 0.89063615, -0.5802758, 0.7821529, -0.22697371, 0, 2.1736746, 0)
+light_color = Color(0.72802407, 0.85180527, 0.9279547, 1)
 shadow_enabled = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1300004904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.704644, 1.9634991)
+light_color = Color(0.6270761, 0.76478744, 0.920686, 1)
+light_size = 1.0
+omni_range = 10.140075
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1777322772]
+environment = SubResource("Environment_p477v")
 
 [node name="Game Root" parent="." unique_id=813584800 node_paths=PackedStringArray("_ball") instance=ExtResource("1_70ees")]
 _ball = NodePath("../Player Ball")
