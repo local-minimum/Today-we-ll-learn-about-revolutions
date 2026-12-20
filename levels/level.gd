@@ -27,6 +27,8 @@ enum LevelId {
 @export var _delay_narration: float = 1.0
 @export_file("*.mp3") var _narration: String
 @export_file("*.mp3") var _music: String
+@export var _poem_delay: float = 2.0
+@export_file("*.mp3") var _poem: String
 
 @export var _intertitle_layer: CanvasLayer
 @export var _intertitle_bg: Control
@@ -45,14 +47,14 @@ func _ready() -> void:
 
     _show_intertitle()
 
+var _game_completed: bool
+var _dialog_completed: bool
+
 func _on_game_completed() -> void:
     _highest_level_completed = maxi(_highest_level_completed, _level_id)
-
-    await get_tree().create_timer(_next_scene_delay).timeout
-
-    if !_next_scene.is_empty():
-        get_tree().change_scene_to_file(_next_scene)
-
+    _game_completed = true
+    if _dialog_completed:
+        _change_scene()
 
 func _show_intertitle() -> void:
     _intertitle_bg.modulate = _intertitle_modulate_color
@@ -77,5 +79,27 @@ func _hide_intertitle() -> void:
 
         if _narration:
             await get_tree().create_timer(_delay_narration).timeout
+            AudioHub.dialog_finished.connect(_handle_dialog_finished)
             AudioHub.play_dialog(_narration)
     )
+
+func _handle_dialog_finished(dialog: String) -> void:
+    if dialog == _narration:
+        if !_game_completed && _poem_delay && _poem:
+            await get_tree().create_timer(_poem_delay).timeout
+
+        if _poem:
+            AudioHub.play_dialog(_poem)
+        elif _game_completed:
+            _change_scene()
+    elif dialog == _poem:
+        _dialog_completed = true
+        if _game_completed:
+            _change_scene()
+
+func _change_scene(wait: bool = true) -> void:
+    if wait:
+        await get_tree().create_timer(_next_scene_delay).timeout
+
+    if !_next_scene.is_empty():
+        get_tree().change_scene_to_file(_next_scene)

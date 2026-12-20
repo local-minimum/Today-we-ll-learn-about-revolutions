@@ -12,4 +12,5 @@ func _on_body_entered(body: Node3D) -> void:
         _ending = true
         var ball: PlayerBall = body
         ball.in_play = false
+        ball.freeze = true
         board.complete_game()

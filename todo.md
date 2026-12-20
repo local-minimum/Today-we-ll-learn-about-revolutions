@@ -7,6 +7,8 @@
 - [x] Refactor impulse control
 - [x] ~Move grid center in shader~ We don't use grid
 - [ ] Investigate triggering end too early
+- [x] Lock ball when level completed
+- [x] Conveyor in box need to force longer
 
 # Settings
 - [x] Tilt speed
@@ -31,13 +33,14 @@
 - [x] Fix line
 - [x] Improve small gears a little?
 - [x] Bake ground and give it texture
+- [ ] Third smokestack triggers not so good?!
 
 # 69
 - [ ] Delay ball drop
 - [x] Launch rocket
 - [x] Can miss rocket launcher
 - [ ] Land rocket on the moon?
-- [ ] Can you revert to previous checkpt?
+- [ ] Can you revert to previous checkpt? Yes but not too likely i guess...
 
 # DDR
 - [x] Force zone on machine

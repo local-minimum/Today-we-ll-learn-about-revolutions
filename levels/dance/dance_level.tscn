@@ -45,6 +45,7 @@ _level_id = 3
 _next_scene = "uid://b6bqqcdsoy65c"
 _narration = "uid://clts4dt6km77"
 _music = "uid://cu2jwfjtrtyl3"
+_poem = "uid://4r7g5k40hjvt"
 _intertitle_layer = NodePath("Intro Intertitle")
 _intertitle_bg = NodePath("Intro Intertitle/Background")
 _intertitle_contents = NodePath("Intro Intertitle/Content")

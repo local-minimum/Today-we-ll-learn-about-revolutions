@@ -3,7 +3,7 @@ class_name ConveyorZone
 
 @export_range(0.0, 100.0) var _force: float = 50.0
 
-var active: bool
+var active: bool = true
 var _bodies: Array[PlayerBall]
 
 func _ready() -> void:

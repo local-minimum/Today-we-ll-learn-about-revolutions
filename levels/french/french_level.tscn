@@ -36,6 +36,7 @@ board = NodePath("Game Hull")
 _next_scene = "uid://bh4rfvcpakn7r"
 _narration = "uid://cdxvcfygfnj53"
 _music = "uid://crg1q3bpytuh"
+_poem = "uid://dlrtuhc053usi"
 _intertitle_layer = NodePath("Intro Intertitle")
 _intertitle_bg = NodePath("Intro Intertitle/Background")
 _intertitle_contents = NodePath("Intro Intertitle/Content")
