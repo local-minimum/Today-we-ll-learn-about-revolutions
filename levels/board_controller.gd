@@ -4,6 +4,7 @@ class_name BoardController
 static var active: BoardController
 
 signal on_restore_game()
+signal game_completed()
 
 @export var _pause_menu: PackedScene
 @export var _ball: PlayerBall
@@ -32,6 +33,7 @@ func _exit_tree() -> void:
 
 func _input(event: InputEvent) -> void:
     if event.is_action_pressed("pause") && _pause_menu:
+        get_viewport().set_input_as_handled()
         var menu: Control = _pause_menu.instantiate()
         add_child(menu)
         get_tree().paused = true
@@ -90,3 +92,8 @@ func restore_to_original_tilt(ending: bool = false) -> void:
         func () -> void:
             _restoring = false
     )
+
+func complete_game() -> void:
+        restore_to_original_tilt(true)
+        refuse_inputs = true
+        game_completed.emit()

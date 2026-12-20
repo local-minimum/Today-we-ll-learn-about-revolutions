@@ -5,18 +5,20 @@
 - [x] Reduce default tilt speed
 - [x] Reuse new cam
 - [x] Refactor impulse control
-- [ ] ~Move grid center in shader~ We don't use grid
+- [x] ~Move grid center in shader~ We don't use grid
 - [ ] Investigate triggering end too early
+- [x] Lock ball when level completed
+- [x] Conveyor in box need to force longer
 
 # Settings
-- [ ] Tilt speed
-- [ ] Acessibility: Traffic cones
-- [ ] Game modes: Checkpoints
+- [x] Tilt speed
+- [x] Acessibility: Traffic cones
+- [x] Game modes: Checkpoints
 
 # Start screen
-- [ ] Make nice
-- [ ] Level selection
-- [ ] Current layout don't work in fullscreen
+- [x] Make nice
+- [x] Level selection
+- [x] Current layout don't work in fullscreen
 
 # France
 - [x] Guilliotine actions
@@ -29,15 +31,16 @@
 # Industrial
 - [x] Layout
 - [x] Fix line
-- [ ] Improve small gears a little?
+- [x] Improve small gears a little?
 - [x] Bake ground and give it texture
+- [ ] Third smokestack triggers not so good?!
 
 # 69
 - [ ] Delay ball drop
 - [x] Launch rocket
 - [x] Can miss rocket launcher
 - [ ] Land rocket on the moon?
-- [ ] Can you revert to previous checkpt?
+- [ ] Can you revert to previous checkpt? Yes but not too likely i guess...
 
 # DDR
 - [x] Force zone on machine

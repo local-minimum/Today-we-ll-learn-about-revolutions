@@ -10,6 +10,9 @@ var _zoom_tween: Tween
 @export var ball: PlayerBall
 @export var cam: Camera3D
 
+func _ready() -> void:
+    set_process(false)
+
 func _process(delta: float) -> void:
     self.position.x = lerpf(self.position.x, ball.position.x, CAM_SPEED * delta)
     self.position.z = lerpf(self.position.z, ball.position.z, CAM_SPEED * delta)

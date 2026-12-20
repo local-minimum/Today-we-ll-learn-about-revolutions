@@ -240,23 +240,33 @@ shape = SubResource("BoxShape3D_ujget")
 
 [node name="Movable Hole" parent="game_box/Box/Outer Frame/Inner Frame/MovableHoles" unique_id=1838658508 node_paths=PackedStringArray("_checkpoints") instance=ExtResource("3_w2340")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0987525, 5.9604645e-08, -1.0954633)
+_speed = 0.75
 _checkpoints = [NodePath("../../Board Surface/MovableHole Path 1/Pt 1"), NodePath("../../Board Surface/MovableHole Path 1/Pt 2"), NodePath("../../Board Surface/MovableHole Path 1/Pt 3"), NodePath("../../Board Surface/MovableHole Path 1/Pt 4")]
+_checkpoint_rest = 1.5
 
 [node name="Movable Hole2" parent="game_box/Box/Outer Frame/Inner Frame/MovableHoles" unique_id=603717677 node_paths=PackedStringArray("_checkpoints") instance=ExtResource("3_w2340")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0987525, 5.9604645e-08, 0.20453668)
+_speed = 0.75
 _checkpoints = [NodePath("../../Board Surface/MovableHole Path 2/Pt 1"), NodePath("../../Board Surface/MovableHole Path 2/Pt 2"), NodePath("../../Board Surface/MovableHole Path 2/Pt 3"), NodePath("../../Board Surface/MovableHole Path 2/Pt 4")]
+_checkpoint_rest = 1.5
 
 [node name="Movable Hole3" parent="game_box/Box/Outer Frame/Inner Frame/MovableHoles" unique_id=56086583 node_paths=PackedStringArray("_checkpoints") instance=ExtResource("3_w2340")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30124748, 5.9604645e-08, 0.20453668)
+_speed = 0.75
 _checkpoints = [NodePath("../../Board Surface/MovableHole Path 3/Pt 1"), NodePath("../../Board Surface/MovableHole Path 3/Pt 2"), NodePath("../../Board Surface/MovableHole Path 3/Pt 3"), NodePath("../../Board Surface/MovableHole Path 3/Pt 4")]
+_checkpoint_rest = 1.5
 
 [node name="Movable Hole4" parent="game_box/Box/Outer Frame/Inner Frame/MovableHoles" unique_id=94701766 node_paths=PackedStringArray("_checkpoints") instance=ExtResource("3_w2340")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30124748, 5.9604645e-08, -0.19546333)
+_speed = 0.75
 _checkpoints = [NodePath("../../Board Surface/MovableHole Path 4/Pt 1"), NodePath("../../Board Surface/MovableHole Path 4/Pt 2"), NodePath("../../Board Surface/MovableHole Path 4/Pt 3"), NodePath("../../Board Surface/MovableHole Path 4/Pt 4")]
+_checkpoint_rest = 1.5
 
 [node name="Movable Hole5" parent="game_box/Box/Outer Frame/Inner Frame/MovableHoles" unique_id=1884457447 node_paths=PackedStringArray("_checkpoints") instance=ExtResource("3_w2340")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0812474, 5.9604645e-08, -1.0954633)
+_speed = 0.75
 _checkpoints = [NodePath("../../Board Surface/MovableHole Path 4/Pt 3"), NodePath("../../Board Surface/MovableHole Path 4/Pt 4"), NodePath("../../Board Surface/MovableHole Path 4/Pt 1"), NodePath("../../Board Surface/MovableHole Path 4/Pt 2")]
+_checkpoint_rest = 1.5
 
 [node name="Board Surface" type="CSGBox3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 418870932) index="2" unique_id=147474440 node_paths=PackedStringArray("start_point", "_board_collision_shape", "_movable_holes", "_trail_start")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0019834042, 0, 0)
@@ -1182,9 +1192,6 @@ transform = Transform3D(-1, 8.742277e-08, 3.8213714e-15, 0, -4.371139e-08, 1, 8.
 surface_material_override/0 = SubResource("StandardMaterial3D_jt48v")
 script = ExtResource("19_0jnco")
 board = NodePath("../../../../../../..")
-_level_id = 3
-_next_scene = "uid://b6bqqcdsoy65c"
-_delay = 0.5
 previous_trail = NodePath("../Trail Turn Left21")
 
 [node name="MovableHole Path 1" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=620874864]

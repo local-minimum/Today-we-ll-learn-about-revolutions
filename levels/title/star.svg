@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="93.089188mm"
+   height="90.189255mm"
+   viewBox="0 0 93.089188 90.189255"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="star.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     inkscape:zoom="1.1420735"
+     inkscape:cx="369.06556"
+     inkscape:cy="533.24063"
+     inkscape:window-width="2743"
+     inkscape:window-height="1469"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-7.4967381,-7.484984)">
+    <path
+       sodipodi:type="star"
+       style="fill:#b3b3b3;stroke:#ffffff;stroke-width:1.5;stroke-linecap:round"
+       id="path1"
+       inkscape:flatsided="false"
+       sodipodi:sides="9"
+       sodipodi:cx="34.518723"
+       sodipodi:cy="50.967239"
+       sodipodi:r1="32.281929"
+       sodipodi:r2="22.597349"
+       sodipodi:arg1="0.81077343"
+       sodipodi:arg2="1.1598393"
+       inkscape:rounded="0"
+       inkscape:randomized="0"
+       d="M 56.758971,74.365835 43.546066,71.683109 36.515414,83.18736 28.118165,72.639181 15.337583,76.932732 15.685155,63.454711 3.13482,58.528562 12.064581,48.427214 5.6169338,36.586365 18.950549,34.588223 l 2.671967,-13.215084 11.498523,7.040017 10.541337,-8.405835 4.283144,12.784074 13.478299,0.336598 -4.936366,12.546321 10.108616,8.921533 -11.846096,6.438004 z"
+       inkscape:transform-center-x="1.8468117"
+       inkscape:transform-center-y="-2.4831655"
+       transform="matrix(1.409732,0,0,1.3718949,4.8705907,-18.24155)" />
+  </g>
+</svg>

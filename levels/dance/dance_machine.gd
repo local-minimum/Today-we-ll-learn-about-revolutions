@@ -13,14 +13,14 @@ enum Tile {
 @export var light_up_tiles: Array[MeshInstance3D]
 @export var bpm: int = 120
 @export var max_beats_between_lights = 6
-@export var force_zone: Node3D
+@export var force_zone: ConveyorZone
 @export var particles: GPUParticles3D
 
 const LIGHT_UP_TIME: float = 1.0
 
-
 var _next_light: float
 var _active: Array[Tile]
+var _zone_direction: Tile
 
 func _ready() -> void:
     super._ready()
@@ -49,6 +49,7 @@ func light_up_tile(tile: Tile) -> void:
     )
 
 func orient_force_zone(tile: Tile) -> void:
+    _zone_direction = tile
     var a: float = 0
     match tile:
         Tile.NORTH:
@@ -57,7 +58,12 @@ func orient_force_zone(tile: Tile) -> void:
             a = 90.0
         Tile.WEST:
             a = 270.0
+
     force_zone.rotation_degrees.y = a
+    force_zone.active = true
+    await get_tree().create_timer(LIGHT_UP_TIME * 1.5).timeout
+    if _zone_direction == tile:
+        force_zone.active = false
 
 func get_random_direction() -> Tile:
     var opts: Array[Tile] = [Tile.NORTH, Tile.SOUTH, Tile.EAST, Tile.WEST]

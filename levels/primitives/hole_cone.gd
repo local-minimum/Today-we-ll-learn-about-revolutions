@@ -1,5 +1,5 @@
 extends Node3D
-class_name HoleShape
+class_name HoleCone
 
 @export var _cone: MeshInstance3D
 @export var _cone_body: StaticBody3D

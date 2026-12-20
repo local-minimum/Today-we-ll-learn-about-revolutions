@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://crbchah6mqq80"]
+
+[ext_resource type="Texture2D" uid="uid://bgtu2r4wgbhq0" path="res://levels/title/intertitle corner.svg" id="1_qlyoi"]
+
+[node name="Background" type="ColorRect" unique_id=1339853255]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02147729, 0.021477295, 0.021477295, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=698498354]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Inter title corner" type="TextureRect" parent="MarginContainer" unique_id=985282735]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("1_qlyoi")
+
+[node name="Inter title corner2" type="TextureRect" parent="MarginContainer" unique_id=662574152]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture = ExtResource("1_qlyoi")
+flip_h = true
+
+[node name="Inter title corner3" type="TextureRect" parent="MarginContainer" unique_id=1416037409]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+texture = ExtResource("1_qlyoi")
+flip_v = true
+
+[node name="Inter title corner4" type="TextureRect" parent="MarginContainer" unique_id=190469564]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture = ExtResource("1_qlyoi")
+flip_h = true
+flip_v = true

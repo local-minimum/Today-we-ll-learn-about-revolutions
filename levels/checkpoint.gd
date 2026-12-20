@@ -13,7 +13,7 @@ func _ready() -> void:
         area.body_entered.connect(_on_body_enter)
 
 func _on_body_enter(body: Node3D) -> void:
-    if body is PlayerBall:
+    if body is PlayerBall && !_checked:
         _checked = true
         var board: BoardSurface = BoardSurface.get_board_parent(self)
         if board:

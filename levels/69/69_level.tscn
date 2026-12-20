@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://bdmaun7gxy2dy"]
 
+[ext_resource type="Script" uid="uid://dhu1dlh8tngwg" path="res://levels/level.gd" id="1_e0gm7"]
 [ext_resource type="PackedScene" uid="uid://brfbaqiey82a2" path="res://levels/69/69_game.tscn" id="1_r27fj"]
 [ext_resource type="Script" uid="uid://yiputluxcpbq" path="res://levels/player_ball.gd" id="2_w7iu1"]
 [ext_resource type="PackedScene" uid="uid://b5sefsldqm64w" path="res://levels/primitives/movable_camera.tscn" id="3_ces08"]
 [ext_resource type="Material" uid="uid://dyhjb8775hjdb" path="res://levels/69/props/earth_moon/moon_mat.tres" id="3_x2m5q"]
+[ext_resource type="PackedScene" uid="uid://crbchah6mqq80" path="res://levels/common/intertitle.tscn" id="6_mwnss"]
+[ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="7_27fjn"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ibyl7"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -25,7 +28,26 @@ rings = 16
 [sub_resource type="SphereShape3D" id="SphereShape3D_ufef1"]
 radius = 0.08
 
-[node name="FrenchLevel" type="Node3D" unique_id=464824140]
+[sub_resource type="LabelSettings" id="LabelSettings_0i07v"]
+font = ExtResource("7_27fjn")
+font_size = 260
+
+[sub_resource type="LabelSettings" id="LabelSettings_f0qsl"]
+font = ExtResource("7_27fjn")
+font_size = 140
+
+[node name="69Level" type="Node3D" unique_id=464824140 node_paths=PackedStringArray("cam", "board", "_intertitle_layer", "_intertitle_bg", "_intertitle_contents")]
+script = ExtResource("1_e0gm7")
+cam = NodePath("MovableCamera")
+board = NodePath("Game Root")
+_level_id = 2
+_next_scene = "uid://c4vlvluu3pmpu"
+_narration = "uid://cutqx3utudqin"
+_music = "uid://h67v1u8fc6un"
+_poem = "uid://du71djl5cg414"
+_intertitle_layer = NodePath("Intro Intertitle")
+_intertitle_bg = NodePath("Intro Intertitle/Background")
+_intertitle_contents = NodePath("Intro Intertitle/Content")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=451797174]
 environment = SubResource("Environment_d3gdv")
@@ -57,3 +79,36 @@ shape = SubResource("SphereShape3D_ufef1")
 
 [node name="MovableCamera" parent="." unique_id=1005127135 node_paths=PackedStringArray("ball") instance=ExtResource("3_ces08")]
 ball = NodePath("../Player Ball")
+
+[node name="Intro Intertitle" type="CanvasLayer" parent="." unique_id=1435222969]
+
+[node name="Background" parent="Intro Intertitle" unique_id=1339853255 instance=ExtResource("6_mwnss")]
+
+[node name="Content" type="MarginContainer" parent="Intro Intertitle" unique_id=1976652352]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="CenterContainer" type="CenterContainer" parent="Intro Intertitle/Content" unique_id=1762277805]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Intro Intertitle/Content/CenterContainer" unique_id=1616428659]
+layout_mode = 2
+
+[node name="Year" type="Label" parent="Intro Intertitle/Content/CenterContainer/VBoxContainer" unique_id=436271966]
+layout_mode = 2
+text = "1969"
+label_settings = SubResource("LabelSettings_0i07v")
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Intro Intertitle/Content/CenterContainer/VBoxContainer" unique_id=2047217774]
+layout_mode = 2
+text = "Women's Lib Revolution"
+label_settings = SubResource("LabelSettings_f0qsl")
+horizontal_alignment = 1

@@ -3,6 +3,7 @@ class_name ConveyorZone
 
 @export_range(0.0, 100.0) var _force: float = 50.0
 
+var active: bool = true
 var _bodies: Array[PlayerBall]
 
 func _ready() -> void:
@@ -22,6 +23,9 @@ func _handle_body_exited(body: Node3D) -> void:
         set_process(false)
 
 func _process(delta: float) -> void:
+    if !active:
+        return
+
     var f: Vector3 = global_basis.z * delta * _force
     for body: PlayerBall in _bodies:
         body.apply_force(f, Vector3.UP * 0.05)
