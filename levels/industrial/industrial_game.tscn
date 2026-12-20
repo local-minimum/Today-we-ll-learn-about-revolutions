@@ -393,11 +393,13 @@ points = PackedVector3Array(0.02980373, 0.05194762, 0.037231054, -0.04540624, -0
 [sub_resource type="BoxShape3D" id="BoxShape3D_ahwro"]
 size = Vector3(0.065, 0.2, 2.72)
 
-[node name="Game Root" type="Node3D" unique_id=813584800 node_paths=PackedStringArray("_outer_frame", "_inner_frame", "_pickup")]
+[node name="Game Root" type="Node3D" unique_id=813584800 node_paths=PackedStringArray("_outer_frame", "_inner_frame", "_wheel_front", "_wheel_side", "_pickup")]
 script = ExtResource("2_bl33i")
 _pause_menu = ExtResource("2_eg3kf")
 _outer_frame = NodePath("GameBox/OuterBox/OuterFrame")
 _inner_frame = NodePath("GameBox/OuterBox/OuterFrame/InnerFrame")
+_wheel_front = NodePath("GameBox/OuterBox/WheelFront")
+_wheel_side = NodePath("GameBox/OuterBox/WheelSide")
 _pickup = NodePath("GameBox/OuterBox/Pickup Tray Area")
 
 [node name="Respawn Area" type="Area3D" parent="." unique_id=302961942 node_paths=PackedStringArray("tray")]
@@ -414,6 +416,7 @@ shape = SubResource("BoxShape3D_yh5nt")
 [node name="GameBox" type="Node3D" parent="." unique_id=68873397]
 
 [node name="OuterBox" type="MeshInstance3D" parent="GameBox" unique_id=406732867]
+layers = 512
 material_override = ExtResource("4_bmv6j")
 mesh = ExtResource("26_ys4xs")
 
@@ -521,10 +524,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0010803938, -0.010514021, 
 shape = SubResource("BoxShape3D_64u1a")
 
 [node name="OuterFrame" type="MeshInstance3D" parent="GameBox/OuterBox" unique_id=826116508]
+layers = 512
 material_override = ExtResource("4_bmv6j")
 mesh = ExtResource("27_bmv6j")
 
 [node name="InnerFrame" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame" unique_id=1288875330]
+layers = 512
 material_override = ExtResource("4_bmv6j")
 mesh = ExtResource("28_xx746")
 
@@ -2378,11 +2383,14 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0
 shape = SubResource("BoxShape3D_ahwro")
 
 [node name="WheelFront" type="MeshInstance3D" parent="GameBox/OuterBox" unique_id=517207433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 1.585)
+layers = 512
 material_override = ExtResource("29_xx746")
 mesh = ExtResource("29_bub24")
 
 [node name="WheelSide" type="MeshInstance3D" parent="GameBox/OuterBox" unique_id=1676970559]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.585, -0.3, 0)
+layers = 512
 material_override = ExtResource("29_xx746")
 mesh = ExtResource("29_bub24")
 
