@@ -22,6 +22,12 @@ func can_trigger_line() -> bool:
 func force_trigger_line() -> void:
     _cascade_forward(1.0)
 
+func has_forward_trail(trail: BallTrail) -> bool:
+    var t: BallTrail = self
+    while t != trail && t:
+        t = t.next_trail
+    return t == trail
+
 func _ready() -> void:
     if previous_trail == self:
         push_error("%s previous trail is self" % [self])
