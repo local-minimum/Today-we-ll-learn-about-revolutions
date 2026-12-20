@@ -11,7 +11,7 @@
 - [x] Conveyor in box need to force longer
 - [x] Skip to next level button
 - [ ] Hint about respawn
-- [ ] Limit movable cams offset a bit
+- [x] Limit movable cams offset a bit
 - [ ] Lower default size?
 - [ ] Don't show skip star if you have completed poem and don't show for first fractions of second
 
