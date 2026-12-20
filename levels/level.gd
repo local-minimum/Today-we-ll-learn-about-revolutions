@@ -5,16 +5,16 @@ static var _highest_level_completed: int = -1
 static var _highest_level_revealed: int = -1
 
 static func may_select_level(idx: int) -> bool:
-	return idx <= _highest_level_completed + 1
+    return idx <= _highest_level_completed + 1
 
 static func may_display_level_name(idx: int) -> bool:
-	return idx <= _highest_level_revealed
+    return idx <= _highest_level_revealed
 
 enum LevelId {
-	FRENCH = 0,
-	INDUSTRIAL = 1,
-	HIPPIE_69 = 2,
-	DDR = 3,
+    FRENCH = 0,
+    INDUSTRIAL = 1,
+    HIPPIE_69 = 2,
+    DDR = 3,
 }
 
 @export var cam: MoveableCamera
@@ -39,102 +39,102 @@ enum LevelId {
 @export var _skip_icon: SkipIcon
 
 func _ready() -> void:
-	set_process_input(false)
-	set_process(false)
+    set_process_input(false)
+    set_process(false)
 
-	_skip_icon.hide()
-	_highest_level_revealed = maxi(_highest_level_revealed, _level_id)
+    _skip_icon.hide()
+    _highest_level_revealed = maxi(_highest_level_revealed, _level_id)
 
-	board.refuse_inputs = true
-	board.game_completed.connect(_on_game_completed)
+    board.refuse_inputs = true
+    board.game_completed.connect(_on_game_completed)
 
-	if _music:
-		AudioHub.play_music(_music)
+    if _music:
+        AudioHub.play_music(_music)
 
-	_show_intertitle()
+    _show_intertitle()
 
 var _game_completed: bool
 var _dialog_completed: bool
 
 func _on_game_completed() -> void:
-	set_process_input(true)
-	set_process(true)
+    set_process_input(true)
+    set_process(true)
 
-	_highest_level_completed = maxi(_highest_level_completed, _level_id)
-	_game_completed = true
-	if _dialog_completed:
-		_change_scene()
+    _highest_level_completed = maxi(_highest_level_completed, _level_id)
+    _game_completed = true
+    if _dialog_completed:
+        _change_scene()
 
 func _show_intertitle() -> void:
-	_intertitle_layer.visible = true
-	_intertitle_bg.modulate = _intertitle_modulate_color
-	_intertitle_contents.modulate = Color(_intertitle_modulate_color, 0)
-	var t: Tween = create_tween()
-	t.tween_property(_intertitle_contents, "modulate", Color(_intertitle_modulate_color, 1.0), 0.3)
-	t.finished.connect(func() -> void:
-		_hide_intertitle()
-	)
+    _intertitle_layer.visible = true
+    _intertitle_bg.modulate = _intertitle_modulate_color
+    _intertitle_contents.modulate = Color(_intertitle_modulate_color, 0)
+    var t: Tween = create_tween()
+    t.tween_property(_intertitle_contents, "modulate", Color(_intertitle_modulate_color, 1.0), 0.3)
+    t.finished.connect(func() -> void:
+        _hide_intertitle()
+    )
 
 func _hide_intertitle() -> void:
-	await get_tree().create_timer(_intertitle_show_time).timeout
+    await get_tree().create_timer(_intertitle_show_time).timeout
 
-	var t: Tween = create_tween()
-	t.set_parallel(true)
-	t.tween_property(_intertitle_contents, "modulate", Color(_intertitle_modulate_color, 0), 0.5)
-	t.tween_property(_intertitle_bg, "modulate", Color(_intertitle_modulate_color, 0), 0.75)
-	t.finished.connect(func() -> void:
-		_intertitle_layer.queue_free()
-		board.refuse_inputs = false
-		cam.set_process(true)
+    var t: Tween = create_tween()
+    t.set_parallel(true)
+    t.tween_property(_intertitle_contents, "modulate", Color(_intertitle_modulate_color, 0), 0.5)
+    t.tween_property(_intertitle_bg, "modulate", Color(_intertitle_modulate_color, 0), 0.75)
+    t.finished.connect(func() -> void:
+        _intertitle_layer.queue_free()
+        board.refuse_inputs = false
+        cam.set_process(true)
 
-		if _narration:
-			await get_tree().create_timer(_delay_narration).timeout
-			AudioHub.dialog_finished.connect(_handle_dialog_finished)
-			AudioHub.play_dialog(_narration)
-	)
+        if _narration:
+            await get_tree().create_timer(_delay_narration).timeout
+            AudioHub.dialog_finished.connect(_handle_dialog_finished)
+            AudioHub.play_dialog(_narration)
+    )
 
 func _handle_dialog_finished(dialog: String) -> void:
-	if dialog == _narration:
-		if !_game_completed && _poem_delay && _poem:
-			await get_tree().create_timer(_poem_delay).timeout
+    if dialog == _narration:
+        if !_game_completed && _poem_delay && _poem:
+            await get_tree().create_timer(_poem_delay).timeout
 
-		if _poem:
-			AudioHub.play_dialog(_poem)
-		elif _game_completed:
-			_change_scene()
-	elif dialog == _poem:
-		_dialog_completed = true
-		if _game_completed:
-			_change_scene()
+        if _poem:
+            AudioHub.play_dialog(_poem)
+        elif _game_completed:
+            _change_scene()
+    elif dialog == _poem:
+        _dialog_completed = true
+        if _game_completed:
+            _change_scene()
 
 func _change_scene(wait: bool = true) -> void:
-	if wait:
-		await get_tree().create_timer(_next_scene_delay).timeout
+    if wait:
+        await get_tree().create_timer(_next_scene_delay).timeout
 
-	if !_next_scene.is_empty():
-		get_tree().change_scene_to_file(_next_scene)
+    if !_next_scene.is_empty():
+        get_tree().change_scene_to_file(_next_scene)
 
 
 var _press_start: int
 var _pressing: bool
 func _input(event: InputEvent) -> void:
-	if !_pressing && event.is_pressed():
-		_press_start = Time.get_ticks_msec()
-		_pressing = true
-		_skip_icon.show()
-	elif event.is_released():
-		_pressing = false
-		_skip_icon.hide()
+    if !_pressing && event.is_pressed():
+        _press_start = Time.get_ticks_msec()
+        _pressing = true
+        _skip_icon.show()
+    elif event.is_released():
+        _pressing = false
+        _skip_icon.hide()
 
 
 func _process(_delta: float) -> void:
-	if !_pressing:
-		return
+    if !_pressing:
+        return
 
-	var progress: float = clampf(float(Time.get_ticks_msec() - _press_start) / 20.0, 0.0, 100.0)
-	_skip_icon.progress = progress
-	if progress >= 100.0:
-		_pressing = false
-		set_process_input(false)
-		set_process(false)
-		_change_scene(false)
+    var progress: float = clampf(float(Time.get_ticks_msec() - _press_start) / 20.0, 0.0, 100.0)
+    _skip_icon.progress = progress
+    if progress >= 100.0:
+        _pressing = false
+        set_process_input(false)
+        set_process(false)
+        _change_scene(false)

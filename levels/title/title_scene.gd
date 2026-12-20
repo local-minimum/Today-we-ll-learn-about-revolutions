@@ -10,64 +10,64 @@ class_name TitleScene
 @export var guillotine: Guilliotine
 
 func _ready() -> void:
-	AudioHub.play_music(music)
+    AudioHub.play_music(music)
 
-	use_checkpoints.button_pressed = PauseMenu.use_checkpoints
-	use_checkpoints.toggled.connect(_on_toggle_checkpoints)
+    use_checkpoints.button_pressed = PauseMenu.use_checkpoints
+    use_checkpoints.toggled.connect(_on_toggle_checkpoints)
 
-	for idx in levels.size():
-		var ubtn: TextureButton = unknown_buttons[idx]
-		var btn: TextureButton = known_buttons[idx]
+    for idx in levels.size():
+        var ubtn: TextureButton = unknown_buttons[idx]
+        var btn: TextureButton = known_buttons[idx]
 
-		if idx < unlock_level || Level.may_display_level_name(idx):
-			ubtn.hide()
-			btn.show()
-			btn.pressed.connect(load_level.bind(idx))
-			btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-			if idx == 0:
-				btn.grab_focus.call_deferred()
-		else:
-			ubtn.show()
-			btn.hide()
-			if idx == 0:
-				ubtn.grab_focus.call_deferred()
+        if idx < unlock_level || Level.may_display_level_name(idx):
+            ubtn.hide()
+            btn.show()
+            btn.pressed.connect(load_level.bind(idx))
+            btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+            if idx == 0:
+                btn.grab_focus.call_deferred()
+        else:
+            ubtn.show()
+            btn.hide()
+            if idx == 0:
+                ubtn.grab_focus.call_deferred()
 
-			ubtn.disabled = !Level.may_select_level(idx)
-			ubtn.pressed.connect(load_level.bind(idx))
-			ubtn.mouse_default_cursor_shape = Control.CURSOR_ARROW if ubtn.disabled else Control.CURSOR_POINTING_HAND
-			if ubtn.disabled:
-				ubtn.modulate = Color.DIM_GRAY
+            ubtn.disabled = !Level.may_select_level(idx)
+            ubtn.pressed.connect(load_level.bind(idx))
+            ubtn.mouse_default_cursor_shape = Control.CURSOR_ARROW if ubtn.disabled else Control.CURSOR_POINTING_HAND
+            if ubtn.disabled:
+                ubtn.modulate = Color.DIM_GRAY
 
 
 func load_level(idx: int) -> void:
-	get_tree().change_scene_to_file(levels[idx])
+    get_tree().change_scene_to_file(levels[idx])
 
 func _on_toggle_checkpoints(is_toggled: bool) -> void:
-	PauseMenu.use_checkpoints = is_toggled
+    PauseMenu.use_checkpoints = is_toggled
 
 func _on_texture_button_mouse_entered(btn: TextureButton) -> void:
-	if btn.disabled:
-		return
+    if btn.disabled:
+        return
 
-	var mod: Color = btn.modulate.srgb_to_linear()
-	mod *= 2.0
-	mod = mod.linear_to_srgb()
-	btn.modulate = mod
+    var mod: Color = btn.modulate.srgb_to_linear()
+    mod *= 2.0
+    mod = mod.linear_to_srgb()
+    btn.modulate = mod
 
 
 func _on_texture_button_mouse_exited(btn: TextureButton) -> void:
-	if btn.disabled:
-		return
+    if btn.disabled:
+        return
 
-	btn.modulate = Color.WHITE
+    btn.modulate = Color.WHITE
 
 
 func _on_texture_button_button_down(btn: BaseButton) -> void:
-	if btn.disabled:
-		return
+    if btn.disabled:
+        return
 
-	btn.modulate = Color.WHITE
+    btn.modulate = Color.WHITE
 
 
 func _on_timer_timeout() -> void:
-	guillotine.fall_blade()
+    guillotine.fall_blade()
