@@ -14,10 +14,11 @@ font_size = 40
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_1jicj"]
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=310183103 node_paths=PackedStringArray("checkpoints", "sensitivity", "holes_buttons", "master_volume_slider", "music_volume_slider", "dialog_volume_slider", "sfx_volume_slider", "resume_btn", "main_menu_btn")]
+[node name="CanvasLayer" type="CanvasLayer" unique_id=310183103 node_paths=PackedStringArray("checkpoints", "subtitles", "sensitivity", "holes_buttons", "master_volume_slider", "music_volume_slider", "dialog_volume_slider", "sfx_volume_slider", "resume_btn", "main_menu_btn")]
 layer = 100
 script = ExtResource("1_2c016")
 checkpoints = NodePath("Pause Menu/Background/MarginContainer/VBoxContainer/Lvl Checkpoints")
+subtitles = NodePath("Pause Menu/Background/MarginContainer/VBoxContainer/Subtitles")
 sensitivity = NodePath("Pause Menu/Background/MarginContainer/VBoxContainer/Sensitivity/HBoxContainer/Sensitivity Slider")
 holes_buttons = [NodePath("Pause Menu/Background/MarginContainer/VBoxContainer/Holes/HBoxContainer/Holes Cover lvl 0"), NodePath("Pause Menu/Background/MarginContainer/VBoxContainer/Holes/HBoxContainer/Holes Cover lvl 1"), NodePath("Pause Menu/Background/MarginContainer/VBoxContainer/Holes/HBoxContainer/Holes Cover lvl 2")]
 master_volume_slider = NodePath("Pause Menu/Background/MarginContainer/VBoxContainer/Master Volume/HBoxContainer/Master slider")
@@ -238,6 +239,11 @@ size_flags_vertical = 4
 max_value = 1.2
 step = 0.01
 value = 1.0
+
+[node name="Subtitles" type="CheckButton" parent="Pause Menu/Background/MarginContainer/VBoxContainer" unique_id=1297453218]
+layout_mode = 2
+button_pressed = true
+text = "Subtitles"
 
 [node name="Resume Button" type="Button" parent="Pause Menu/Background/MarginContainer/VBoxContainer" unique_id=813343560]
 layout_mode = 2

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cjxkk6a7qchov"]
+
+[ext_resource type="Script" uid="uid://ctgkqrgsyjg8h" path="res://core/subtitles/subtitles.gd" id="1_wip4i"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_kd473"]
+font_size = 42
+font_color = Color(0.896666, 0.89666605, 0.89666605, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3u5gn"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.30588236, 0.30588236, 0.30588236, 0.88235295)
+
+[node name="Subtitles UI" type="MarginContainer" unique_id=851734588 node_paths=PackedStringArray("subs_root", "labels")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_right = 150
+theme_override_constants/margin_bottom = 50
+script = ExtResource("1_wip4i")
+subs_root = NodePath(".")
+labels = [NodePath("ColorRect/Sub Label")]
+regular_style = SubResource("LabelSettings_kd473")
+bold_style = SubResource("LabelSettings_kd473")
+italic_style = SubResource("LabelSettings_kd473")
+
+[node name="ColorRect" type="PanelContainer" parent="." unique_id=248091526]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_3u5gn")
+
+[node name="Sub Label" type="Label" parent="ColorRect" unique_id=570721103]
+layout_mode = 2
+text = "Subs!"
+label_settings = SubResource("LabelSettings_kd473")
+horizontal_alignment = 1
+vertical_alignment = 1
