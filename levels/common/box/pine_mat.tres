@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://njsbu5m13l2q"]
+
+[ext_resource type="Shader" uid="uid://codpsst4oh3d0" path="res://shaders/base_pbr_shader.gdshader" id="1_b243i"]
+[ext_resource type="Texture2D" uid="uid://sxf02dvuhcyk" path="res://levels/common/box/pine_BaseColor.png" id="2_s0fry"]
+[ext_resource type="Texture2D" uid="uid://cimi53h77huo4" path="res://levels/common/box/pine_Normal.png" id="3_2vm1c"]
+[ext_resource type="Texture2D" uid="uid://br2ohj5hdm1gw" path="res://levels/common/box/pine_OcclusionRoughnessMetallic.png" id="4_18o1r"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_b243i")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("2_s0fry")
+shader_parameter/texture_normal = ExtResource("3_2vm1c")
+shader_parameter/texture_orm = ExtResource("4_18o1r")
+shader_parameter/normal_scale = 1.0

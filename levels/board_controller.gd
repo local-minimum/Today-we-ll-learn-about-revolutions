@@ -10,6 +10,8 @@ signal game_completed()
 @export var _ball: PlayerBall
 @export var _outer_frame: Node3D
 @export var _inner_frame: Node3D
+@export var _wheel_front: MeshInstance3D
+@export var _wheel_side: MeshInstance3D
 @export_range(0.0, 30.0) var _max_angle: float = 5.0
 @export var _pickup: PickupArea
 @export var _restore_time: float = 0.3
@@ -60,6 +62,8 @@ func _physics_process(delta: float) -> void:
 
     _outer_frame.rotation_degrees.x = clampf(_outer_frame.rotation_degrees.x + d.y, -_max_angle, _max_angle)
     _inner_frame.rotation_degrees.z = clampf(_inner_frame.rotation_degrees.z - d.x, -_max_angle, _max_angle)
+    _wheel_side.rotation_degrees.z = clampf(_outer_frame.rotation_degrees.x * 10, -90, 90)
+    _wheel_front.rotation_degrees.z = clampf(_inner_frame.rotation_degrees.z * 10, -90, 90)
 
     _impulse_ball()
 

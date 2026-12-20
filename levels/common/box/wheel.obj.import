@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c0jw6ree088sc"
+path="res://.godot/imported/wheel.obj-478fa21be0a942abd9485efbee5e0f0f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/wheel.obj-478fa21be0a942abd9485efbee5e0f0f.mesh"]
+
+source_file="res://levels/common/box/wheel.obj"
+dest_files=["res://.godot/imported/wheel.obj-478fa21be0a942abd9485efbee5e0f0f.mesh", "res://.godot/imported/wheel.obj-478fa21be0a942abd9485efbee5e0f0f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://ckirln3asyho0"
+path="res://.godot/imported/outer_box.obj-0e78ec255b24a3e69a6f1016dd1296ed.mesh"
+
+[deps]
+
+files=["res://.godot/imported/outer_box.obj-0e78ec255b24a3e69a6f1016dd1296ed.mesh"]
+
+source_file="res://levels/common/box/outer_box.obj"
+dest_files=["res://.godot/imported/outer_box.obj-0e78ec255b24a3e69a6f1016dd1296ed.mesh", "res://.godot/imported/outer_box.obj-0e78ec255b24a3e69a6f1016dd1296ed.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

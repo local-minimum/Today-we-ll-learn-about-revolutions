@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ckhbtjsinvy01"]
+
+[ext_resource type="Shader" uid="uid://codpsst4oh3d0" path="res://shaders/base_pbr_shader.gdshader" id="1_ocwqu"]
+[ext_resource type="Texture2D" uid="uid://cg8e1soej6l7l" path="res://levels/common/box/plastic_BaseColor.png" id="2_rtxl1"]
+[ext_resource type="Texture2D" uid="uid://dfh4egbq1lu8c" path="res://levels/common/box/plastic_Normal.png" id="3_sj53y"]
+[ext_resource type="Texture2D" uid="uid://7lw2mmip4sup" path="res://levels/common/box/plastic_OcclusionRoughnessMetallic.png" id="4_piscy"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ocwqu")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("2_rtxl1")
+shader_parameter/texture_normal = ExtResource("3_sj53y")
+shader_parameter/texture_orm = ExtResource("4_piscy")
+shader_parameter/normal_scale = 1.0

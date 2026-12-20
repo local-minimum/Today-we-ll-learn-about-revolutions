@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bdmva30fmktqk"]
 
-[ext_resource type="PackedScene" uid="uid://c02t62yqkjknu" path="res://levels/primitives/game_box.blend" id="1_iehho"]
 [ext_resource type="PackedScene" uid="uid://dutd1fyjsyrfa" path="res://levels/primitives/pause_menu.tscn" id="2_0jnco"]
 [ext_resource type="Script" uid="uid://dcwhhgaxgpbqd" path="res://levels/board_controller.gd" id="2_b8wk2"]
+[ext_resource type="Material" uid="uid://njsbu5m13l2q" path="res://levels/common/box/pine_mat.tres" id="3_m3j5y"]
 [ext_resource type="PackedScene" uid="uid://c31cfy8sjudsl" path="res://levels/primitives/movable_hole_shape.tscn" id="3_w2340"]
 [ext_resource type="Script" uid="uid://dnidmcvto80ly" path="res://levels/board_surface.gd" id="4_rxsp6"]
 [ext_resource type="PackedScene" uid="uid://d1hv4n48fx0nw" path="res://levels/primitives/hole_shape.tscn" id="5_vfuxa"]
@@ -23,6 +23,11 @@
 [ext_resource type="PackedScene" uid="uid://b6m3cn7mopm0c" path="res://levels/primitives/trail_turn_right.tscn" id="13_rhm12"]
 [ext_resource type="Texture2D" uid="uid://be0m6f5iw80rs" path="res://levels/primitives/line_turn_inverted.png" id="17_lu0q2"]
 [ext_resource type="Script" uid="uid://cnl2pa1ftmv4r" path="res://levels/ball_trail_end.gd" id="19_0jnco"]
+[ext_resource type="Material" uid="uid://ckhbtjsinvy01" path="res://levels/common/box/plastic_mat.tres" id="23_78n41"]
+[ext_resource type="ArrayMesh" uid="uid://ckirln3asyho0" path="res://levels/common/box/outer_box.obj" id="24_dexb7"]
+[ext_resource type="ArrayMesh" uid="uid://dyhb671lkecbd" path="res://levels/common/box/outer_frame.obj" id="25_m3j5y"]
+[ext_resource type="ArrayMesh" uid="uid://cs872ie28aav8" path="res://levels/common/box/inner_frame.obj" id="26_78n41"]
+[ext_resource type="ArrayMesh" uid="uid://c0jw6ree088sc" path="res://levels/common/box/wheel.obj" id="27_vlqwo"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ujget"]
 size = Vector3(0.065, 0.2, 2.5)
@@ -209,66 +214,80 @@ size = Vector3(0.54342043, 0.32109374, 0.30964357)
 [sub_resource type="BoxShape3D" id="BoxShape3D_yh5nt"]
 size = Vector3(10, 10, 10)
 
-[node name="Game Root" type="Node3D" unique_id=813584800 node_paths=PackedStringArray("_outer_frame", "_inner_frame", "_pickup")]
+[node name="Game Root" type="Node3D" unique_id=813584800 node_paths=PackedStringArray("_outer_frame", "_inner_frame", "_wheel_front", "_wheel_side", "_pickup")]
 script = ExtResource("2_b8wk2")
 _pause_menu = ExtResource("2_0jnco")
-_outer_frame = NodePath("game_box/Box/Outer Frame")
-_inner_frame = NodePath("game_box/Box/Outer Frame/Inner Frame")
-_pickup = NodePath("game_box/Box/Pickup Tray Area")
+_outer_frame = NodePath("GameBox/OuterBox/OuterFrame")
+_inner_frame = NodePath("GameBox/OuterBox/OuterFrame/InnerFrame")
+_wheel_front = NodePath("GameBox/OuterBox/WheelFront")
+_wheel_side = NodePath("GameBox/OuterBox/WheelSide")
+_pickup = NodePath("GameBox/OuterBox/Pickup Tray Area")
 
-[node name="game_box" parent="." unique_id=600929688 instance=ExtResource("1_iehho")]
+[node name="GameBox" type="Node3D" parent="." unique_id=969846581]
 
-[node name="Inner Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="0" unique_id=1408551461]
+[node name="OuterBox" type="MeshInstance3D" parent="GameBox" unique_id=1435064233]
+material_override = ExtResource("3_m3j5y")
+mesh = ExtResource("24_dexb7")
 
-[node name="Inner Frame West" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Inner Frame Body" unique_id=363537283]
+[node name="OuterFrame" type="MeshInstance3D" parent="GameBox/OuterBox" unique_id=364512649]
+material_override = ExtResource("3_m3j5y")
+mesh = ExtResource("25_m3j5y")
+
+[node name="InnerFrame" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame" unique_id=95240948]
+material_override = ExtResource("3_m3j5y")
+mesh = ExtResource("26_78n41")
+
+[node name="Inner Frame Body" type="StaticBody3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame" unique_id=1408551461]
+
+[node name="Inner Frame West" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Inner Frame Body" unique_id=363537283]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.232, 0.075, 0)
 shape = SubResource("BoxShape3D_ujget")
 
-[node name="Inner Frame East" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Inner Frame Body" unique_id=1490606171]
+[node name="Inner Frame East" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Inner Frame Body" unique_id=1490606171]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.232, 0.075, 0)
 shape = SubResource("BoxShape3D_ujget")
 
-[node name="Inner Frame North" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Inner Frame Body" unique_id=1299467124]
+[node name="Inner Frame North" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Inner Frame Body" unique_id=1299467124]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.075, -1.232)
 shape = SubResource("BoxShape3D_ujget")
 
-[node name="Inner Frame South" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Inner Frame Body" unique_id=11740843]
+[node name="Inner Frame South" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Inner Frame Body" unique_id=11740843]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.075, 1.232)
 shape = SubResource("BoxShape3D_ujget")
 
-[node name="MovableHoles" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="1" unique_id=1867963622]
+[node name="MovableHoles" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame" unique_id=1867963622]
 
-[node name="Movable Hole" parent="game_box/Box/Outer Frame/Inner Frame/MovableHoles" unique_id=1838658508 node_paths=PackedStringArray("_checkpoints") instance=ExtResource("3_w2340")]
+[node name="Movable Hole" parent="GameBox/OuterBox/OuterFrame/InnerFrame/MovableHoles" unique_id=1838658508 node_paths=PackedStringArray("_checkpoints") instance=ExtResource("3_w2340")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0987525, 5.9604645e-08, -1.0954633)
 _speed = 0.75
 _checkpoints = [NodePath("../../Board Surface/MovableHole Path 1/Pt 1"), NodePath("../../Board Surface/MovableHole Path 1/Pt 2"), NodePath("../../Board Surface/MovableHole Path 1/Pt 3"), NodePath("../../Board Surface/MovableHole Path 1/Pt 4")]
 _checkpoint_rest = 1.5
 
-[node name="Movable Hole2" parent="game_box/Box/Outer Frame/Inner Frame/MovableHoles" unique_id=603717677 node_paths=PackedStringArray("_checkpoints") instance=ExtResource("3_w2340")]
+[node name="Movable Hole2" parent="GameBox/OuterBox/OuterFrame/InnerFrame/MovableHoles" unique_id=603717677 node_paths=PackedStringArray("_checkpoints") instance=ExtResource("3_w2340")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0987525, 5.9604645e-08, 0.20453668)
 _speed = 0.75
 _checkpoints = [NodePath("../../Board Surface/MovableHole Path 2/Pt 1"), NodePath("../../Board Surface/MovableHole Path 2/Pt 2"), NodePath("../../Board Surface/MovableHole Path 2/Pt 3"), NodePath("../../Board Surface/MovableHole Path 2/Pt 4")]
 _checkpoint_rest = 1.5
 
-[node name="Movable Hole3" parent="game_box/Box/Outer Frame/Inner Frame/MovableHoles" unique_id=56086583 node_paths=PackedStringArray("_checkpoints") instance=ExtResource("3_w2340")]
+[node name="Movable Hole3" parent="GameBox/OuterBox/OuterFrame/InnerFrame/MovableHoles" unique_id=56086583 node_paths=PackedStringArray("_checkpoints") instance=ExtResource("3_w2340")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30124748, 5.9604645e-08, 0.20453668)
 _speed = 0.75
 _checkpoints = [NodePath("../../Board Surface/MovableHole Path 3/Pt 1"), NodePath("../../Board Surface/MovableHole Path 3/Pt 2"), NodePath("../../Board Surface/MovableHole Path 3/Pt 3"), NodePath("../../Board Surface/MovableHole Path 3/Pt 4")]
 _checkpoint_rest = 1.5
 
-[node name="Movable Hole4" parent="game_box/Box/Outer Frame/Inner Frame/MovableHoles" unique_id=94701766 node_paths=PackedStringArray("_checkpoints") instance=ExtResource("3_w2340")]
+[node name="Movable Hole4" parent="GameBox/OuterBox/OuterFrame/InnerFrame/MovableHoles" unique_id=94701766 node_paths=PackedStringArray("_checkpoints") instance=ExtResource("3_w2340")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30124748, 5.9604645e-08, -0.19546333)
 _speed = 0.75
 _checkpoints = [NodePath("../../Board Surface/MovableHole Path 4/Pt 1"), NodePath("../../Board Surface/MovableHole Path 4/Pt 2"), NodePath("../../Board Surface/MovableHole Path 4/Pt 3"), NodePath("../../Board Surface/MovableHole Path 4/Pt 4")]
 _checkpoint_rest = 1.5
 
-[node name="Movable Hole5" parent="game_box/Box/Outer Frame/Inner Frame/MovableHoles" unique_id=1884457447 node_paths=PackedStringArray("_checkpoints") instance=ExtResource("3_w2340")]
+[node name="Movable Hole5" parent="GameBox/OuterBox/OuterFrame/InnerFrame/MovableHoles" unique_id=1884457447 node_paths=PackedStringArray("_checkpoints") instance=ExtResource("3_w2340")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0812474, 5.9604645e-08, -1.0954633)
 _speed = 0.75
 _checkpoints = [NodePath("../../Board Surface/MovableHole Path 4/Pt 3"), NodePath("../../Board Surface/MovableHole Path 4/Pt 4"), NodePath("../../Board Surface/MovableHole Path 4/Pt 1"), NodePath("../../Board Surface/MovableHole Path 4/Pt 2")]
 _checkpoint_rest = 1.5
 
-[node name="Board Surface" type="CSGBox3D" parent="game_box/Box/Outer Frame/Inner Frame" parent_id_path=PackedInt32Array(600929688, 448728973) index="2" unique_id=147474440 node_paths=PackedStringArray("start_point", "_board_collision_shape", "_movable_holes", "_trail_start")]
+[node name="Board Surface" type="CSGBox3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame" unique_id=147474440 node_paths=PackedStringArray("start_point", "_board_collision_shape", "_movable_holes", "_trail_start")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0019834042, 0, 0)
 size = Vector3(2.5, 0.1, 2.5)
 material = SubResource("StandardMaterial3D_cgb6x")
@@ -279,1064 +298,1074 @@ _movable_holes = [NodePath("../MovableHoles/Movable Hole"), NodePath("../Movable
 _reset_trail_on_respawn = true
 _trail_start = NodePath("Trail/Trail Start")
 
-[node name="Board Body" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=731463649]
+[node name="Board Body" type="StaticBody3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=731463649]
 collision_layer = 2
 collision_mask = 17
 
-[node name="Board Body Shape" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Board Body" unique_id=932962681]
+[node name="Board Body Shape" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Board Body" unique_id=932962681]
 shape = SubResource("ConcavePolygonShape3D_80jft")
 
-[node name="HoleShape2" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=986036004 instance=ExtResource("5_vfuxa")]
+[node name="HoleShape2" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=986036004 instance=ExtResource("5_vfuxa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6987525, 5.9604645e-08, -0.1954633)
 
-[node name="HoleShape6" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1185633653 instance=ExtResource("5_vfuxa")]
+[node name="HoleShape6" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=1185633653 instance=ExtResource("5_vfuxa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10124749, 5.9604645e-08, -0.5954633)
 
-[node name="HoleShape7" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=640456186 instance=ExtResource("5_vfuxa")]
+[node name="HoleShape7" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=640456186 instance=ExtResource("5_vfuxa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0987525, 5.9604645e-08, -1.0954633)
 
-[node name="HoleShape3" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=2019281149 instance=ExtResource("5_vfuxa")]
+[node name="HoleShape3" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=2019281149 instance=ExtResource("5_vfuxa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0987525, 5.9604645e-08, 0.004536703)
 
-[node name="HoleShape4" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=51741941 instance=ExtResource("5_vfuxa")]
+[node name="HoleShape4" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=51741941 instance=ExtResource("5_vfuxa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10124755, 5.9604645e-08, 0.6045367)
 
-[node name="HoleShape5" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1486104451 instance=ExtResource("5_vfuxa")]
+[node name="HoleShape5" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=1486104451 instance=ExtResource("5_vfuxa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09875244, 5.9604645e-08, 1.1045368)
 
-[node name="Ball Spawn" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1199372789]
+[node name="Ball Spawn" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=1199372789]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999994, 0.2, 0)
 
-[node name="Decorations" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=1977496364]
+[node name="Decorations" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=1977496364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 
-[node name="Walls" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=743078295]
+[node name="Walls" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations" unique_id=743078295]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=842253118]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=842253118]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.009099506, 0)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D12" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=2047061732]
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=2047061732]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.60025877, 0.009099506, -0.039941404)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D13" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=1388260180]
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=1388260180]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.60025877, 0.009099506, 0.15935)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D18" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=724665709]
+[node name="MeshInstance3D18" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=724665709]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3642492, 0.009099506, 0.7002989)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D20" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=1766998392]
+[node name="MeshInstance3D20" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=1766998392]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17977396, 0.009099506, 0.6000086)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D23" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=763646657]
+[node name="MeshInstance3D23" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=763646657]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.019924968, 0.009099506, 1.0994323)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D24" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=824887737]
+[node name="MeshInstance3D24" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=824887737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35973364, 0.009099506, 0.7996026)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D25" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=535206468]
+[node name="MeshInstance3D25" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=535206468]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.26389372, 0.009099506, 0.9005868)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D21" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=400490312]
+[node name="MeshInstance3D21" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=400490312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17977396, 0.009099506, 0.40024835)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D22" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=1001747026]
+[node name="MeshInstance3D22" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=1001747026]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.075702794, 0.009099506, 0.49977458)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D19" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=2068590570]
+[node name="MeshInstance3D19" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=2068590570]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.03422, 0.009099506, 0.7002989)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=346198748]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=346198748]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.009099506, 0.19911323)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D26" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=1012393644]
+[node name="MeshInstance3D26" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=1012393644]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19974568, 0.009099506, -0.57642967)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D28" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=2041366052]
+[node name="MeshInstance3D28" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=2041366052]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19974568, 0.009099506, -0.77640337)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D27" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=348635851]
+[node name="MeshInstance3D27" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=348635851]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19974568, 0.009099506, -0.3773164)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D29" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=1541614231]
+[node name="MeshInstance3D29" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=1541614231]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36559817, 0.009099506, -0.6003095)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D31" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=948717153]
+[node name="MeshInstance3D31" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=948717153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00012267381, 0.009099506, -1.100476)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D30" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=1392424630]
+[node name="MeshInstance3D30" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=1392424630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0300281, 0.009099506, -0.6003095)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=1731701852]
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=1731701852]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19995679, 0.009099506, 0.19911323)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=1453145096]
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=1453145096]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.2736209, 0.009099506, 0.3004074)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=13892664]
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=13892664]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.097274974, 0.009099506, 0.3004074)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=109903468]
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=109903468]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.097274974, 0.009099506, -0.10001312)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=777887609]
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=777887609]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.104066476, 0.009099506, -0.10001312)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D9" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=897672006]
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=897672006]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.104066476, 0.009099506, 0.1001347)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D10" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=417137723]
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=417137723]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.30292034, 0.009099506, 0.1001347)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D11" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=536473884]
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=536473884]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.49974227, 0.009099506, 0.1001347)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D15" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=1534188231]
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=1534188231]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.90565586, 0.009099506, 0.1001347)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D17" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=1532452082]
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=1532452082]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.7002566, 0.009099506, 1.0324031)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D16" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=738935521]
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=738935521]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.1024778, 0.009099506, 0.1001347)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D8" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=1579994372]
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=1579994372]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.3031986, 0.009099506, -0.10001312)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="MeshInstance3D14" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=1822018281]
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=1822018281]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.0993334, 0.009099506, -0.10001312)
 mesh = SubResource("BoxMesh_0jnco")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=798296091]
+[node name="StaticBody3D" type="StaticBody3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls" unique_id=798296091]
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1093989732]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1093989732]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.009099506, 0)
 shape = SubResource("ConvexPolygonShape3D_0jnco")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=375823164]
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=375823164]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.60025877, 0.009099506, -0.039941404)
 shape = SubResource("ConvexPolygonShape3D_bkeew")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=670103983]
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=670103983]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.60025877, 0.009099506, 0.15935)
 shape = SubResource("ConvexPolygonShape3D_pycoq")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D5" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1566634317]
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1566634317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3642492, 0.009099506, 0.7002989)
 shape = SubResource("ConvexPolygonShape3D_rew3h")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D6" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1305945825]
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1305945825]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17977396, 0.009099506, 0.6000086)
 shape = SubResource("ConvexPolygonShape3D_dexb7")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D7" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1735961242]
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1735961242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.019924968, 0.009099506, 1.0994323)
 shape = SubResource("ConvexPolygonShape3D_m3j5y")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D8" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1438523688]
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1438523688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35973364, 0.009099506, 0.7996026)
 shape = SubResource("ConvexPolygonShape3D_78n41")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D9" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=124246908]
+[node name="CollisionShape3D9" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=124246908]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.26389372, 0.009099506, 0.9005868)
 shape = SubResource("ConvexPolygonShape3D_vlqwo")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D10" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=234121870]
+[node name="CollisionShape3D10" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=234121870]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17977396, 0.009099506, 0.40024835)
 shape = SubResource("ConvexPolygonShape3D_6ubsg")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D11" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1913636028]
+[node name="CollisionShape3D11" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1913636028]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.075702794, 0.009099506, 0.49977458)
 shape = SubResource("ConvexPolygonShape3D_ng2gg")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D12" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1652530302]
+[node name="CollisionShape3D12" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1652530302]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.03422, 0.009099506, 0.7002989)
 shape = SubResource("ConvexPolygonShape3D_wpdj1")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D13" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=16733874]
+[node name="CollisionShape3D13" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=16733874]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.009099506, 0.19911323)
 shape = SubResource("ConvexPolygonShape3D_emkqy")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D14" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1382939632]
+[node name="CollisionShape3D14" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1382939632]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19974568, 0.009099506, -0.57642967)
 shape = SubResource("ConvexPolygonShape3D_pg1tu")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D15" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1919393479]
+[node name="CollisionShape3D15" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1919393479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19974568, 0.009099506, -0.77640337)
 shape = SubResource("ConvexPolygonShape3D_g04bu")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D16" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=395938895]
+[node name="CollisionShape3D16" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=395938895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19974568, 0.009099506, -0.3773164)
 shape = SubResource("ConvexPolygonShape3D_ebiqm")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D17" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1021361303]
+[node name="CollisionShape3D17" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1021361303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36559817, 0.009099506, -0.6003095)
 shape = SubResource("ConvexPolygonShape3D_orf70")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D18" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=61154022]
+[node name="CollisionShape3D18" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=61154022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0300281, 0.009099506, -0.6003095)
 shape = SubResource("ConvexPolygonShape3D_8p7mj")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D19" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1195793027]
+[node name="CollisionShape3D19" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1195793027]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19995679, 0.009099506, 0.19911323)
 shape = SubResource("ConvexPolygonShape3D_e08ar")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D20" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1638841389]
+[node name="CollisionShape3D20" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1638841389]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.2736209, 0.009099506, 0.3004074)
 shape = SubResource("ConvexPolygonShape3D_1yrk8")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D21" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=199973813]
+[node name="CollisionShape3D21" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=199973813]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.097274974, 0.009099506, 0.3004074)
 shape = SubResource("ConvexPolygonShape3D_07cnh")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D22" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=81137098]
+[node name="CollisionShape3D22" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=81137098]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.097274974, 0.009099506, -0.10001312)
 shape = SubResource("ConvexPolygonShape3D_m22f1")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D23" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=82505223]
+[node name="CollisionShape3D23" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=82505223]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.104066476, 0.009099506, -0.10001312)
 shape = SubResource("ConvexPolygonShape3D_valfs")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D24" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1188882728]
+[node name="CollisionShape3D24" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1188882728]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.104066476, 0.009099506, 0.1001347)
 shape = SubResource("ConvexPolygonShape3D_5jebo")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D25" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=951655264]
+[node name="CollisionShape3D25" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=951655264]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.30292034, 0.009099506, 0.1001347)
 shape = SubResource("ConvexPolygonShape3D_e6itw")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D26" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1880025684]
+[node name="CollisionShape3D26" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1880025684]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.49974227, 0.009099506, 0.1001347)
 shape = SubResource("ConvexPolygonShape3D_ntibo")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D27" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=908666387]
+[node name="CollisionShape3D27" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=908666387]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.90565586, 0.009099506, 0.1001347)
 shape = SubResource("ConvexPolygonShape3D_rrk1l")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D28" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=752919174]
+[node name="CollisionShape3D28" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=752919174]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.7002566, 0.009099506, 1.0324031)
 shape = SubResource("ConvexPolygonShape3D_p6lcj")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D29" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=478244705]
+[node name="CollisionShape3D29" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=478244705]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.1024778, 0.009099506, 0.1001347)
 shape = SubResource("ConvexPolygonShape3D_x2pcb")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D30" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=745201441]
+[node name="CollisionShape3D30" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=745201441]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.3031986, 0.009099506, -0.10001312)
 shape = SubResource("ConvexPolygonShape3D_kto50")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=333163290]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=333163290]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.0993334, 0.009099506, -0.10001312)
 shape = SubResource("ConvexPolygonShape3D_7iq6n")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="CollisionShape3D31" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=390544912]
+[node name="CollisionShape3D31" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=390544912]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00012267381, 0.009099506, -1.100476)
 shape = SubResource("ConvexPolygonShape3D_kgji5")
 debug_color = Color(1, 0, 0, 1)
 
-[node name="Props" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=180593563]
+[node name="Props" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations" unique_id=180593563]
 
-[node name="DanceDanceMachine" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=595910747 node_paths=PackedStringArray("ball_start_trail") instance=ExtResource("6_381h1")]
+[node name="DanceDanceMachine" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Props" unique_id=595910747 node_paths=PackedStringArray("ball_start_trail") instance=ExtResource("6_381h1")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.6999999, 0, 1.4901161e-08)
 bpm = 150
 ball_start_trail = NodePath("../../../Trail/Trail Turn Left20")
 
-[node name="DanceDanceMachine2" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=1573849575 node_paths=PackedStringArray("ball_start_trail") instance=ExtResource("6_381h1")]
+[node name="DanceDanceMachine2" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Props" unique_id=1573849575 node_paths=PackedStringArray("ball_start_trail") instance=ExtResource("6_381h1")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.6999999, 0, 1.1175871e-08)
 bpm = 150
 ball_start_trail = NodePath("../../../Trail/Trail Turn Left17")
 
-[node name="DanceDanceMachine3" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=577369502 node_paths=PackedStringArray("ball_start_trail") instance=ExtResource("6_381h1")]
+[node name="DanceDanceMachine3" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Props" unique_id=577369502 node_paths=PackedStringArray("ball_start_trail") instance=ExtResource("6_381h1")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.6999999, 0, 1.3)
 bpm = 150
 ball_start_trail = NodePath("../../../Trail/Trail Straight5")
 
-[node name="DanceDanceMachine4" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=878198499 node_paths=PackedStringArray("ball_start_trail") instance=ExtResource("6_381h1")]
+[node name="DanceDanceMachine4" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Props" unique_id=878198499 node_paths=PackedStringArray("ball_start_trail") instance=ExtResource("6_381h1")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.70000005, 0, 1.3)
 bpm = 150
 ball_start_trail = NodePath("../../../Trail/Trail Turn Right12")
 
-[node name="Basic Fence 2-long" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1730554742 instance=ExtResource("9_381h1")]
+[node name="Basic Fence 2-long" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations" unique_id=1730554742 instance=ExtResource("9_381h1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4901161e-08, 0.009999998, 0.100000024)
 visible = false
 
-[node name="Basic Fence 1-long2" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=1940170085 instance=ExtResource("10_sgy6f")]
+[node name="Basic Fence 1-long2" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations" unique_id=1940170085 instance=ExtResource("10_sgy6f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20000002, 0.009999998, 0.20000002)
 visible = false
 
-[node name="Basic Fence 1-long3" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=2038768474 instance=ExtResource("10_sgy6f")]
+[node name="Basic Fence 1-long3" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations" unique_id=2038768474 instance=ExtResource("10_sgy6f")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.09762153, 0.009999998, 0.3)
 visible = false
 
-[node name="Basic Fence 1-long10" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations" unique_id=604779496 instance=ExtResource("10_sgy6f")]
+[node name="Basic Fence 1-long10" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations" unique_id=604779496 instance=ExtResource("10_sgy6f")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.27267432, 0.009999998, 0.3)
 visible = false
 
-[node name="Trail" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=28680394]
+[node name="Trail" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=28680394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 
-[node name="Trail Start" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=675815188 node_paths=PackedStringArray("next_trail") instance=ExtResource("10_3woqs")]
+[node name="Trail Start" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=675815188 node_paths=PackedStringArray("next_trail") instance=ExtResource("10_3woqs")]
 transform = Transform3D(1.3113416e-07, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, -1.3113416e-07, -5.7320566e-15, -0.099999994, 0.004999999, -0.005532503)
 surface_material_override/0 = SubResource("StandardMaterial3D_jt48v")
 next_trail = NodePath("../Trail Straight")
 
-[node name="Trail Straight" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=298105903 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=298105903 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.99993306, 0.01157101, 5.057849e-10, 0, -4.371139e-08, 1, 0.01157101, -0.99993306, -4.370846e-08, -0.29914886, 0.004999999, 0.0042557633)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Start")
 next_trail = NodePath("../Trail Turn Right")
 
-[node name="Trail Turn Right" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=445196458 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=445196458 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(7.54979e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, -7.54979e-08, -3.300118e-15, -0.49914885, 0.004999999, -0.0004255697)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Straight")
 next_trail = NodePath("../Trail Straight2")
 
-[node name="Trail Straight2" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=811938379 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight2" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=811938379 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(-0.011571053, 0.99993306, 4.370846e-08, 0, -4.371139e-08, 1, 0.99993306, 0.011571053, 5.0578325e-10, -0.50088584, 0.004999999, -0.19574425)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Right")
 next_trail = NodePath("../Trail Turn Right2")
 
-[node name="Trail Turn Right2" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1950986473 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right2" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1950986473 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(7.54979e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, -7.54979e-08, -3.300118e-15, -1.0991489, 0.004999999, -0.6004256)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Straight2")
 next_trail = NodePath("../Trail Straight3")
 
-[node name="Trail Straight3" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=121601076 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight3" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=121601076 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(-0.011571053, 0.99993306, 4.370846e-08, 0, -4.371139e-08, 1, 0.99993306, 0.011571053, 5.0578325e-10, -1.1008859, 0.004999999, -0.7557443)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Right2")
 next_trail = NodePath("../Trail Straight4")
 
-[node name="Trail Straight4" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1963491847 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight4" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1963491847 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(-0.011571053, 0.99993306, 4.370846e-08, 0, -4.371139e-08, 1, 0.99993306, 0.011571053, 5.0578325e-10, -1.1042905, 0.004999999, -0.9157443)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight3")
 next_trail = NodePath("../Trail Turn Right3")
 
-[node name="Trail Turn Right3" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1980403484 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right3" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1980403484 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(-1, 8.940697e-08, 3.5527137e-15, 0, -4.371139e-08, 1, 8.940697e-08, 1, 4.3711385e-08, -1.0991489, 0.004999999, -1.1004256)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Straight4")
 next_trail = NodePath("../Trail Turn Right4")
 
-[node name="Trail Turn Right4" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=674199774 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right4" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=674199774 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(-1.1920929e-07, -1, -5.502472e-08, -1.4894301e-09, -5.502473e-08, 1, -1, 1.1920929e-07, -1.4894255e-09, -0.9043598, 0.004999999, -1.0969517)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Turn Right3")
 next_trail = NodePath("../Trail Turn Left")
 
-[node name="Trail Turn Left" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1212288126 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1212288126 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(7.54979e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, -7.54979e-08, -3.300118e-15, -1.1, 0.004999999, -0.39999998)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Turn Right4")
 next_trail = NodePath("../Trail Turn Left2")
 
-[node name="Trail Turn Left2" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1203722352 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left2" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1203722352 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(1, -1.1920929e-07, -5.2108035e-15, 0, -4.371139e-08, 1, -1.1920929e-07, -1, -4.371139e-08, -1.0989283, 0.004999999, -0.20214339)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Turn Left")
 next_trail = NodePath("../Trail Turn Right5")
 
-[node name="Trail Turn Right5" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1143488536 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right5" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1143488536 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(-1.1920929e-07, -1, -5.502472e-08, -1.4894301e-09, -5.502473e-08, 1, -1, 1.1920929e-07, -1.4894255e-09, -0.9043598, 0.004999999, -0.19695175)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Turn Left2")
 next_trail = NodePath("../Trail Turn Left3")
 
-[node name="Trail Turn Left3" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=725394120 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left3" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=725394120 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(1, -1.1920929e-07, -5.2108035e-15, 0, -4.371139e-08, 1, -1.1920929e-07, -1, -4.371139e-08, -0.90124434, 0.004999999, -0.00040638447)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Turn Right5")
 next_trail = NodePath("../Trail Turn Right6")
 
-[node name="Trail Turn Right6" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=919185556 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right6" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=919185556 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(-1.1920929e-07, -1, -5.502472e-08, -1.4894301e-09, -5.502473e-08, 1, -1, 1.1920929e-07, -1.4894255e-09, -0.7043598, 0.004999999, 0.003048256)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Turn Left3")
 next_trail = NodePath("../Trail Straight5")
 
-[node name="Trail Straight5" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=314575466 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight5" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=314575466 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.011571141, -0.99993306, -4.3708457e-08, 0, -4.371139e-08, 1, -0.99993306, -0.011571141, -5.05787e-10, -0.70173705, 0.004999999, 0.20255339)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Right6")
 next_trail = NodePath("../Trail Turn Right7")
 
-[node name="Trail Turn Right7" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=591057680 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right7" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=591057680 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(-1, 1.6292068e-07, -1.489423e-09, -1.4894301e-09, -5.502473e-08, 1, 1.6292068e-07, 1, 5.502472e-08, -0.50435984, 0.004999999, 0.20304826)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Straight5")
 next_trail = NodePath("../Trail Straight6")
 
-[node name="Trail Straight6" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1587525919 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight6" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1587525919 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(-0.99986017, -0.016721485, -7.309193e-10, 0, -4.371139e-08, 1, -0.016721485, 0.99986017, 4.3705274e-08, -0.30410025, 0.004999999, 0.20097792)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Right7")
 next_trail = NodePath("../Trail Turn Right8")
 
-[node name="Trail Turn Right8" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=2026711027 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right8" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=2026711027 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(-0.023367368, -0.99972695, -5.50445e-08, -1.4894301e-09, -5.502473e-08, 1, -0.99972695, 0.023367368, -2.0324242e-10, -0.104359835, 0.004999999, 0.20304826)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Straight6")
 next_trail = NodePath("../Trail Turn Left4")
 
-[node name="Trail Turn Left4" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1617882656 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left4" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1617882656 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(1, -1.1920929e-07, -5.2108035e-15, 0, -4.371139e-08, 1, -1.1920929e-07, -1, -4.371139e-08, -0.09834936, 0.004999999, 0.3990146)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Turn Right8")
 next_trail = NodePath("../Trail Straight7")
 
-[node name="Trail Straight7" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=922448151 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight7" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=922448151 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.9998603, 0.016721575, 7.309233e-10, 0, -4.371139e-08, 1, 0.016721575, -0.9998603, -4.370528e-08, 0.09717649, 0.004999999, 0.4009779)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Left4")
 next_trail = NodePath("../Trail Straight8")
 
-[node name="Trail Straight8" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1055773929 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight8" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1055773929 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.9998603, 0.016721575, 7.309233e-10, 0, -4.371139e-08, 1, 0.016721575, -0.9998603, -4.370528e-08, 0.2967509, 0.004999999, 0.40012673)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight7")
 next_trail = NodePath("../Trail Turn Right9")
 
-[node name="Trail Turn Right9" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=508512518 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right9" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=508512518 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(0.99972695, -0.023367325, 2.0324127e-10, -1.4894301e-09, -5.502473e-08, 1, -0.023367325, -0.99972695, -5.50445e-08, 0.8956402, 0.004999999, 1.1030483)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Straight8")
 next_trail = NodePath("../Trail Straight9")
 
-[node name="Trail Straight9" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1629714077 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight9" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1629714077 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.99996597, 0.008254901, 3.608334e-10, 0, -4.371139e-08, 1, 0.008254901, -0.99996597, -4.3709907e-08, 0.6967509, 0.004999999, 1.109064)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Right9")
 next_trail = NodePath("../Trail Straight10")
 
-[node name="Trail Straight10" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1628638496 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight10" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1628638496 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.9992714, 0.03816571, 1.6682766e-09, 0, -4.371139e-08, 1, 0.03816571, -0.9992714, -4.3679552e-08, 0.4967509, 0.004999999, 1.109064)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight9")
 next_trail = NodePath("../Trail Straight11")
 
-[node name="Trail Straight11" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1745019030 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight11" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1745019030 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.99982035, 0.018958678, 8.287101e-10, 1.3559184e-16, -4.3711392e-08, 1, 0.018958678, -0.99982035, -4.3703547e-08, 0.2967509, 0.004999999, 1.109064)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight10")
 next_trail = NodePath("../Trail Turn Right10")
 
-[node name="Trail Turn Right10" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=454966892 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right10" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=454966892 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(0.023367282, 0.99972695, 5.50445e-08, -1.4894301e-09, -5.502473e-08, 1, 0.99972695, -0.023367282, 2.0324012e-10, 0.09721565, 0.004999999, 1.1061993)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Straight11")
 next_trail = NodePath("../Trail Turn Left5")
 
-[node name="Trail Turn Left5" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=168028167 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left5" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=168028167 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(-1, 2.0675361e-07, -3.5527137e-15, 3.5527137e-15, -4.37114e-08, 1, 2.0675361e-07, 1, 4.3711374e-08, 0.09141031, 0.005000014, 0.90610415)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Turn Right10")
 next_trail = NodePath("../Trail Straight12")
 
-[node name="Trail Straight12" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=991366577 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight12" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=991366577 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(-0.9998203, -0.018958764, -8.287139e-10, 8.0090664e-17, -4.3711392e-08, 1, -0.018958764, 0.9998203, 4.370354e-08, -0.1032491, 0.004999999, 0.90354997)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Left5")
 next_trail = NodePath("../Trail Straight13")
 
-[node name="Trail Straight13" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=910422996 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight13" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=910422996 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(-0.9998203, -0.018958764, -8.287139e-10, 8.0090664e-17, -4.3711392e-08, 1, -0.018958764, 0.9998203, 4.370354e-08, -0.30324912, 0.004999999, 0.90354997)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight12")
 next_trail = NodePath("../Trail Turn Left6")
 
-[node name="Trail Turn Left6" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=168451362 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left6" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=168451362 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(2.50465e-07, 1, 4.3711374e-08, 3.5527137e-15, -4.37114e-08, 1, 1, -2.50465e-07, 1.6420288e-15, -1.1085898, 0.005000014, 0.5061041)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Straight13")
 next_trail = NodePath("../Trail Straight14")
 
-[node name="Trail Straight14" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1280684676 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight14" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1280684676 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(-0.01895872, 0.99982023, 4.3703533e-08, 1.273561e-17, -4.371139e-08, 1, 0.99982023, 0.01895872, 8.2871904e-10, -1.1111262, 0.004999999, 0.70355)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Left6")
 next_trail = NodePath("../Trail Straight15")
 
-[node name="Trail Straight15" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=722663036 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight15" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=722663036 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(-0.01895872, 0.99982023, 4.3703533e-08, 1.273561e-17, -4.371139e-08, 1, 0.99982023, 0.01895872, 8.2871904e-10, -1.1111262, 0.004999999, 0.90354997)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight14")
 next_trail = NodePath("../Trail Turn Left7")
 
-[node name="Trail Turn Left7" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1710209267 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left7" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1710209267 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(1, -2.941764e-07, -2.6865598e-16, 3.5527137e-15, -4.37114e-08, 1, -2.941764e-07, -1, -4.3711374e-08, -1.1062738, 0.005000014, 1.1026303)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Straight15")
 next_trail = NodePath("../Trail Straight16")
 
-[node name="Trail Straight16" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=277356652 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight16" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=277356652 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.99982035, 0.018958678, 8.287137e-10, 8.0090505e-17, -4.3711392e-08, 1, 0.018958678, -0.99982035, -4.370354e-08, -0.9064942, 0.004999999, 1.10355)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Left7")
 next_trail = NodePath("../Trail Straight17")
 
-[node name="Trail Straight17" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1880503881 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight17" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1880503881 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.99982035, 0.018958678, 8.287137e-10, 8.0090505e-17, -4.3711392e-08, 1, 0.018958678, -0.99982035, -4.370354e-08, -0.7064942, 0.004999999, 1.10355)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight16")
 next_trail = NodePath("../Trail Turn Left8")
 
-[node name="Trail Turn Left8" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1179121599 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left8" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1179121599 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(-3.378878e-07, -1, -4.3711374e-08, 3.5527137e-15, -4.37114e-08, 1, -1, 3.378878e-07, 2.1793408e-15, -0.50942457, 0.005000014, 1.097904)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Straight17")
 next_trail = NodePath("../Trail Turn Right11")
 
-[node name="Trail Turn Right11" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=395746983 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right11" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=395746983 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(-0.023367194, -0.99972695, -5.5044495e-08, -1.4894301e-09, -5.502473e-08, 1, -0.99972695, 0.023367194, -2.0324502e-10, -0.30278435, 0.004999999, 0.40619925)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Turn Left8")
 next_trail = NodePath("../Trail Straight18")
 
-[node name="Trail Straight18" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1377543566 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight18" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1377543566 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.018958809, -0.99982035, -4.3703544e-08, 8.009051e-17, -4.3711392e-08, 1, -0.99982035, -0.018958809, -8.287229e-10, -0.2983883, 0.004999999, 0.6025585)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Right11")
 next_trail = NodePath("../Trail Turn Left9")
 
-[node name="Trail Turn Left9" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1599590042 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left9" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1599590042 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(1, -2.941764e-07, -2.6865598e-16, 3.5527137e-15, -4.37114e-08, 1, -2.941764e-07, -1, -4.3711374e-08, -0.2958083, 0.005000014, 0.797904)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Straight18")
 next_trail = NodePath("../Trail Straight19")
 
-[node name="Trail Straight19" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=982023911 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight19" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=982023911 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.9998203, 0.01895885, 8.2872126e-10, 2.4589337e-17, -4.3711392e-08, 1, 0.01895885, -0.9998203, -4.370354e-08, -0.0983883, 0.004999999, 0.79915386)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Left9")
 next_trail = NodePath("../Trail Straight20")
 
-[node name="Trail Straight20" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1136265826 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight20" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1136265826 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.9998203, 0.01895885, 8.2872126e-10, 2.4589337e-17, -4.3711392e-08, 1, 0.01895885, -0.9998203, -4.370354e-08, 0.1016117, 0.004999999, 0.79915386)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight19")
 next_trail = NodePath("../Trail Turn Left10")
 
-[node name="Trail Turn Left10" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=2086654757 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left10" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=2086654757 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(-3.378878e-07, -1, -4.3711374e-08, 3.5527137e-15, -4.37114e-08, 1, -1, 3.378878e-07, 2.1793408e-15, 0.29898074, 0.005000014, 0.795588)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Straight20")
 next_trail = NodePath("../Trail Turn Right12")
 
-[node name="Trail Turn Right12" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=2112707058 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right12" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=2112707058 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(-0.99972695, 0.023367237, -2.0324617e-10, -1.4894301e-09, -5.502473e-08, 1, 0.023367237, 0.99972695, 5.5044495e-08, 0.30068967, 0.004999999, 0.59809333)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Turn Left10")
 next_trail = NodePath("../Trail Straight21")
 
-[node name="Trail Straight21" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1904307403 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight21" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1904307403 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.018958805, -0.99982023, -4.3703533e-08, -9.82672e-17, -4.371139e-08, 1, -0.99982023, -0.018958805, -8.287265e-10, 0.70161176, 0.004999999, 0.19915384)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Right12")
 next_trail = NodePath("../Trail Straight22")
 
-[node name="Trail Straight22" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=2128625517 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight22" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=2128625517 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.018958805, -0.99982023, -4.3703533e-08, -9.82672e-17, -4.371139e-08, 1, -0.99982023, -0.018958805, -8.287265e-10, 0.70161176, 0.004999999, -0.00084616244)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight21")
 next_trail = NodePath("../Trail Straight23")
 
-[node name="Trail Straight23" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1110535992 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight23" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1110535992 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.018958805, -0.99982023, -4.3703533e-08, -9.82672e-17, -4.371139e-08, 1, -0.99982023, -0.018958805, -8.287265e-10, 0.70161176, 0.004999999, -0.20084617)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight22")
 next_trail = NodePath("../Trail Straight24")
 
-[node name="Trail Straight24" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1614207308 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight24" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1614207308 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(-0.99982035, -0.018958764, -8.287211e-10, 2.4589171e-17, -4.3711392e-08, 1, -0.018958764, 0.99982035, 4.370354e-08, 0.30161175, 0.004999999, -0.8008462)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight23")
 next_trail = NodePath("../Trail Straight25")
 
-[node name="Trail Straight25" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1468761483 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight25" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1468761483 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(-0.99982035, -0.018958764, -8.287211e-10, 2.4589171e-17, -4.3711392e-08, 1, -0.018958764, 0.99982035, 4.370354e-08, 0.10161175, 0.004999999, -0.8008462)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight24")
 next_trail = NodePath("../Trail Turn Left11")
 
-[node name="Trail Turn Left11" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=2030085531 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left11" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=2030085531 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(4.253106e-07, 1, 4.3711374e-08, 3.5527137e-15, -4.37114e-08, 1, 1, -4.253106e-07, -6.000711e-15, -0.10101926, 0.005000014, -0.7950001)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Straight25")
 next_trail = NodePath("../Trail Straight26")
 
-[node name="Trail Turn Left22" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1583775064 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left22" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1583775064 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(4.253106e-07, 1, 4.3711374e-08, 3.5527137e-15, -4.37114e-08, 1, 1, -4.253106e-07, -6.000711e-15, -0.10101926, 0.005000014, -0.7950001)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Straight25")
 next_trail = NodePath("../Trail Straight26")
 
-[node name="Trail Straight26" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1439916015 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight26" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1439916015 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(-0.01895872, 0.9998203, 4.3703537e-08, -3.0912004e-17, -4.3711392e-08, 1, 0.9998203, 0.01895872, 8.2872276e-10, -0.102161705, 0.004999999, -0.60084623)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Left11")
 next_trail = NodePath("../Trail Turn Left12")
 
-[node name="Trail Turn Left12" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=2004695957 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left12" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=2004695957 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(1, -4.6902198e-07, -7.911396e-15, 3.5527137e-15, -4.37114e-08, 1, -4.6902198e-07, -1, -4.3711374e-08, -0.09913254, 0.005000014, -0.4038049)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Straight26")
 next_trail = NodePath("../Trail Straight27")
 
-[node name="Trail Straight27" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1828312951 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight27" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1828312951 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.99982023, 0.018958675, 8.28728e-10, -1.5376807e-16, -4.371139e-08, 1, 0.018958675, -0.99982023, -4.370353e-08, 0.0978383, 0.004999999, -0.40084624)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Left12")
 next_trail = NodePath("../Trail Straight28")
 
-[node name="Trail Straight28" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=2099508815 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight28" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=2099508815 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.99982023, 0.018958675, 8.28728e-10, -1.5376807e-16, -4.371139e-08, 1, 0.018958675, -0.99982023, -4.370353e-08, 0.2978383, 0.004999999, -0.40084624)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight27")
 next_trail = NodePath("../Trail Turn Left13")
 
-[node name="Trail Turn Left13" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1490423605 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left13" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1490423605 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(-1, 5.564448e-07, 1.1732766e-14, 3.5527137e-15, -4.37114e-08, 1, 5.564448e-07, 1, 4.3711374e-08, 0.5008675, 0.005000014, -1.103805)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Straight28")
 next_trail = NodePath("../Trail Straight29")
 
-[node name="Trail Straight29" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=855151087 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight29" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=855151087 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(-0.99998504, -0.005464863, -2.388948e-10, -1.4191451e-16, -4.3711392e-08, 1, -0.005464863, 0.99998504, 4.3710745e-08, 0.29851788, 0.004999999, -1.1032248)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Left13")
 next_trail = NodePath("../Trail Turn Left14")
 
-[node name="Trail Turn Left14" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1964895720 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left14" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1964895720 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(6.0015617e-07, 1, 4.3711374e-08, 3.5527137e-15, -4.37114e-08, 1, 1, -6.0015617e-07, -1.3643451e-14, 0.10149637, 0.005000014, -1.0981447)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Straight29")
 next_trail = NodePath("../Trail Turn Right13")
 
-[node name="Trail Turn Right13" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=2029487451 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right13" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=2029487451 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(0.99972695, -0.023367325, 2.0324238e-10, -1.489429e-09, -5.5024728e-08, 1, -0.023367325, -0.99972695, -5.5044488e-08, 0.100689664, 0.0050000027, -0.9019067)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Turn Left14")
 next_trail = NodePath("../Trail Straight30")
 
-[node name="Trail Straight30" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1045099431 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight30" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1045099431 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.99998516, 0.0054649515, 2.388986e-10, -1.1415934e-16, -4.3711392e-08, 1, 0.0054649515, -0.99998516, -4.371075e-08, -0.09944342, 0.004999999, -0.8971086)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Right13")
 next_trail = NodePath("../Trail Straight31")
 
-[node name="Trail Straight31" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1548866030 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight31" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1548866030 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.99998516, 0.0054649515, 2.388986e-10, -1.1415934e-16, -4.3711392e-08, 1, 0.0054649515, -0.99998516, -4.371075e-08, -0.29774448, 0.004999999, -0.89303124)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight30")
 next_trail = NodePath("../Trail Turn Left15")
 
-[node name="Trail Turn Left15" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1613454162 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left15" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1613454162 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(-6.8757896e-07, -1, -4.3711374e-08, 3.5527137e-15, -4.37114e-08, 1, -1, 6.8757896e-07, 1.746482e-14, -0.29850364, 0.005000014, -0.49814466)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Straight31")
 next_trail = NodePath("../Trail Straight32")
 
-[node name="Trail Straight32" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=789908549 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight32" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=789908549 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.025045756, -0.9996863, -4.3697682e-08, -1.6132976e-16, -4.371139e-08, 1, -0.9996863, -0.025045756, -1.09481e-09, -0.29774448, 0.004999999, -0.6930312)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Left15")
 next_trail = NodePath("../Trail Straight33")
 
-[node name="Trail Straight33" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=551587220 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight33" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=551587220 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.0054649073, -0.9999851, -4.3710745e-08, -1.1415934e-16, -4.3711392e-08, 1, -0.9999851, -0.0054649073, -2.3890376e-10, -0.29774448, 0.004999999, -0.89303124)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight32")
 next_trail = NodePath("../Trail Turn Left16")
 
-[node name="Trail Turn Left16" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1570180714 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left16" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1570180714 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(-1, 7.3129036e-07, 1.9375504e-14, 3.5527137e-15, -4.37114e-08, 1, 7.3129036e-07, 1, 4.3711374e-08, -0.3040509, 0.005000014, -1.0925974)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Straight33")
 next_trail = NodePath("../Trail Straight34")
 
-[node name="Trail Straight34" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1286851561 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight34" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1286851561 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(-0.99998504, -0.005464863, 4.347248e-08, 4.3471857e-08, 2.3822497e-10, 1, -0.005464863, 0.99998504, -6.430307e-13, -0.4977445, 0.004999999, -1.0930313)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Left16")
 next_trail = NodePath("../Trail Turn Left17")
 
-[node name="Trail Turn Left17" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1968699416 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left17" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1968699416 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(7.7500175e-07, 1, 4.3711374e-08, 3.5527137e-15, -4.37114e-08, 1, 1, -7.7500175e-07, -2.1286189e-14, -0.6985036, 0.005000014, -1.0870501)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Straight34")
 next_trail = NodePath("../Trail Turn Right14")
 
-[node name="Trail Turn Right14" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=619509801 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right14" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=619509801 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(-0.023367368, -0.99972695, -5.5044488e-08, -1.489429e-09, -5.5024728e-08, 1, -0.99972695, 0.023367368, -2.0324353e-10, -0.29931033, 0.0050000027, -0.4019067)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Turn Left17")
 next_trail = NodePath("../Trail Turn Left18")
 
-[node name="Trail Turn Left18" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=822475296 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left18" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=822475296 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(1, -8.1871315e-07, -2.3196873e-14, 3.5527137e-15, -4.37114e-08, 1, -8.1871315e-07, -1, -4.3711374e-08, -0.29473013, 0.005000014, -0.2021442)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Turn Right14")
 next_trail = NodePath("../Trail Straight35")
 
-[node name="Trail Straight35" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1849394464 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight35" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1849394464 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.99998516, 0.0054649515, -4.3472483e-08, 4.3471857e-08, 2.3822497e-10, 1, 0.0054649515, -0.99998516, 6.392204e-13, -0.09900242, 0.004999999, -0.20108178)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Left18")
 next_trail = NodePath("../Trail Straight36")
 
-[node name="Trail Straight36" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=266305779 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight36" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=266305779 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.99964935, 0.026480505, -4.3462897e-08, 4.3471857e-08, 2.38225e-10, 1, 0.026480505, -0.99964935, -9.130252e-10, 0.10099758, 0.004999999, -0.20108178)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight35")
 next_trail = NodePath("../Trail Straight37")
 
-[node name="Trail Straight37" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1841207393 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight37" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1841207393 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.99998516, 0.0054649515, -4.3472483e-08, 4.3471857e-08, 2.3822497e-10, 1, 0.0054649515, -0.99998516, 6.392204e-13, 0.30099759, 0.004999999, -0.20108178)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight36")
 next_trail = NodePath("../Trail Turn Right15")
 
-[node name="Trail Turn Right15" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1284595103 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right15" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1284595103 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(-0.023367368, -0.99972695, -5.5044488e-08, -1.489429e-09, -5.5024728e-08, 1, -0.99972695, 0.023367368, -2.0324353e-10, 0.5006897, 0.0050000027, -0.2019067)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Straight37")
 next_trail = NodePath("../Trail Straight38")
 
-[node name="Trail Straight38" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1482485250 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight38" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1482485250 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.011872053, -0.99992955, -2.7790947e-10, 4.3471854e-08, 2.3822494e-10, 1, -0.99992955, -0.011872053, 4.3471587e-08, 0.50507504, 0.004999999, -0.00074200146)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Right15")
 next_trail = NodePath("../Trail Straight39")
 
-[node name="Trail Straight39" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1668377918 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight39" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1668377918 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.011872053, -0.99992955, -2.7790947e-10, 4.3471854e-08, 2.3822494e-10, 1, -0.99992955, -0.011872053, 4.3471587e-08, 0.50507504, 0.004999999, 0.199258)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight38")
 next_trail = NodePath("../Trail Turn Left19")
 
-[node name="Trail Turn Left19" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=292973677 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left19" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=292973677 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(-8.6242454e-07, -1, -4.3711374e-08, 3.5527137e-15, -4.37114e-08, 1, -1, 8.6242454e-07, 2.5107557e-14, 1.1014965, 0.005000014, 0.898334)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Straight39")
 next_trail = NodePath("../Trail Straight40")
 
-[node name="Trail Straight40" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1299751231 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight40" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1299751231 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.011872053, -0.99992955, -2.7790947e-10, 4.3471854e-08, 2.3822494e-10, 1, -0.99992955, -0.011872053, 4.3471587e-08, 1.1050751, 0.004999999, 0.7030182)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Left19")
 next_trail = NodePath("../Trail Straight41")
 
-[node name="Trail Straight41" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=73088588 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight41" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=73088588 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.011872053, -0.99992955, -2.7790947e-10, 4.3471854e-08, 2.3822494e-10, 1, -0.99992955, -0.011872053, 4.3471587e-08, 1.1050751, 0.004999999, 0.5233107)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight40")
 next_trail = NodePath("../Trail Straight42")
 
-[node name="Trail Straight42" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1997441816 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight42" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1997441816 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.0044166357, -0.9999903, 4.620565e-11, 4.3471854e-08, 2.3822494e-10, 1, -0.9999903, -0.0044166357, 4.3472443e-08, 1.1050751, 0.004999999, 0.33786097)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight41")
 next_trail = NodePath("../Trail Straight43")
 
-[node name="Trail Straight43" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=541755512 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight43" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=541755512 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.0044166357, -0.9999903, 4.620565e-11, 4.3471854e-08, 2.3822494e-10, 1, -0.9999903, -0.0044166357, 4.3472443e-08, 1.1014941, 0.004999999, 0.15152253)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight42")
 next_trail = NodePath("../Trail Straight44")
 
-[node name="Trail Straight44" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1781905627 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight44" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1781905627 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.011008356, -0.9999393, -2.403603e-10, 4.3471854e-08, 2.3822494e-10, 1, -0.9999393, -0.011008356, 4.3471804e-08, 1.0985098, 0.004999999, -0.03223759)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight43")
 next_trail = NodePath("../Trail Straight45")
 
-[node name="Trail Straight45" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1476893376 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight45" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1476893376 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.011008356, -0.9999393, -2.403603e-10, 4.3471854e-08, 2.3822494e-10, 1, -0.9999393, -0.011008356, 4.3471804e-08, 1.0954884, 0.004999999, -0.21209352)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight44")
 next_trail = NodePath("../Trail Turn Left20")
 
-[node name="Trail Turn Left20" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=342954481 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left20" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=342954481 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(-1, 9.0613594e-07, 2.7018242e-14, 3.5527137e-15, -4.37114e-08, 1, 9.0613594e-07, 1, 4.3711374e-08, 1.0893166, 0.005000014, -0.40166602)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Straight45")
 next_trail = NodePath("../Trail Turn Right16")
 
-[node name="Trail Turn Right16" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=225233478 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right16" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=225233478 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(-0.99972695, 0.02336741, -2.0324468e-10, -1.489429e-09, -5.5024728e-08, 1, 0.02336741, 0.99972695, 5.5044488e-08, 0.7006897, 0.0050000027, -1.1019068)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Turn Left20")
 next_trail = NodePath("../Trail Straight46")
 
-[node name="Trail Straight46" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=492239365 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight46" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=492239365 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(-0.99993944, -0.011008313, 4.3471804e-08, 4.347185e-08, 2.382249e-10, 1, -0.011008313, 0.99993944, 2.4035487e-10, 0.90086, 0.004999999, -1.1064177)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Right16")
 next_trail = NodePath("../Trail Turn Right17")
 
-[node name="Trail Turn Right17" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=2034487044 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right17" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=2034487044 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(-0.023367368, -0.99972695, -5.5044488e-08, -1.489429e-09, -5.5024728e-08, 1, -0.99972695, 0.023367368, -2.0324709e-10, 1.1006896, 0.0050000027, -1.1049776)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Straight46")
 next_trail = NodePath("../Trail Straight47")
 
-[node name="Trail Straight47" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=744633431 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight47" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=744633431 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.034382153, -0.99940884, -1.2565845e-09, 4.3471854e-08, 2.3822494e-10, 1, -0.99940884, -0.034382153, 4.3454303e-08, 1.1052469, 0.004999999, -0.9574638)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Right17")
 next_trail = NodePath("../Trail Turn Right18")
 
-[node name="Trail Turn Right18" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=130077351 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right18" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=130077351 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(0.99972695, -0.023367325, 2.0324949e-10, -1.489429e-09, -5.5024728e-08, 1, -0.023367325, -0.99972695, -5.5044488e-08, 1.1006896, 0.0050000027, -0.79373467)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Straight47")
 next_trail = NodePath("../Trail Straight48")
 
-[node name="Trail Straight48" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=727961645 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight48" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=727961645 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.034382153, -0.99940884, -1.2565845e-09, 4.3471854e-08, 2.3822494e-10, 1, -0.99940884, -0.034382153, 4.3454303e-08, 0.9052469, 0.004999999, -0.19746378)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Right18")
 next_trail = NodePath("../Trail Turn Right19")
 
-[node name="Trail Turn Right19" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=724454607 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
+[node name="Trail Turn Right19" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=724454607 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("13_rhm12")]
 transform = Transform3D(0.99972695, -0.023367325, 2.0324949e-10, -1.489429e-09, -5.5024728e-08, 1, -0.023367325, -0.99972695, -5.5044488e-08, 0.90009284, 0.0050000027, 0.0014906228)
 surface_material_override/0 = SubResource("StandardMaterial3D_yhcyf")
 previous_trail = NodePath("../Trail Straight48")
 next_trail = NodePath("../Trail Straight49")
 
-[node name="Trail Straight49" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=2044595428 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight49" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=2044595428 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.99940884, 0.034382198, -4.3454303e-08, 4.3471854e-08, 2.3822505e-10, 1, 0.034382198, -0.99940884, -1.2565863e-09, 0.7052469, 0.004999999, 0.0025362223)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Turn Right19")
 next_trail = NodePath("../Trail Straight50")
 
-[node name="Trail Straight50" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=1937018389 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight50" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=1937018389 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.999886, 0.0151039865, -4.347045e-08, 4.3471854e-08, 2.3822505e-10, 1, 0.0151039865, -0.999886, -4.1841364e-10, 0.50524694, 0.004999999, 0.0025362223)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight49")
 next_trail = NodePath("../Trail Straight51")
 
-[node name="Trail Straight51" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=327127513 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
+[node name="Trail Straight51" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=327127513 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("11_jt48v")]
 transform = Transform3D(0.999886, 0.0151039865, -4.347045e-08, 4.3471854e-08, 2.3822505e-10, 1, 0.0151039865, -0.999886, -4.1841364e-10, 0.30524695, 0.004999999, 0.0025362223)
 surface_material_override/0 = SubResource("StandardMaterial3D_rhm12")
 previous_trail = NodePath("../Trail Straight50")
 next_trail = NodePath("../Trail Turn Left21")
 
-[node name="Trail Turn Left21" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=547551437 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
+[node name="Trail Turn Left21" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=547551437 node_paths=PackedStringArray("previous_trail", "next_trail") instance=ExtResource("12_f5j4c")]
 transform = Transform3D(-0.03416722, 0.9994162, 4.368585e-08, 3.5527137e-15, -4.37114e-08, 1, 0.9994162, 0.03416722, 1.4935088e-09, 0.10598695, 0.005000014, 0.0022822553)
 surface_material_override/0 = SubResource("StandardMaterial3D_f5j4c")
 previous_trail = NodePath("../Trail Straight51")
 next_trail = NodePath("../Trail End")
 
-[node name="Trail End" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Trail" unique_id=896612333 node_paths=PackedStringArray("board", "previous_trail") instance=ExtResource("10_3woqs")]
+[node name="Trail End" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Trail" unique_id=896612333 node_paths=PackedStringArray("board", "previous_trail") instance=ExtResource("10_3woqs")]
 transform = Transform3D(-1, 8.742277e-08, 3.8213714e-15, 0, -4.371139e-08, 1, 8.742277e-08, 1, 4.371139e-08, 0.10935117, 0.004999999, 0.19672468)
 surface_material_override/0 = SubResource("StandardMaterial3D_jt48v")
 script = ExtResource("19_0jnco")
 board = NodePath("../../../../../../..")
 previous_trail = NodePath("../Trail Turn Left21")
 
-[node name="MovableHole Path 1" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=620874864]
+[node name="MovableHole Path 1" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=620874864]
 
-[node name="Pt 1" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/MovableHole Path 1" unique_id=483944545]
+[node name="Pt 1" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/MovableHole Path 1" unique_id=483944545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0999999, 0, -0.19999999)
 
-[node name="Pt 2" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/MovableHole Path 1" unique_id=1423016540]
+[node name="Pt 2" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/MovableHole Path 1" unique_id=1423016540]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29999995, 0, -0.19999999)
 
-[node name="Pt 3" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/MovableHole Path 1" unique_id=1738542122]
+[node name="Pt 3" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/MovableHole Path 1" unique_id=1738542122]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29999995, 0, -1.1)
 
-[node name="Pt 4" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/MovableHole Path 1" unique_id=693600306]
+[node name="Pt 4" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/MovableHole Path 1" unique_id=693600306]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0999999, 0, -1.1)
 
-[node name="MovableHole Path 2" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=408877612]
+[node name="MovableHole Path 2" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=408877612]
 
-[node name="Pt 1" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/MovableHole Path 2" unique_id=1694965041]
+[node name="Pt 1" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/MovableHole Path 2" unique_id=1694965041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0999999, 0, 1.0999999)
 
-[node name="Pt 2" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/MovableHole Path 2" unique_id=375644676]
+[node name="Pt 2" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/MovableHole Path 2" unique_id=375644676]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29999995, 0, 1.0999999)
 
-[node name="Pt 3" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/MovableHole Path 2" unique_id=1745025489]
+[node name="Pt 3" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/MovableHole Path 2" unique_id=1745025489]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29999995, 0, 0.19999993)
 
-[node name="Pt 4" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/MovableHole Path 2" unique_id=1798721054]
+[node name="Pt 4" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/MovableHole Path 2" unique_id=1798721054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0999999, 0, 0.19999993)
 
-[node name="MovableHole Path 3" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=819879510]
+[node name="MovableHole Path 3" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=819879510]
 
-[node name="Pt 1" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/MovableHole Path 3" unique_id=1446891203]
+[node name="Pt 1" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/MovableHole Path 3" unique_id=1446891203]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30000007, 0, 1.0999999)
 
-[node name="Pt 2" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/MovableHole Path 3" unique_id=409102812]
+[node name="Pt 2" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/MovableHole Path 3" unique_id=409102812]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, 1.0999999)
 
-[node name="Pt 3" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/MovableHole Path 3" unique_id=1833648847]
+[node name="Pt 3" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/MovableHole Path 3" unique_id=1833648847]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, 0.19999993)
 
-[node name="Pt 4" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/MovableHole Path 3" unique_id=252092775]
+[node name="Pt 4" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/MovableHole Path 3" unique_id=252092775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30000007, 0, 0.19999993)
 
-[node name="MovableHole Path 4" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface" unique_id=274891585]
+[node name="MovableHole Path 4" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=274891585]
 
-[node name="Pt 1" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/MovableHole Path 4" unique_id=2019082604]
+[node name="Pt 1" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/MovableHole Path 4" unique_id=2019082604]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -0.20000005)
 
-[node name="Pt 2" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/MovableHole Path 4" unique_id=1132879027]
+[node name="Pt 2" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/MovableHole Path 4" unique_id=1132879027]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -1.1000001)
 
-[node name="Pt 3" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/MovableHole Path 4" unique_id=315278455]
+[node name="Pt 3" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/MovableHole Path 4" unique_id=315278455]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30000007, 0, -1.1)
 
-[node name="Pt 4" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/MovableHole Path 4" unique_id=1276890594]
+[node name="Pt 4" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/MovableHole Path 4" unique_id=1276890594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30000007, 0, -0.20000005)
 
-[node name="Outer Frame Body" type="StaticBody3D" parent="game_box/Box/Outer Frame" parent_id_path=PackedInt32Array(600929688, 845001151) index="1" unique_id=1738686774]
+[node name="Outer Frame Body" type="StaticBody3D" parent="GameBox/OuterBox/OuterFrame" unique_id=1738686774]
 
-[node name="OuterFrame West" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Outer Frame Body" unique_id=2104036508]
+[node name="OuterFrame West" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/Outer Frame Body" unique_id=2104036508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.327, 0.075, 0)
 shape = SubResource("BoxShape3D_ahwro")
 
-[node name="OuterFrame East" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Outer Frame Body" unique_id=45917036]
+[node name="OuterFrame East" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/Outer Frame Body" unique_id=45917036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.327, 0.075, 0)
 shape = SubResource("BoxShape3D_ahwro")
 
-[node name="OuterFrame North" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Outer Frame Body" unique_id=2142353841]
+[node name="OuterFrame North" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/Outer Frame Body" unique_id=2142353841]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.075, -1.327)
 shape = SubResource("BoxShape3D_ahwro")
 
-[node name="OuterFrame South" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Outer Frame Body" unique_id=616887723]
+[node name="OuterFrame South" type="CollisionShape3D" parent="GameBox/OuterBox/OuterFrame/Outer Frame Body" unique_id=616887723]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.075, 1.327)
 shape = SubResource("BoxShape3D_ahwro")
 
-[node name="Box Body" type="StaticBody3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="3" unique_id=1400670398]
+[node name="WheelFront" type="MeshInstance3D" parent="GameBox/OuterBox" unique_id=960563746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 1.585)
+material_override = ExtResource("23_78n41")
+mesh = ExtResource("27_vlqwo")
 
-[node name="Box West" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1764025402]
+[node name="WheelSide" type="MeshInstance3D" parent="GameBox/OuterBox" unique_id=1646847270]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.585, -0.3, 0)
+material_override = ExtResource("23_78n41")
+mesh = ExtResource("27_vlqwo")
+
+[node name="Box Body" type="StaticBody3D" parent="GameBox/OuterBox" unique_id=1400670398]
+
+[node name="Box West" type="CollisionShape3D" parent="GameBox/OuterBox/Box Body" unique_id=1764025402]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4234122, -0.41333008, 0)
 shape = SubResource("BoxShape3D_80jft")
 
-[node name="Box East" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1648126216]
+[node name="Box East" type="CollisionShape3D" parent="GameBox/OuterBox/Box Body" unique_id=1648126216]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.423, -0.413, 0)
 shape = SubResource("BoxShape3D_80jft")
 
-[node name="Box North" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1077187132]
+[node name="Box North" type="CollisionShape3D" parent="GameBox/OuterBox/Box Body" unique_id=1077187132]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.413, -1.423)
 shape = SubResource("BoxShape3D_80jft")
 
-[node name="Box South Top" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1348647640]
+[node name="Box South Top" type="CollisionShape3D" parent="GameBox/OuterBox/Box Body" unique_id=1348647640]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.26312205, 1.423)
 shape = SubResource("BoxShape3D_8152e")
 
-[node name="Box South Left" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=319456608]
+[node name="Box South Left" type="CollisionShape3D" parent="GameBox/OuterBox/Box Body" unique_id=319456608]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.12945437, -0.41206002, 1.423)
 shape = SubResource("BoxShape3D_65lym")
 
-[node name="Box Floor 1" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1449189510]
+[node name="Box Floor 1" type="CollisionShape3D" parent="GameBox/OuterBox/Box Body" unique_id=1449189510]
 transform = Transform3D(0.9984225, 0.05614714, 0, -0.05614714, 0.9984225, 0, 0, 0, 1, 0, -0.8473499, 0)
 shape = SubResource("BoxShape3D_nnr8u")
 debug_color = Color(0.654902, 0.08235294, 0.6117647, 0.79607844)
 
-[node name="Box Floor 2" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=717687421]
+[node name="Box Floor 2" type="CollisionShape3D" parent="GameBox/OuterBox/Box Body" unique_id=717687421]
 transform = Transform3D(-4.3642434e-08, -2.4542695e-09, -1, -0.05614714, 0.9984225, 0, 0.9984225, 0.05614714, -4.371139e-08, 0, -0.8473499, 0)
 shape = SubResource("BoxShape3D_nnr8u")
 debug_color = Color(0.654902, 0.08235294, 0.6117647, 0.79607844)
 
-[node name="Hole V-Shape 1" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1299427008]
+[node name="Hole V-Shape 1" type="CollisionShape3D" parent="GameBox/OuterBox/Box Body" unique_id=1299427008]
 transform = Transform3D(0.8690901, 0.47932124, -0.12220304, -0.48294082, 0.87565297, 0, 0.10700745, 0.059016835, 0.99250513, 1.4142665, -0.83337, 1.2787757)
 shape = SubResource("BoxShape3D_n6i4c")
 
-[node name="Hole V-Shape 2" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=586460285]
+[node name="Hole V-Shape 2" type="CollisionShape3D" parent="GameBox/OuterBox/Box Body" unique_id=586460285]
 transform = Transform3D(0.87546456, -0.4832823, 0, 0.48328236, 0.87546444, 0, 0, 0, 1, 1.1943477, -0.83337, 1.4263865)
 shape = SubResource("BoxShape3D_yfjvu")
 
-[node name="Tray 1" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=416750115]
+[node name="Tray 1" type="CollisionShape3D" parent="GameBox/OuterBox/Box Body" unique_id=416750115]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 1.1943477, -0.9451391, 1.5641345)
 shape = SubResource("BoxShape3D_ldl4t")
 
-[node name="Tray 2" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1646479796]
+[node name="Tray 2" type="CollisionShape3D" parent="GameBox/OuterBox/Box Body" unique_id=1646479796]
 transform = Transform3D(1, 0, 0, 0, 0.80734974, 0.59007305, 0, -0.590073, 0.80734986, 1.1943477, -0.9138976, 1.6168787)
 shape = SubResource("BoxShape3D_cgb6x")
 
-[node name="Tray 3" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=1903879102]
+[node name="Tray 3" type="CollisionShape3D" parent="GameBox/OuterBox/Box Body" unique_id=1903879102]
 transform = Transform3D(1, 0, 0, 0, 0.76772505, -0.64077926, 0, 0.64077926, 0.7677251, 1.1943477, -0.9203882, 1.4951502)
 shape = SubResource("BoxShape3D_u5d18")
 
-[node name="Tray 4" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=654070205]
+[node name="Tray 4" type="CollisionShape3D" parent="GameBox/OuterBox/Box Body" unique_id=654070205]
 transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, 1, 0, -0.9999999, -4.371139e-08, 1.1943477, -0.9140873, 1.6611104)
 shape = SubResource("BoxShape3D_7e881")
 
-[node name="Tray 5" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=640812756]
+[node name="Tray 5" type="CollisionShape3D" parent="GameBox/OuterBox/Box Body" unique_id=640812756]
 transform = Transform3D(-4.371139e-08, 0.9999999, 4.371139e-08, 0, -4.3711385e-08, 1, 1, 4.3711385e-08, 1.9106855e-15, 1.4040488, -0.9140873, 1.5638093)
 shape = SubResource("BoxShape3D_qi8x7")
 
-[node name="Tray 6" type="CollisionShape3D" parent="game_box/Box/Box Body" unique_id=939908516]
+[node name="Tray 6" type="CollisionShape3D" parent="GameBox/OuterBox/Box Body" unique_id=939908516]
 transform = Transform3D(-4.371139e-08, 0.9999999, 4.371139e-08, 0, -4.3711385e-08, 1, 1, 4.3711385e-08, 1.9106855e-15, 0.97595847, -0.9140873, 1.5638093)
 shape = SubResource("BoxShape3D_qi8x7")
 
-[node name="Bottom Box Conveyor" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="4" unique_id=1272001110]
+[node name="Bottom Box Conveyor" type="Area3D" parent="GameBox/OuterBox" unique_id=1272001110]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2878006, -0.80228496, 1.181224)
 collision_layer = 0
 collision_mask = 16
@@ -1344,11 +1373,11 @@ monitorable = false
 script = ExtResource("10_q63b1")
 _force = 100.0
 
-[node name="Bottom Box Conveyor Col" type="CollisionShape3D" parent="game_box/Box/Bottom Box Conveyor" unique_id=1078384311]
+[node name="Bottom Box Conveyor Col" type="CollisionShape3D" parent="GameBox/OuterBox/Bottom Box Conveyor" unique_id=1078384311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.034936547)
 shape = SubResource("BoxShape3D_7itv5")
 
-[node name="Stuck Detector" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="5" unique_id=96902442 node_paths=PackedStringArray("board", "tray", "insta_teleport")]
+[node name="Stuck Detector" type="Area3D" parent="GameBox/OuterBox" unique_id=96902442 node_paths=PackedStringArray("board", "tray", "insta_teleport")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5595284, 0)
 collision_layer = 0
 collision_mask = 16
@@ -1359,23 +1388,23 @@ stuck_time = 8000
 tray = NodePath("../Pickup Tray Area")
 insta_teleport = NodePath("../Pickup Tray Area/Pickup Tray Area Collider")
 
-[node name="Stuck Detector Collider" type="CollisionShape3D" parent="game_box/Box/Stuck Detector" unique_id=1458140612]
+[node name="Stuck Detector Collider" type="CollisionShape3D" parent="GameBox/OuterBox/Stuck Detector" unique_id=1458140612]
 transform = Transform3D(0.9975811, 0.06951251, 0, -0.06939101, 0.99583745, -0.05909978, -0.0041081747, 0.05895683, 0.9982521, 0, -0.27984697, 0)
 shape = SubResource("BoxShape3D_a0k4t")
 
-[node name="Pickup Tray Area" type="Area3D" parent="game_box/Box" parent_id_path=PackedInt32Array(600929688, 244979785) index="6" unique_id=676301357 node_paths=PackedStringArray("board", "resque_position")]
+[node name="Pickup Tray Area" type="Area3D" parent="GameBox/OuterBox" unique_id=676301357 node_paths=PackedStringArray("board", "resque_position")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1901104, -0.79340684, 1.5749717)
 collision_mask = 16
 monitorable = false
 script = ExtResource("12_blbpg")
-board = NodePath("../Outer Frame/Inner Frame/Board Surface")
+board = NodePath("../OuterFrame/InnerFrame/Board Surface")
 resque_position = NodePath("../../Resque Position")
 
-[node name="Pickup Tray Area Collider" type="CollisionShape3D" parent="game_box/Box/Pickup Tray Area" unique_id=2088496141]
+[node name="Pickup Tray Area Collider" type="CollisionShape3D" parent="GameBox/OuterBox/Pickup Tray Area" unique_id=2088496141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0010803938, -0.010514021, 0.043005466)
 shape = SubResource("BoxShape3D_64u1a")
 
-[node name="Resque Position" type="Node3D" parent="game_box" unique_id=1336007275]
+[node name="Resque Position" type="Node3D" parent="GameBox" unique_id=1336007275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2226734, -0.83485186, 1.5749686)
 
 [node name="Respawn Area" type="Area3D" parent="." unique_id=302961942 node_paths=PackedStringArray("tray")]
@@ -1384,9 +1413,7 @@ collision_mask = 16
 input_ray_pickable = false
 monitorable = false
 script = ExtResource("13_6ne6l")
-tray = NodePath("../game_box/Box/Pickup Tray Area")
+tray = NodePath("../GameBox/OuterBox/Pickup Tray Area")
 
 [node name="Respawn Area Col" type="CollisionShape3D" parent="Respawn Area" unique_id=1437857670]
 shape = SubResource("BoxShape3D_yh5nt")
-
-[editable path="game_box"]
