@@ -604,6 +604,7 @@ area = NodePath("Smokestack Area")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01999998, 0.19999999, -0.39999986)
 
 [node name="Smokestack Area Col" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props/Smokestack3/Smokestack Area" unique_id=677365578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1668458, 0, 0.022918418)
 shape = SubResource("SphereShape3D_512vk")
 
 [node name="Pipes 1" type="Node3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Props" unique_id=952620907]
