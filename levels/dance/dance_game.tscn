@@ -361,15 +361,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.009099506, 0.19911323)
 mesh = SubResource("BoxMesh_0jnco")
 
 [node name="MeshInstance3D26" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=1012393644]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19974568, 0.009099506, -0.553885)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19974568, 0.009099506, -0.57642967)
 mesh = SubResource("BoxMesh_0jnco")
 
 [node name="MeshInstance3D28" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=2041366052]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19974568, 0.009099506, -0.7538587)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19974568, 0.009099506, -0.77640337)
 mesh = SubResource("BoxMesh_0jnco")
 
 [node name="MeshInstance3D27" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=348635851]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19974568, 0.009099506, -0.3547717)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19974568, 0.009099506, -0.3773164)
 mesh = SubResource("BoxMesh_0jnco")
 
 [node name="MeshInstance3D29" type="MeshInstance3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls" unique_id=1541614231]
@@ -499,17 +499,17 @@ shape = SubResource("ConvexPolygonShape3D_emkqy")
 debug_color = Color(1, 0, 0, 1)
 
 [node name="CollisionShape3D14" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1382939632]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19974568, 0.009099506, -0.553885)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19974568, 0.009099506, -0.57642967)
 shape = SubResource("ConvexPolygonShape3D_pg1tu")
 debug_color = Color(1, 0, 0, 1)
 
 [node name="CollisionShape3D15" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=1919393479]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19974568, 0.009099506, -0.7538587)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19974568, 0.009099506, -0.77640337)
 shape = SubResource("ConvexPolygonShape3D_g04bu")
 debug_color = Color(1, 0, 0, 1)
 
 [node name="CollisionShape3D16" type="CollisionShape3D" parent="game_box/Box/Outer Frame/Inner Frame/Board Surface/Decorations/Walls/StaticBody3D" unique_id=395938895]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19974568, 0.009099506, -0.3547717)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19974568, 0.009099506, -0.3773164)
 shape = SubResource("ConvexPolygonShape3D_ebiqm")
 debug_color = Color(1, 0, 0, 1)
 
