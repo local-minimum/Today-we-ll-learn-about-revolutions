@@ -20,7 +20,7 @@
 - [x] Make nice
 - [x] Level selection
 - [x] Current layout don't work in fullscreen
-- [ ] Game mode??
+- [ ] Game mode (with/without checkpoins)
 
 # France
 - [x] Guilliotine actions
@@ -49,4 +49,4 @@
 - [x] Replace basic fences with something
 
 # Thank you for playing
-- [ ] Quiz image!
+- [x] Quiz image!

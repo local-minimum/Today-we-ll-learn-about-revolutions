@@ -1,20 +1,25 @@
 [gd_scene format=3 uid="uid://c7s5bh64gwfuy"]
 
+[ext_resource type="Script" uid="uid://cl2fdgxpuk45r" path="res://levels/final_screen/final_screen.gd" id="1_7cfdo"]
 [ext_resource type="PackedScene" uid="uid://crbchah6mqq80" path="res://levels/common/intertitle.tscn" id="1_tkvxf"]
 [ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="2_0luby"]
 [ext_resource type="Texture2D" uid="uid://coscoxmtwqqaw" path="res://levels/final_screen/quiz.png" id="3_0luby"]
+[ext_resource type="Texture2D" uid="uid://crpyvcvhvsajc" path="res://levels/title/title_button_texture.png" id="4_aobw8"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_aobw8"]
 font = ExtResource("2_0luby")
 font_size = 200
 
-[node name="Control" type="Control" unique_id=715621833]
+[node name="Final screen" type="Control" unique_id=715621833 node_paths=PackedStringArray("_btn")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_7cfdo")
+_btn = NodePath("Content/Menu Button")
+menu_scene = "uid://b6bqqcdsoy65c"
 
 [node name="Background" parent="." unique_id=1339853255 instance=ExtResource("1_tkvxf")]
 layout_mode = 1
@@ -53,3 +58,29 @@ offset_transform_position = Vector2(20, 0)
 offset_transform_rotation = 0.08726646
 texture = ExtResource("3_0luby")
 stretch_mode = 2
+
+[node name="Menu Button" type="TextureButton" parent="Content" unique_id=800254805]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 70)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_aobw8")
+
+[node name="Label" type="Label" parent="Content/Menu Button" unique_id=2124105551]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Main Menu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="button_down" from="Content/Menu Button" to="." method="_on_menu_button_button_down" flags=18]
+[connection signal="mouse_entered" from="Content/Menu Button" to="." method="_on_menu_button_mouse_entered" flags=18]
+[connection signal="mouse_exited" from="Content/Menu Button" to="." method="_on_menu_button_mouse_exited" flags=18]
+[connection signal="pressed" from="Content/Menu Button" to="." method="_on_menu_button_pressed"]
