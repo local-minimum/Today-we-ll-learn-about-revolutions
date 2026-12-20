@@ -9,6 +9,9 @@
 [ext_resource type="Material" uid="uid://bmrf8vl17glb" path="res://levels/dance/props/dancegame/dancepink_mat.tres" id="5_q02j3"]
 [ext_resource type="Script" uid="uid://cjyirhnarwsbp" path="res://levels/conveyor_zone.gd" id="9_dhgla"]
 [ext_resource type="Material" uid="uid://dj1a8po1p5t8j" path="res://levels/dance/props/dancegame/danceblue_mat.tres" id="9_u88pk"]
+[ext_resource type="Shader" uid="uid://b5lc8p811j2fo" path="res://levels/industrial/props/smokestack/smoke_shader.tres" id="10_xwkul"]
+[ext_resource type="Texture2D" uid="uid://b7rcywdsww64a" path="res://levels/industrial/props/smokestack/dissolve_noise.png" id="11_u88pk"]
+[ext_resource type="ArrayMesh" uid="uid://f7l4wv6lw6g2" path="res://levels/dance/props/dancegame/arrow_particle.obj" id="12_xwkul"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_2g6mb"]
 _surfaces = [{
@@ -107,12 +110,46 @@ size = Vector3(0.6, 0.3, 0.6)
 [sub_resource type="SphereShape3D" id="SphereShape3D_dhgla"]
 radius = 0.044209674
 
-[node name="DanceDanceMachine" type="Node3D" unique_id=595910747 node_paths=PackedStringArray("light_up_tiles", "force_zone", "checkpoint_spawn", "area")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_46a7x"]
+render_priority = 0
+shader = ExtResource("10_xwkul")
+shader_parameter/dissolve_texture = ExtResource("11_u88pk")
+
+[sub_resource type="Curve" id="Curve_542im"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.63740945, 0.43425727), 1.3344699, 1.3344699, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_knqmf"]
+texture_mode = 1
+curve = SubResource("Curve_542im")
+
+[sub_resource type="Gradient" id="Gradient_swca8"]
+offsets = PackedFloat32Array(0, 0.66091955, 1)
+colors = PackedColorArray(0, 0.5052401, 1.2223895, 1, 0.9202356, 0.00040198804, 0.8611197, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lesw7"]
+gradient = SubResource("Gradient_swca8")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g1cik"]
+particle_flag_rotate_y = true
+angle_min = -179.99998
+angle_max = 180.00002
+initial_velocity_min = 0.049999997
+initial_velocity_max = 0.099999994
+gravity = Vector3(0, 0.3, 0)
+scale_min = 0.79999995
+scale_max = 1.1999999
+color_ramp = SubResource("GradientTexture1D_lesw7")
+alpha_curve = SubResource("CurveTexture_knqmf")
+
+[node name="DanceDanceMachine" type="Node3D" unique_id=595910747 node_paths=PackedStringArray("light_up_tiles", "force_zone", "particles", "checkpoint_spawn", "area")]
 script = ExtResource("1_q02j3")
 pink_material = ExtResource("5_q02j3")
 blue_material = ExtResource("9_u88pk")
 light_up_tiles = [NodePath("LightTiles/TileN"), NodePath("LightTiles/TileS"), NodePath("LightTiles/TileE"), NodePath("LightTiles/TileW")]
 force_zone = NodePath("Force Zone")
+particles = NodePath("ArrowParticles")
 checkpoint_spawn = NodePath("BallSpawn")
 area = NodePath("Checkpoint Area")
 
@@ -207,3 +244,12 @@ monitorable = false
 
 [node name="Checkpoint Area Col" type="CollisionShape3D" parent="Checkpoint Area" unique_id=198343545]
 shape = SubResource("SphereShape3D_dhgla")
+
+[node name="ArrowParticles" type="GPUParticles3D" parent="." unique_id=1343943295]
+transform = Transform3D(1.0000005, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000005, -0.01170684, 0.25090665, 0.9417325)
+material_override = SubResource("ShaderMaterial_46a7x")
+emitting = false
+amount = 5
+lifetime = 4.0
+process_material = SubResource("ParticleProcessMaterial_g1cik")
+draw_pass_1 = ExtResource("12_xwkul")
