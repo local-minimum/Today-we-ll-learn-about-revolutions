@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bdmva30fmktqk" path="res://levels/dance/dance_game.tscn" id="1_y86gt"]
 [ext_resource type="Script" uid="uid://yiputluxcpbq" path="res://levels/player_ball.gd" id="2_3y7n0"]
 [ext_resource type="PackedScene" uid="uid://b5sefsldqm64w" path="res://levels/primitives/movable_camera.tscn" id="3_virhf"]
+[ext_resource type="Material" uid="uid://bvsbtj8dfl0df" path="res://levels/dance/emissive_mat.tres" id="4_nfipc"]
 [ext_resource type="PackedScene" uid="uid://crbchah6mqq80" path="res://levels/common/intertitle.tscn" id="5_fal23"]
 [ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="6_x6ldx"]
 
@@ -15,10 +16,19 @@ ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 sky_material = SubResource("ProceduralSkyMaterial_ibyl7")
 
 [sub_resource type="Environment" id="Environment_d3gdv"]
-background_mode = 2
+background_mode = 1
+background_color = Color(0.6245159, 0.2546047, 0.5809849, 1)
+background_energy_multiplier = 0.1
 sky = SubResource("Sky_ufef1")
 ambient_light_sky_contribution = 0.3
-ambient_light_energy = 0.05
+tonemap_mode = 4
+tonemap_agx_white = 16.5
+tonemap_agx_contrast = 1.5
+glow_enabled = true
+glow_intensity = 3.0
+glow_bloom = 0.1
+adjustment_enabled = true
+adjustment_saturation = 1.4
 
 [sub_resource type="SphereMesh" id="SphereMesh_6sncr"]
 radius = 0.08
@@ -74,6 +84,7 @@ script = ExtResource("2_3y7n0")
 
 [node name="Player Ball Mesh" type="MeshInstance3D" parent="Player Ball" unique_id=233279770]
 layers = 3
+material_override = ExtResource("4_nfipc")
 mesh = SubResource("SphereMesh_6sncr")
 
 [node name="Player Ball Collision" type="CollisionShape3D" parent="Player Ball" unique_id=833630532]
