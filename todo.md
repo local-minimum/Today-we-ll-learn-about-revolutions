@@ -9,6 +9,7 @@
 - [ ] Investigate triggering end too early
 - [x] Lock ball when level completed
 - [x] Conveyor in box need to force longer
+- [ ] Skip to next level button
 
 # Settings
 - [x] Tilt speed
@@ -44,4 +45,7 @@
 
 # DDR
 - [x] Force zone on machine
-- [ ] Replace basic fences with something
+- [x] Replace basic fences with something
+
+# Thank you for playing
+- [ ] Quiz image!
