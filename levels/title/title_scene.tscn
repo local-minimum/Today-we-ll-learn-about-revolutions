@@ -94,6 +94,7 @@ levels = Array[String](["uid://mhcx5215l3cd", "uid://bh4rfvcpakn7r", "uid://bdma
 unknown_buttons = [NodePath("MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton"), NodePath("MarginContainer/Level Selection/HBoxContainer/IndustrialTextureButton"), NodePath("MarginContainer/Level Selection/HBoxContainer/69TextureButton"), NodePath("MarginContainer/Level Selection/HBoxContainer/DDRTextureButton")]
 known_buttons = [NodePath("MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton2"), NodePath("MarginContainer/Level Selection/HBoxContainer/IndustrialTextureButton2"), NodePath("MarginContainer/Level Selection/HBoxContainer/69TextureButton2"), NodePath("MarginContainer/Level Selection/HBoxContainer/DDRTextureButton2")]
 use_checkpoints = NodePath("MarginContainer/Level Selection/MarginContainer/Lvl Checkpoints")
+music = "uid://crg1q3bpytuh"
 guillotine = NodePath("3D/Guilliotine")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=55900567]

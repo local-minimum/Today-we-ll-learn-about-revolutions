@@ -6,10 +6,12 @@ class_name TitleScene
 @export var unknown_buttons: Array[TextureButton]
 @export var known_buttons: Array[TextureButton]
 @export var use_checkpoints: CheckButton
-
+@export_file("*.mp3") var music: String
 @export var guillotine: Guilliotine
 
 func _ready() -> void:
+    AudioHub.play_music(music)
+
     use_checkpoints.button_pressed = PauseMenu.use_checkpoints
     use_checkpoints.toggled.connect(_on_toggle_checkpoints)
 

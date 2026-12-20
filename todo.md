@@ -20,7 +20,7 @@
 - [x] Make nice
 - [x] Level selection
 - [x] Current layout don't work in fullscreen
-- [ ] Game mode (with/without checkpoins)
+- [x] Game mode (with/without checkpoins)
 
 # France
 - [x] Guilliotine actions
