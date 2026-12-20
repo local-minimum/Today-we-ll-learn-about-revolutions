@@ -66,6 +66,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 8
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 70)
+offset_transform_visual_only = false
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("4_aobw8")
 
