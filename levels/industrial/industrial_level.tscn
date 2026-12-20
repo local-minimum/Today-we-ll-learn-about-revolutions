@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cail7kj8ylbeb" path="res://levels/industrial/props/common/metal_BaseColor.png" id="4_n5hyb"]
 [ext_resource type="Texture2D" uid="uid://dwnqwsty8jhfs" path="res://levels/industrial/props/common/metal_Normal.png" id="5_qthk2"]
 [ext_resource type="Texture2D" uid="uid://dkpx1sltrdccq" path="res://levels/industrial/props/common/metal_OcclusionRoughnessMetallic.png" id="6_ee785"]
+[ext_resource type="ArrayMesh" uid="uid://cmtj17x0m6pmf" path="res://levels/primitives/ball.obj" id="7_kponw"]
 [ext_resource type="PackedScene" uid="uid://crbchah6mqq80" path="res://levels/common/intertitle.tscn" id="8_qthk2"]
 [ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="9_ee785"]
 [ext_resource type="PackedScene" uid="uid://bbvvb1prc3s4" path="res://levels/primitives/skip_icon.tscn" id="10_ee785"]
@@ -48,12 +49,6 @@ shader_parameter/texture_albedo = ExtResource("4_n5hyb")
 shader_parameter/texture_normal = ExtResource("5_qthk2")
 shader_parameter/texture_orm = ExtResource("6_ee785")
 shader_parameter/normal_scale = 3.0000009024999983
-
-[sub_resource type="SphereMesh" id="SphereMesh_6sncr"]
-radius = 0.08
-height = 0.16
-radial_segments = 32
-rings = 16
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ufef1"]
 radius = 0.08
@@ -112,7 +107,7 @@ script = ExtResource("2_ysag4")
 [node name="Player Ball Mesh" type="MeshInstance3D" parent="Player Ball" unique_id=233279770]
 layers = 512
 material_override = SubResource("ShaderMaterial_n7ngh")
-mesh = SubResource("SphereMesh_6sncr")
+mesh = ExtResource("7_kponw")
 
 [node name="Player Ball Collision" type="CollisionShape3D" parent="Player Ball" unique_id=833630532]
 shape = SubResource("SphereShape3D_ufef1")

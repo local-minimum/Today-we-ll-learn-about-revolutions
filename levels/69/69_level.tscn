@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://yiputluxcpbq" path="res://levels/player_ball.gd" id="2_w7iu1"]
 [ext_resource type="PackedScene" uid="uid://b5sefsldqm64w" path="res://levels/primitives/movable_camera.tscn" id="3_ces08"]
 [ext_resource type="Material" uid="uid://dyhjb8775hjdb" path="res://levels/69/props/earth_moon/moon_mat.tres" id="3_x2m5q"]
+[ext_resource type="ArrayMesh" uid="uid://cmtj17x0m6pmf" path="res://levels/primitives/ball.obj" id="5_0i07v"]
 [ext_resource type="PackedScene" uid="uid://crbchah6mqq80" path="res://levels/common/intertitle.tscn" id="6_mwnss"]
 [ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="7_27fjn"]
 [ext_resource type="PackedScene" uid="uid://bbvvb1prc3s4" path="res://levels/primitives/skip_icon.tscn" id="8_27fjn"]
@@ -19,12 +20,6 @@ sky_material = SubResource("ProceduralSkyMaterial_ibyl7")
 [sub_resource type="Environment" id="Environment_d3gdv"]
 background_mode = 2
 sky = SubResource("Sky_ufef1")
-
-[sub_resource type="SphereMesh" id="SphereMesh_6sncr"]
-radius = 0.08
-height = 0.16
-radial_segments = 32
-rings = 16
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ufef1"]
 radius = 0.08
@@ -74,7 +69,7 @@ script = ExtResource("2_w7iu1")
 [node name="Player Ball Mesh" type="MeshInstance3D" parent="Player Ball" unique_id=233279770]
 layers = 3
 material_override = ExtResource("3_x2m5q")
-mesh = SubResource("SphereMesh_6sncr")
+mesh = ExtResource("5_0i07v")
 
 [node name="Player Ball Collision" type="CollisionShape3D" parent="Player Ball" unique_id=833630532]
 shape = SubResource("SphereShape3D_ufef1")

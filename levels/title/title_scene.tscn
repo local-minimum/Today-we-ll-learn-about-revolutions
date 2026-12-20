@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://ct125svng06lh" path="res://levels/title/star.svg" id="13_cbiwj"]
 [ext_resource type="Material" uid="uid://dxhpu6j0vkdti" path="res://levels/french/props/cheese/cheese_mat.tres" id="14_8u656"]
 [ext_resource type="Texture2D" uid="uid://udq6tpjh04g7" path="res://levels/title/oval.svg" id="14_ahjwm"]
+[ext_resource type="ArrayMesh" uid="uid://cmtj17x0m6pmf" path="res://levels/primitives/ball.obj" id="15_8u656"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_nqtjr"]
 font = ExtResource("2_qc87r")
@@ -74,12 +75,6 @@ alpha_curve = SubResource("CurveTexture_knqmf")
 [sub_resource type="Environment" id="Environment_f3mwu"]
 background_mode = 1
 background_color = Color(0.32365823, 0.18326947, 0.09294509, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_tkn14"]
-radius = 0.08
-height = 0.16
-radial_segments = 32
-rings = 16
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_sed06"]
 radius = 0.08
@@ -396,7 +391,7 @@ script = ExtResource("12_8u656")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0025801063, 0, 0.012365282)
 layers = 3
 material_override = ExtResource("14_8u656")
-mesh = SubResource("SphereMesh_tkn14")
+mesh = ExtResource("15_8u656")
 
 [node name="Player Ball Collision" type="CollisionShape3D" parent="Player Ball" unique_id=2112082360]
 shape = SubResource("SphereShape3D_sed06")
