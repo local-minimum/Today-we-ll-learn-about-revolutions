@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://crbchah6mqq80" path="res://levels/common/intertitle.tscn" id="6_mwnss"]
 [ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="7_27fjn"]
 [ext_resource type="PackedScene" uid="uid://bbvvb1prc3s4" path="res://levels/primitives/skip_icon.tscn" id="8_27fjn"]
+[ext_resource type="PackedScene" uid="uid://cjxkk6a7qchov" path="res://levels/common/subtitles/subtitles_ui.tscn" id="10_f0qsl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ibyl7"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -128,3 +129,8 @@ theme_override_constants/margin_bottom = 30
 
 [node name="Skip Icon" parent="Skip button/MarginContainer" unique_id=253262312 instance=ExtResource("8_27fjn")]
 layout_mode = 2
+
+[node name="Subs UI Layer" type="CanvasLayer" parent="." unique_id=152573085]
+layer = 3
+
+[node name="Subtitles UI" parent="Subs UI Layer" unique_id=851734588 instance=ExtResource("10_f0qsl")]

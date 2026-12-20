@@ -90,7 +90,9 @@ func _hide_intertitle() -> void:
         if _narration:
             await get_tree().create_timer(_delay_narration).timeout
             AudioHub.dialog_finished.connect(_handle_dialog_finished)
-            AudioHub.play_dialog(_narration)
+            var subs: SubbedAudio = SubbedAudio.new()
+            subs.audio_path = _narration
+            subs.play()
     )
 
 func _handle_dialog_finished(dialog: String) -> void:
@@ -99,7 +101,9 @@ func _handle_dialog_finished(dialog: String) -> void:
             await get_tree().create_timer(_poem_delay).timeout
 
         if _poem:
-            AudioHub.play_dialog(_poem)
+            var subs: SubbedAudio = SubbedAudio.new()
+            subs.audio_path = _poem
+            subs.play()
         elif _game_completed:
             _change_scene()
     elif dialog == _poem:

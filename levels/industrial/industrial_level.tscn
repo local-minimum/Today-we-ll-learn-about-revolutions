@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://crbchah6mqq80" path="res://levels/common/intertitle.tscn" id="8_qthk2"]
 [ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="9_ee785"]
 [ext_resource type="PackedScene" uid="uid://bbvvb1prc3s4" path="res://levels/primitives/skip_icon.tscn" id="10_ee785"]
+[ext_resource type="PackedScene" uid="uid://cjxkk6a7qchov" path="res://levels/common/subtitles/subtitles_ui.tscn" id="12_hpkql"]
 
 [sub_resource type="Environment" id="Environment_p477v"]
 background_mode = 1
@@ -167,3 +168,8 @@ theme_override_constants/margin_bottom = 30
 
 [node name="Skip Icon" parent="Skip button/MarginContainer" unique_id=253262312 instance=ExtResource("10_ee785")]
 layout_mode = 2
+
+[node name="Subs UI Layer" type="CanvasLayer" parent="." unique_id=117790178]
+layer = 3
+
+[node name="Subtitles UI" parent="Subs UI Layer" unique_id=851734588 instance=ExtResource("12_hpkql")]

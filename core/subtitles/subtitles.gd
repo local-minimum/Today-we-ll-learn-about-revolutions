@@ -22,6 +22,8 @@ func _exit_tree() -> void:
         active = null
 
 func _ready() -> void:
+    toggle_subtitles(PauseMenu.show_subtitles)
+
     if _active_subs.is_empty():
         subs_root.hide()
 
