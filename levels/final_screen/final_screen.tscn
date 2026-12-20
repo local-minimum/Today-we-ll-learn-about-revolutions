@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://c7s5bh64gwfuy"]
+
+[ext_resource type="PackedScene" uid="uid://crbchah6mqq80" path="res://levels/common/intertitle.tscn" id="1_tkvxf"]
+[ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="2_0luby"]
+[ext_resource type="Texture2D" uid="uid://coscoxmtwqqaw" path="res://levels/final_screen/quiz.png" id="3_0luby"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_aobw8"]
+font = ExtResource("2_0luby")
+font_size = 200
+
+[node name="Control" type="Control" unique_id=715621833]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" parent="." unique_id=1339853255 instance=ExtResource("1_tkvxf")]
+layout_mode = 1
+
+[node name="Content" type="MarginContainer" parent="." unique_id=2063295261]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="CenterContainer" type="CenterContainer" parent="Content" unique_id=1558873067]
+layout_mode = 2
+
+[node name="VBoxContainer" type="HBoxContainer" parent="Content/CenterContainer" unique_id=587560299]
+layout_mode = 2
+theme_override_constants/separation = 80
+
+[node name="Thank you" type="Label" parent="Content/CenterContainer/VBoxContainer" unique_id=258469286]
+layout_mode = 2
+text = "Thank 
+you for 
+playing!"
+label_settings = SubResource("LabelSettings_aobw8")
+horizontal_alignment = 1
+
+[node name="Quiz" type="TextureRect" parent="Content/CenterContainer/VBoxContainer" unique_id=1587464660]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 0)
+offset_transform_rotation = 0.08726646
+texture = ExtResource("3_0luby")
+stretch_mode = 2
