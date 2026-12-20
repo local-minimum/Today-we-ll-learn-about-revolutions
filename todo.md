@@ -38,10 +38,10 @@
 - [x] Third smokestack triggers not so good?!
 
 # 69
-- [ ] Delay ball drop
+- [x] ~Delay ball drop~ Increase moving cam speed instead
 - [x] Launch rocket
 - [x] Can miss rocket launcher
-- [ ] Land rocket on the moon?
+- [x] ~Land rocket on the moon?~ Nope! Nope! Nope!
 - [x] Can you revert to previous checkpt? Yes but not too likely i guess...
 
 # DDR
