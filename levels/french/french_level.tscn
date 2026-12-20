@@ -61,6 +61,7 @@ continuous_cd = true
 contact_monitor = true
 max_contacts_reported = 2
 script = ExtResource("2_85rpw")
+_roll_sfx = Array[String](["uid://mg4fub23rmls", "uid://cnyloj407p0p"])
 
 [node name="Player Ball Mesh" type="MeshInstance3D" parent="Player Ball" unique_id=233279770]
 layers = 3

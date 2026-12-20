@@ -2,11 +2,18 @@ extends RigidBody3D
 class_name PlayerBall
 
 @export var _impulse_strength = 0.05
+@export_file("*.mp3") var _roll_sfx: Array[String]
 
+var _playing_sfx: String
 var in_play: bool
 
 func _ready() -> void:
     body_entered.connect(_on_body_enter)
+    AudioHub.sfx_finished.connect(_on_sfx_finished)
+
+func _on_sfx_finished(sfx: String) -> void:
+    if _playing_sfx == sfx:
+        _playing_sfx = ""
 
 func _on_body_enter(body: Node) -> void:
     if body is RemovableThing:
@@ -14,3 +21,15 @@ func _on_body_enter(body: Node) -> void:
 
 func push(impulse: Vector2) -> void:
     self.apply_impulse(Vector3(impulse.x, 0.0, impulse.y) * _impulse_strength)
+
+func _process(_delta: float) -> void:
+    if !in_play:
+        return
+
+    var sq_vel = angular_velocity.length_squared()
+    if sq_vel < 10:
+        if _playing_sfx && AudioHub.stop_sfx(_playing_sfx):
+            _playing_sfx = ""
+    elif _playing_sfx == "" && sq_vel > 10:
+        _playing_sfx = _roll_sfx.pick_random()
+        AudioHub.play_sfx(_playing_sfx, 0.2)

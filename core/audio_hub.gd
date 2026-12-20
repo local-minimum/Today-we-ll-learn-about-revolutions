@@ -2,6 +2,7 @@ extends Node
 class_name _AudioHub
 
 signal dialog_finished(dialog: String)
+signal sfx_finished(sfx: String)
 
 const _MASTER_BUS: String = "Master"
 const _MUSIC_BUS: String = "Music"
@@ -12,7 +13,7 @@ var _dialog_queue: Array[String]
 var _dialog_player: AudioStreamPlayer
 var _music_player_1: AudioStreamPlayer
 var _music_player_2: AudioStreamPlayer
-var _sfx_players: Array[AudioStreamPlayer]
+var _sfx_players: Dictionary[AudioStreamPlayer, String]
 
 var master_volume: float:
     get():
@@ -48,8 +49,8 @@ func _ready() -> void:
     _music_player_1 = _create_player(_MUSIC_BUS, false)
     _music_player_2 = _create_player(_MUSIC_BUS, false)
     _dialog_player = _create_player(_DIALOG_BUS)
-    _sfx_players.append(_create_player(_SFX_BUS))
-    _sfx_players.append(_create_player(_SFX_BUS))
+    _sfx_players[_create_player(_SFX_BUS)] = ""
+    _sfx_players[_create_player(_SFX_BUS)] = ""
 
 func clear_dialog_queue() -> void:
     _dialog_queue.clear()
@@ -78,7 +79,7 @@ func _get_sfx_player() -> AudioStreamPlayer:
             return player
 
     var player = _create_player(_SFX_BUS)
-    _sfx_players.append(player)
+    _sfx_players[player] = ""
     return player
 
 func play_sfx(sound_resouce_path: String, volume: float = 1.0) -> void:
@@ -86,10 +87,25 @@ func play_sfx(sound_resouce_path: String, volume: float = 1.0) -> void:
         return
 
     var player: AudioStreamPlayer = _get_sfx_player()
+
+    _sfx_players[player] = sound_resouce_path
+
     player.stream = load(sound_resouce_path)
     player.volume_linear = volume
+    player.finished.connect(
+        func() -> void:
+            sfx_finished.emit(sound_resouce_path)
+            ,
+        CONNECT_ONE_SHOT
+    )
     player.play()
 
+func stop_sfx(sound_resource_path: String) -> bool:
+    for player in _sfx_players:
+        if _sfx_players[player] == sound_resource_path:
+            player.stop()
+            return true
+    return false
 
 func play_dialog(sound_resouce_path: String, allow_queue: bool = true) -> void:
     if _dialog_player.playing:
