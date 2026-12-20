@@ -26,7 +26,7 @@ enum LevelId {
 
 @export var _delay_narration: float = 1.0
 @export_file("*.mp3") var _narration: String
-@export_file("*.mp3") var _music: String
+@export_file("*.ogg") var _music: String
 @export var _poem_delay: float = 2.0
 @export_file("*.mp3") var _poem: String
 

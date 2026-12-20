@@ -6,7 +6,7 @@ class_name TitleScene
 @export var unknown_buttons: Array[TextureButton]
 @export var known_buttons: Array[TextureButton]
 @export var use_checkpoints: CheckButton
-@export_file("*.mp3") var music: String
+@export_file("*.ogg") var music: String
 @export var guillotine: Guilliotine
 
 func _ready() -> void:
