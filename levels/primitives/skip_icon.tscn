@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bbvvb1prc3s4"]
+
+[ext_resource type="Texture2D" uid="uid://ct125svng06lh" path="res://levels/title/star.svg" id="1_dw4kx"]
+[ext_resource type="Script" uid="uid://b7ll6dvy6tory" path="res://levels/primitives/skip_icon.gd" id="2_ao6ls"]
+[ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="3_wbq8m"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_eo8t6"]
+font = ExtResource("3_wbq8m")
+font_size = 80
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8kesk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_do6aw"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="Skip Icon" type="TextureRect" unique_id=253262312 node_paths=PackedStringArray("_bar")]
+modulate = Color(0.7255863, 0.6558783, 0.9929535, 1)
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture = ExtResource("1_dw4kx")
+script = ExtResource("2_ao6ls")
+_bar = NodePath("VBoxContainer/MarginContainer/ProgressBar")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1816993960]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1199162138]
+layout_mode = 2
+size_flags_vertical = 8
+text = "SKIP"
+label_settings = SubResource("LabelSettings_eo8t6")
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1802154701]
+layout_mode = 2
+theme_override_constants/margin_left = 90
+theme_override_constants/margin_right = 90
+
+[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/MarginContainer" unique_id=704245834]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_8kesk")
+theme_override_styles/fill = SubResource("StyleBoxFlat_do6aw")
+show_percentage = false

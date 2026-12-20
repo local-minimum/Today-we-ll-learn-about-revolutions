@@ -7,6 +7,7 @@
 [ext_resource type="Material" uid="uid://bvsbtj8dfl0df" path="res://levels/dance/emissive_mat.tres" id="4_nfipc"]
 [ext_resource type="PackedScene" uid="uid://crbchah6mqq80" path="res://levels/common/intertitle.tscn" id="5_fal23"]
 [ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="6_x6ldx"]
+[ext_resource type="PackedScene" uid="uid://bbvvb1prc3s4" path="res://levels/primitives/skip_icon.tscn" id="8_tom0p"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ibyl7"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -47,7 +48,7 @@ font_size = 260
 font = ExtResource("6_x6ldx")
 font_size = 140
 
-[node name="DanceLevel" type="Node3D" unique_id=464824140 node_paths=PackedStringArray("cam", "board", "_intertitle_layer", "_intertitle_bg", "_intertitle_contents")]
+[node name="DanceLevel" type="Node3D" unique_id=464824140 node_paths=PackedStringArray("cam", "board", "_intertitle_layer", "_intertitle_bg", "_intertitle_contents", "_skip_icon")]
 script = ExtResource("1_3mcn3")
 cam = NodePath("MovableCamera")
 board = NodePath("Game Root")
@@ -60,6 +61,7 @@ _intertitle_layer = NodePath("Intro Intertitle")
 _intertitle_bg = NodePath("Intro Intertitle/Background")
 _intertitle_contents = NodePath("Intro Intertitle/Content")
 _intertitle_show_time = 3.0
+_skip_icon = NodePath("Skip button/MarginContainer/Skip Icon")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=451797174]
 environment = SubResource("Environment_d3gdv")
@@ -125,3 +127,21 @@ layout_mode = 2
 text = "The Dance Dance Revolution"
 label_settings = SubResource("LabelSettings_xtmjy")
 horizontal_alignment = 1
+
+[node name="Skip button" type="CanvasLayer" parent="." unique_id=1296475390]
+layer = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Skip button" unique_id=615661015]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Skip Icon" parent="Skip button/MarginContainer" unique_id=253262312 instance=ExtResource("8_tom0p")]
+layout_mode = 2

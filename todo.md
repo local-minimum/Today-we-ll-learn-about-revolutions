@@ -9,7 +9,7 @@
 - [ ] Investigate triggering end too early
 - [x] Lock ball when level completed
 - [x] Conveyor in box need to force longer
-- [ ] Skip to next level button
+- [x] Skip to next level button
 
 # Settings
 - [x] Tilt speed
@@ -20,6 +20,7 @@
 - [x] Make nice
 - [x] Level selection
 - [x] Current layout don't work in fullscreen
+- [ ] Game mode??
 
 # France
 - [x] Guilliotine actions

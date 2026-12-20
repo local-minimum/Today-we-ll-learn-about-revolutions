@@ -36,7 +36,13 @@ enum LevelId {
 @export var _intertitle_modulate_color: Color = Color.ANTIQUE_WHITE
 @export var _intertitle_show_time: float  = 2.0
 
+@export var _skip_icon: SkipIcon
+
 func _ready() -> void:
+    set_process_input(false)
+    set_process(false)
+
+    _skip_icon.hide()
     _highest_level_revealed = maxi(_highest_level_revealed, _level_id)
 
     board.refuse_inputs = true
@@ -51,12 +57,16 @@ var _game_completed: bool
 var _dialog_completed: bool
 
 func _on_game_completed() -> void:
+    set_process_input(true)
+    set_process(true)
+
     _highest_level_completed = maxi(_highest_level_completed, _level_id)
     _game_completed = true
     if _dialog_completed:
         _change_scene()
 
 func _show_intertitle() -> void:
+    _intertitle_layer.visible = true
     _intertitle_bg.modulate = _intertitle_modulate_color
     _intertitle_contents.modulate = Color(_intertitle_modulate_color, 0)
     var t: Tween = create_tween()
@@ -103,3 +113,28 @@ func _change_scene(wait: bool = true) -> void:
 
     if !_next_scene.is_empty():
         get_tree().change_scene_to_file(_next_scene)
+
+
+var _press_start: int
+var _pressing: bool
+func _input(event: InputEvent) -> void:
+    if !_pressing && event.is_pressed():
+        _press_start = Time.get_ticks_msec()
+        _pressing = true
+        _skip_icon.show()
+    elif event.is_released():
+        _pressing = false
+        _skip_icon.hide()
+
+
+func _process(_delta: float) -> void:
+    if !_pressing:
+        return
+
+    var progress: float = clampf(float(Time.get_ticks_msec() - _press_start) / 20.0, 0.0, 100.0)
+    _skip_icon.progress = progress
+    if progress >= 100.0:
+        _pressing = false
+        set_process_input(false)
+        set_process(false)
+        _change_scene(false)
