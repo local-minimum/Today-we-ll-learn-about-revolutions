@@ -1,6 +1,7 @@
 extends Node
 class_name _AudioHub
 
+signal dialog_start(dialog: String)
 signal dialog_finished(dialog: String)
 signal sfx_finished(sfx: String)
 
@@ -123,6 +124,8 @@ func _play_dialog(sound_resouce_path: String) -> void:
             ,
         CONNECT_ONE_SHOT
     )
+
+    dialog_start.emit(sound_resouce_path)
     _dialog_player.play()
 
 func _on_dialog_finished(_path: String) -> void:
