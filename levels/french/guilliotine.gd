@@ -16,6 +16,13 @@ func _ready() -> void:
     _blade_start = _blade.position
     area.body_entered.connect(_on_fall_blade)
 
+
+func fall_blade() -> void:
+    var t: Tween = create_tween()
+    t.tween_property(_blade, "position", _blade_start + Vector3.DOWN * _fall_length, _fall_time).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+    t.finished.connect(_after_fall)
+
+
 func _on_fall_blade(body: Node3D) -> void:
     if body is not PlayerBall || !_can_fall:
         return
