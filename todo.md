@@ -35,7 +35,7 @@
 - [x] Fix line
 - [x] Improve small gears a little?
 - [x] Bake ground and give it texture
-- [ ] Third smokestack triggers not so good?!
+- [x] Third smokestack triggers not so good?!
 
 # 69
 - [ ] Delay ball drop

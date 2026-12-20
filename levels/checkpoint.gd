@@ -9,10 +9,12 @@ var _checked: bool
 static var _furthest_trail_checkpoint: BallTrail
 
 func _ready() -> void:
-    _furthest_trail_checkpoint = null
-
     if ball_start_trail:
         area.body_entered.connect(_on_body_enter)
+
+func _exit_tree() -> void:
+    if _furthest_trail_checkpoint == ball_start_trail:
+        _furthest_trail_checkpoint = null
 
 func can_be_activated() -> bool:
     if _checked:
@@ -26,6 +28,7 @@ func can_be_activated() -> bool:
 func _on_body_enter(body: Node3D) -> void:
     if body is PlayerBall && can_be_activated():
         _checked = true
+        _furthest_trail_checkpoint = ball_start_trail
         var board: BoardSurface = BoardSurface.get_board_parent(self)
         if board:
             board.checkpoint = self
