@@ -6,6 +6,8 @@ class_name TitleScene
 @export var unknown_buttons: Array[TextureButton]
 @export var known_buttons: Array[TextureButton]
 
+@export var guillotine: Guilliotine
+
 func _ready() -> void:
     for idx in levels.size():
         var ubtn: TextureButton = unknown_buttons[idx]
@@ -45,3 +47,7 @@ func _on_texture_button_mouse_exited(btn: TextureButton) -> void:
 
 func _on_texture_button_button_down(btn: BaseButton) -> void:
     btn.modulate = Color.WHITE
+
+
+func _on_timer_timeout() -> void:
+    guillotine.fall_blade()
