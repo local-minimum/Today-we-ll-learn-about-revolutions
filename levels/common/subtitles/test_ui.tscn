@@ -6,7 +6,7 @@
 
 [sub_resource type="Resource" id="Resource_kd473"]
 script = ExtResource("2_jhdxo")
-audio_path = "uid://cdxvcfygfnj53"
+audio_path = "uid://dlrtuhc053usi"
 metadata/_custom_type_script = "uid://b5c7h51fqwdm3"
 
 [sub_resource type="LabelSettings" id="LabelSettings_kd473"]
