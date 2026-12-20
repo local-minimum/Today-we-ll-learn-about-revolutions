@@ -20,4 +20,5 @@ func play(language_override: String = "") -> void:
 
 func _on_start_dialog(_audio_path: String,  language_override: String = "") -> void:
     for data: SubData in _subs.get_subs(language_override):
-        pass
+        if Subtitles.active:
+            Subtitles.active.add_subtitle(data)
