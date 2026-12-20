@@ -36,17 +36,24 @@ enum LevelId {
 @export var _intertitle_modulate_color: Color = Color.ANTIQUE_WHITE
 @export var _intertitle_show_time: float  = 2.0
 
+@export var _respawn_hint: CanvasLayer
+
 @export var _skip_icon: SkipIcon
 
 func _ready() -> void:
     set_process_input(false)
     set_process(false)
 
+    _respawn_hint.hide()
+
     _skip_icon.hide()
     _highest_level_revealed = maxi(_highest_level_revealed, _level_id)
 
     board.refuse_inputs = true
     board.game_completed.connect(_on_game_completed)
+    board.ball_in_play.connect(_on_ball_in_play)
+    board.ball_waiting_for_player.connect(_on_ball_waiting_for_player)
+
 
     if _music:
         AudioHub.play_music(_music)
@@ -56,14 +63,37 @@ func _ready() -> void:
 var _game_completed: bool
 var _dialog_completed: bool
 
+var _show_respawn_hint: bool
+
+func _on_ball_waiting_for_player() -> void:
+    if _game_completed:
+        return
+
+    _show_respawn_hint = true
+
+    await get_tree().create_timer(2.0).timeout
+    if _show_respawn_hint:
+        _respawn_hint.show()
+
+func _on_ball_in_play() -> void:
+    _show_respawn_hint = false
+    _respawn_hint.hide()
+
 func _on_game_completed() -> void:
-    set_process_input(true)
-    set_process(true)
+    if !_dialog_completed:
+        _enable_skip.call_deferred()
+
 
     _highest_level_completed = maxi(_highest_level_completed, _level_id)
     _game_completed = true
+
     if _dialog_completed:
         _change_scene()
+
+func _enable_skip() -> void:
+    await get_tree().create_timer(0.25).timeout
+    set_process_input(true)
+    set_process(true)
 
 func _show_intertitle() -> void:
     _intertitle_layer.visible = true

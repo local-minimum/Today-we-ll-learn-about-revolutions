@@ -10,6 +10,7 @@
 [ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="6_x6ldx"]
 [ext_resource type="PackedScene" uid="uid://bbvvb1prc3s4" path="res://levels/primitives/skip_icon.tscn" id="8_tom0p"]
 [ext_resource type="PackedScene" uid="uid://cjxkk6a7qchov" path="res://levels/common/subtitles/subtitles_ui.tscn" id="10_b16i3"]
+[ext_resource type="PackedScene" uid="uid://b3551n78gxiym" path="res://levels/primitives/respawn_hint.tscn" id="11_60vo8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ibyl7"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -44,7 +45,7 @@ font_size = 260
 font = ExtResource("6_x6ldx")
 font_size = 140
 
-[node name="DanceLevel" type="Node3D" unique_id=464824140 node_paths=PackedStringArray("cam", "board", "_intertitle_layer", "_intertitle_bg", "_intertitle_contents", "_skip_icon")]
+[node name="DanceLevel" type="Node3D" unique_id=464824140 node_paths=PackedStringArray("cam", "board", "_intertitle_layer", "_intertitle_bg", "_intertitle_contents", "_respawn_hint", "_skip_icon")]
 script = ExtResource("1_3mcn3")
 cam = NodePath("MovableCamera")
 board = NodePath("Game Root")
@@ -57,6 +58,7 @@ _intertitle_layer = NodePath("Intro Intertitle")
 _intertitle_bg = NodePath("Intro Intertitle/Background")
 _intertitle_contents = NodePath("Intro Intertitle/Content")
 _intertitle_show_time = 3.0
+_respawn_hint = NodePath("Respawn Hint")
 _skip_icon = NodePath("Skip button/MarginContainer/Skip Icon")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=451797174]
@@ -147,3 +149,5 @@ layout_mode = 2
 layer = 3
 
 [node name="Subtitles UI" parent="Subs UI Layer" unique_id=851734588 instance=ExtResource("10_b16i3")]
+
+[node name="Respawn Hint" parent="." unique_id=1874979274 instance=ExtResource("11_60vo8")]

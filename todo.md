@@ -10,10 +10,10 @@
 - [x] Lock ball when level completed
 - [x] Conveyor in box need to force longer
 - [x] Skip to next level button
-- [ ] Hint about respawn
+- [x] Hint about respawn
 - [x] Limit movable cams offset a bit
-- [ ] Lower default size?
-- [ ] Don't show skip star if you have completed poem and don't show for first fractions of second
+- [x] ~Lower default size?~ No but changed itch.io play area to be default aspect for godot.
+- [x] Don't show skip star if you have completed poem and don't show for first fractions of second
 
 # Settings
 - [x] Tilt speed

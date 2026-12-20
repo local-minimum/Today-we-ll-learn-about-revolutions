@@ -5,6 +5,8 @@ static var active: BoardController
 
 signal on_restore_game()
 signal game_completed()
+signal ball_waiting_for_player()
+signal ball_in_play()
 
 @export var _pause_menu: PackedScene
 @export var _ball: PlayerBall
@@ -26,6 +28,9 @@ func _enter_tree() -> void:
     active = self
 
 func _ready() -> void:
+    _pickup.ball_entered_pickup.connect(_on_ball_entered_tray)
+    _pickup.ball_exited_pickup.connect(_on_ball_exited_tray)
+
     _outer_frame.rotation_degrees = Vector3.ZERO
     _inner_frame.rotation_degrees = Vector3.ZERO
 
@@ -66,6 +71,12 @@ func _physics_process(delta: float) -> void:
     _wheel_front.rotation_degrees.z = clampf(_inner_frame.rotation_degrees.z * 10, -90, 90)
 
     _impulse_ball()
+
+func _on_ball_entered_tray() -> void:
+    ball_waiting_for_player.emit()
+
+func _on_ball_exited_tray() -> void:
+    ball_in_play.emit()
 
 func _impulse_ball() -> void:
     if !_ball || !_ball.in_play:

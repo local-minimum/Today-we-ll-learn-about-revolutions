@@ -28,8 +28,8 @@ func toggle_zoom() -> void:
     _zoom_tween = create_tween()
 
     if _zoomed:
-        _zoom_tween.tween_property(cam, "fov", 20.0, ZOOM_SPEED)
-    else:
         _zoom_tween.tween_property(cam, "fov", 40.0, ZOOM_SPEED)
+    else:
+        _zoom_tween.tween_property(cam, "fov", 20.0, ZOOM_SPEED)
 
     _zoomed = !_zoomed

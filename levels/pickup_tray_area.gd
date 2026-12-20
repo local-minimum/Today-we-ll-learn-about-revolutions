@@ -1,6 +1,9 @@
 extends Area3D
 class_name PickupArea
 
+signal ball_entered_pickup()
+signal ball_exited_pickup()
+
 @export var board: BoardSurface
 @export var resque_position: Node3D
 
@@ -28,10 +31,12 @@ func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3,
 func _handle_body_entered(body: Node3D) -> void:
     if body is PlayerBall:
         _ball = body
+        ball_entered_pickup.emit()
 
 func _handle_body_exited(body: Node3D) -> void:
     if _ball == body:
         _ball = null
+        ball_exited_pickup.emit()
 
 func respawn_ball() -> void:
     if _ball == null:

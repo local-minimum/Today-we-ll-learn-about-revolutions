@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b3551n78gxiym"]
+
+[ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="1_crt46"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpkql"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.16635826, 0.16635829, 0.1663582, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ad7uw"]
+font = ExtResource("1_crt46")
+font_size = 48
+font_color = Color(0.8534494, 0.8534493, 0.8534493, 1)
+
+[node name="Respawn Hint" type="CanvasLayer" unique_id=1874979274]
+layer = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=239222152]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 30
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=1817940301]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hpkql")
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer" unique_id=1185885164]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Respawn Ball: [Space] / [R] / [Controller A]"
+label_settings = SubResource("LabelSettings_ad7uw")
+horizontal_alignment = 1
+vertical_alignment = 1
