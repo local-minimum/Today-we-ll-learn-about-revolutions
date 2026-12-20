@@ -3,13 +3,13 @@ class_name TitleScene
 
 @export var unlock_level: int = 0
 @export_file("*.tscn") var levels: Array[String]
-@export var unknown_buttons: Array[Button]
-@export var known_buttons: Array[Button]
+@export var unknown_buttons: Array[TextureButton]
+@export var known_buttons: Array[TextureButton]
 
 func _ready() -> void:
     for idx in levels.size():
-        var ubtn: Button = unknown_buttons[idx]
-        var btn: Button = known_buttons[idx]
+        var ubtn: TextureButton = unknown_buttons[idx]
+        var btn: TextureButton = known_buttons[idx]
 
         if idx < unlock_level || Level.may_display_level_name(idx):
             ubtn.hide()
@@ -30,3 +30,18 @@ func _ready() -> void:
 
 func load_level(idx: int) -> void:
     get_tree().change_scene_to_file(levels[idx])
+
+
+func _on_texture_button_mouse_entered(btn: TextureButton) -> void:
+    var mod: Color = btn.modulate.srgb_to_linear()
+    mod *= 2.0
+    mod = mod.linear_to_srgb()
+    btn.modulate = mod
+
+
+func _on_texture_button_mouse_exited(btn: TextureButton) -> void:
+    btn.modulate = Color.WHITE
+
+
+func _on_texture_button_button_down(btn: BaseButton) -> void:
+    btn.modulate = Color.WHITE

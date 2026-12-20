@@ -1,0 +1,13 @@
+[gd_resource type="Theme" format=3 uid="uid://dbqxipj2fu0yd"]
+
+[ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="1_v0uxe"]
+
+[resource]
+Button/font_sizes/font_size = 28
+Button/fonts/font = ExtResource("1_v0uxe")
+Label/font_sizes/font_size = 28
+Label/fonts/font = ExtResource("1_v0uxe")
+MarginContainer/constants/margin_bottom = 50
+MarginContainer/constants/margin_left = 30
+MarginContainer/constants/margin_right = 30
+MarginContainer/constants/margin_top = 50
