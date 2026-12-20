@@ -17,6 +17,7 @@ func _ready() -> void:
             ubtn.hide()
             btn.show()
             btn.pressed.connect(load_level.bind(idx))
+            btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
             if idx == 0:
                 btn.grab_focus.call_deferred()
         else:
@@ -27,7 +28,9 @@ func _ready() -> void:
 
             ubtn.disabled = !Level.may_select_level(idx)
             ubtn.pressed.connect(load_level.bind(idx))
-            #level_buttons[idx].mouse_default_cursor_shape = Control.CURSOR_ARROW
+            ubtn.mouse_default_cursor_shape = Control.CURSOR_ARROW if ubtn.disabled else Control.CURSOR_POINTING_HAND
+            if ubtn.disabled:
+                ubtn.modulate = Color.DIM_GRAY
 
 
 func load_level(idx: int) -> void:
