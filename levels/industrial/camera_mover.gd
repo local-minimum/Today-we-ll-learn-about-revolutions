@@ -1,7 +1,7 @@
 class_name MoveableCamera
 extends Node3D
 
-const CAM_SPEED = 1.0
+const CAM_SPEED = 2.0
 const ZOOM_SPEED = 1.0
 
 var _zoomed: bool = false;
