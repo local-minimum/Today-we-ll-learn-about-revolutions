@@ -145,6 +145,8 @@ func _change_scene(wait: bool = true) -> void:
     if wait:
         await get_tree().create_timer(_next_scene_delay).timeout
 
+    AudioHub.stop_dialog(true)
+
     if !_next_scene.is_empty():
         get_tree().change_scene_to_file(_next_scene)
 
