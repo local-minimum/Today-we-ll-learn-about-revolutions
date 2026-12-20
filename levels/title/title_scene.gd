@@ -36,8 +36,10 @@ func _ready() -> void:
 func load_level(idx: int) -> void:
     get_tree().change_scene_to_file(levels[idx])
 
-
 func _on_texture_button_mouse_entered(btn: TextureButton) -> void:
+    if btn.disabled:
+        return
+
     var mod: Color = btn.modulate.srgb_to_linear()
     mod *= 2.0
     mod = mod.linear_to_srgb()
@@ -45,10 +47,16 @@ func _on_texture_button_mouse_entered(btn: TextureButton) -> void:
 
 
 func _on_texture_button_mouse_exited(btn: TextureButton) -> void:
+    if btn.disabled:
+        return
+
     btn.modulate = Color.WHITE
 
 
 func _on_texture_button_button_down(btn: BaseButton) -> void:
+    if btn.disabled:
+        return
+
     btn.modulate = Color.WHITE
 
 
