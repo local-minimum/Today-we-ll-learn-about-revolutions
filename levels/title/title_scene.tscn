@@ -79,7 +79,7 @@ background_color = Color(0.32365823, 0.18326947, 0.09294509, 1)
 [sub_resource type="SphereShape3D" id="SphereShape3D_sed06"]
 radius = 0.08
 
-[node name="Menu" type="Control" unique_id=1042208643 node_paths=PackedStringArray("unknown_buttons", "known_buttons", "guillotine")]
+[node name="Menu" type="Control" unique_id=1042208643 node_paths=PackedStringArray("unknown_buttons", "known_buttons", "use_checkpoints", "guillotine")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -93,6 +93,7 @@ unlock_level = -1
 levels = Array[String](["uid://mhcx5215l3cd", "uid://bh4rfvcpakn7r", "uid://bdmaun7gxy2dy", "uid://c4vlvluu3pmpu"])
 unknown_buttons = [NodePath("MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton"), NodePath("MarginContainer/Level Selection/HBoxContainer/IndustrialTextureButton"), NodePath("MarginContainer/Level Selection/HBoxContainer/69TextureButton"), NodePath("MarginContainer/Level Selection/HBoxContainer/DDRTextureButton")]
 known_buttons = [NodePath("MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton2"), NodePath("MarginContainer/Level Selection/HBoxContainer/IndustrialTextureButton2"), NodePath("MarginContainer/Level Selection/HBoxContainer/69TextureButton2"), NodePath("MarginContainer/Level Selection/HBoxContainer/DDRTextureButton2")]
+use_checkpoints = NodePath("MarginContainer/Level Selection/MarginContainer/Lvl Checkpoints")
 guillotine = NodePath("3D/Guilliotine")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=55900567]
@@ -173,6 +174,18 @@ layout_mode = 2
 size_flags_vertical = 8
 offset_transform_enabled = true
 theme_override_constants/separation = 12
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Level Selection" unique_id=477147162]
+layout_mode = 2
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_bottom = 50
+
+[node name="Lvl Checkpoints" type="CheckButton" parent="MarginContainer/Level Selection/MarginContainer" unique_id=1890293993]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 60
+button_pressed = true
+text = "Play with Check,points (Recommended)"
 
 [node name="Label" type="Label" parent="MarginContainer/Level Selection" unique_id=144061356]
 layout_mode = 2

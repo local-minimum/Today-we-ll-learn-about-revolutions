@@ -5,10 +5,14 @@ class_name TitleScene
 @export_file("*.tscn") var levels: Array[String]
 @export var unknown_buttons: Array[TextureButton]
 @export var known_buttons: Array[TextureButton]
+@export var use_checkpoints: CheckButton
 
 @export var guillotine: Guilliotine
 
 func _ready() -> void:
+    use_checkpoints.button_pressed = PauseMenu.use_checkpoints
+    use_checkpoints.toggled.connect(_on_toggle_checkpoints)
+
     for idx in levels.size():
         var ubtn: TextureButton = unknown_buttons[idx]
         var btn: TextureButton = known_buttons[idx]
@@ -35,6 +39,9 @@ func _ready() -> void:
 
 func load_level(idx: int) -> void:
     get_tree().change_scene_to_file(levels[idx])
+
+func _on_toggle_checkpoints(is_toggled: bool) -> void:
+    PauseMenu.use_checkpoints = is_toggled
 
 func _on_texture_button_mouse_entered(btn: TextureButton) -> void:
     if btn.disabled:
