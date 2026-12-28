@@ -20,6 +20,7 @@
 - [x] Add menu on start screen too!
 - [ ] Save settings
 - [ ] Save progress (unlocked levels, record times and number of resets (w/ & w/o checkpoints))
+- [ ] Make menu main scene grab focus a bit clearer
 
 # Settings
 - [x] Tilt speed

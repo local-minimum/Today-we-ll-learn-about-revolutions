@@ -1,7 +1,13 @@
 extends Node3D
 class_name Level
 
-static var use_checkpoints: bool = true
+static var use_checkpoints: bool = true:
+    set(value):
+        use_checkpoints = value
+        if active:
+            active._level_ui.no_checkpoints.visible = !value
+
+static var active: Level
 
 static var _highest_level_completed: int = -1
 static var _highest_level_revealed: int = -1
@@ -38,15 +44,14 @@ enum LevelId {
 @export var _intertitle_modulate_color: Color = Color.ANTIQUE_WHITE
 @export var _intertitle_show_time: float  = 2.0
 
-@export var _respawn_hint: CanvasLayer
+@export var _level_ui: LevelUI
 
 @export var _skip_icon: SkipIcon
 
 func _ready() -> void:
+    active = self
     set_process_input(false)
     set_process(false)
-
-    _respawn_hint.hide()
 
     _skip_icon.hide()
     _highest_level_revealed = maxi(_highest_level_revealed, _level_id)
@@ -62,6 +67,10 @@ func _ready() -> void:
 
     _show_intertitle()
 
+func _exit_tree() -> void:
+    if active == self:
+        active = null
+
 var _game_completed: bool
 var _dialog_completed: bool
 
@@ -75,11 +84,11 @@ func _on_ball_waiting_for_player() -> void:
 
     await get_tree().create_timer(2.0).timeout
     if _show_respawn_hint:
-        _respawn_hint.show()
+        _level_ui.respawn_hint.show()
 
 func _on_ball_in_play() -> void:
     _show_respawn_hint = false
-    _respawn_hint.hide()
+    _level_ui.respawn_hint.hide()
 
 func _on_game_completed() -> void:
     if !_dialog_completed:

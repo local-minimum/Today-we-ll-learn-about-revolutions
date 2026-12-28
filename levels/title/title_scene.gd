@@ -45,9 +45,6 @@ func _on_press_settings() -> void:
     get_tree().paused = true
     menu.as_settings()
 
-func _on_toggle_checkpoints(is_toggled: bool) -> void:
-    Level.use_checkpoints = is_toggled
-
 func _on_texture_button_mouse_entered(btn: TextureButton) -> void:
     if btn.disabled:
         return
