@@ -1,7 +1,7 @@
 extends Node3D
 class_name Level
 
-static var use_checkpoints: bool
+static var use_checkpoints: bool = true
 
 static var _highest_level_completed: int = -1
 static var _highest_level_revealed: int = -1

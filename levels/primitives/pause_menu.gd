@@ -11,6 +11,7 @@ class_name PauseMenu
 @export var sfx_volume_slider: HSlider
 @export var resume_btn: Button
 @export var main_menu_btn: Button
+@export var status: Label
 @export_file("*.tscn") var main_menu: String
 
 static var holes_level: int = 0
@@ -82,3 +83,8 @@ func _on_main_menu() -> void:
     AudioHub.stop_dialog(true)
     get_tree().paused = false
     get_tree().change_scene_to_file(main_menu)
+
+func as_settings() -> void:
+    status.text = "Settings"
+    main_menu_btn.hide()
+    resume_btn.text = "Back"

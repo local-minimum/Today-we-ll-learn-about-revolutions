@@ -17,6 +17,9 @@
 - [x] Frozen ball at end may be inside board because of frozen
 - [x] Clean up subs code so it doesn't mess with pause menu (go other way around)!
 - [ ] Add info about traffic cones in the settings after 4-5 deaths without progressing to next checkpoint
+- [x] Add menu on start screen too!
+- [ ] Save settings
+- [ ] Save progress (unlocked levels, record times and number of resets (w/ & w/o checkpoints))
 
 # Settings
 - [x] Tilt speed

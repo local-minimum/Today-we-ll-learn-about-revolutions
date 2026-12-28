@@ -14,7 +14,7 @@ font_size = 40
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_1jicj"]
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=310183103 node_paths=PackedStringArray("checkpoints", "subtitles", "sensitivity", "holes_buttons", "master_volume_slider", "music_volume_slider", "dialog_volume_slider", "sfx_volume_slider", "resume_btn", "main_menu_btn")]
+[node name="CanvasLayer" type="CanvasLayer" unique_id=310183103 node_paths=PackedStringArray("checkpoints", "subtitles", "sensitivity", "holes_buttons", "master_volume_slider", "music_volume_slider", "dialog_volume_slider", "sfx_volume_slider", "resume_btn", "main_menu_btn", "status")]
 layer = 100
 script = ExtResource("1_2c016")
 checkpoints = NodePath("Pause Menu/Background/MarginContainer/VBoxContainer/Lvl Checkpoints")
@@ -27,6 +27,7 @@ dialog_volume_slider = NodePath("Pause Menu/Background/MarginContainer/VBoxConta
 sfx_volume_slider = NodePath("Pause Menu/Background/MarginContainer/VBoxContainer/SFX Volume/HBoxContainer/sfx slider")
 resume_btn = NodePath("Pause Menu/Background/MarginContainer/VBoxContainer/Resume Button")
 main_menu_btn = NodePath("Pause Menu/Background/MarginContainer/VBoxContainer/Main Menu")
+status = NodePath("Pause Menu/Background/MarginContainer/VBoxContainer/Menu Title")
 main_menu = "uid://b6bqqcdsoy65c"
 
 [node name="Pause Menu" type="Control" parent="." unique_id=1028008589]

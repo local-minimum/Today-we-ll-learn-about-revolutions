@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://hnkctrp47vd0" path="res://levels/title/title_scene.gd" id="1_2pivk"]
 [ext_resource type="Theme" uid="uid://dbqxipj2fu0yd" path="res://levels/title/title_menu_theme.tres" id="2_hjujf"]
 [ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="2_qc87r"]
+[ext_resource type="PackedScene" uid="uid://dutd1fyjsyrfa" path="res://levels/primitives/pause_menu.tscn" id="2_tkn14"]
 [ext_resource type="Texture2D" uid="uid://crpyvcvhvsajc" path="res://levels/title/title_button_texture.png" id="6_rt1jo"]
 [ext_resource type="Material" uid="uid://cflhcmt5bi7aj" path="res://levels/industrial/props/smokestack/smokestack_mat.tres" id="7_24e72"]
 [ext_resource type="ArrayMesh" uid="uid://dgkuaf8nmwp7s" path="res://levels/industrial/props/smokestack/smokestack.obj" id="7_f3mwu"]
@@ -79,7 +80,8 @@ background_color = Color(0.32365823, 0.18326947, 0.09294509, 1)
 [sub_resource type="SphereShape3D" id="SphereShape3D_sed06"]
 radius = 0.08
 
-[node name="Menu" type="Control" unique_id=1042208643 node_paths=PackedStringArray("unknown_buttons", "known_buttons", "use_checkpoints", "guillotine")]
+[node name="Menu" type="Control" unique_id=1042208643 node_paths=PackedStringArray("unknown_buttons", "known_buttons", "guillotine")]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -89,15 +91,16 @@ grow_vertical = 2
 size_flags_horizontal = 19
 size_flags_vertical = 19
 script = ExtResource("1_2pivk")
+_pause_menu = ExtResource("2_tkn14")
 unlock_level = -1
 levels = Array[String](["uid://mhcx5215l3cd", "uid://bh4rfvcpakn7r", "uid://bdmaun7gxy2dy", "uid://c4vlvluu3pmpu"])
 unknown_buttons = [NodePath("MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton"), NodePath("MarginContainer/Level Selection/HBoxContainer/IndustrialTextureButton"), NodePath("MarginContainer/Level Selection/HBoxContainer/69TextureButton"), NodePath("MarginContainer/Level Selection/HBoxContainer/DDRTextureButton")]
 known_buttons = [NodePath("MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton2"), NodePath("MarginContainer/Level Selection/HBoxContainer/IndustrialTextureButton2"), NodePath("MarginContainer/Level Selection/HBoxContainer/69TextureButton2"), NodePath("MarginContainer/Level Selection/HBoxContainer/DDRTextureButton2")]
-use_checkpoints = NodePath("MarginContainer/Level Selection/MarginContainer/Lvl Checkpoints")
 music = "uid://dxb1r10424kvj"
 guillotine = NodePath("3D/Guilliotine")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=55900567]
+process_mode = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -181,12 +184,22 @@ layout_mode = 2
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_bottom = 50
 
-[node name="Lvl Checkpoints" type="CheckButton" parent="MarginContainer/Level Selection/MarginContainer" unique_id=1890293993]
+[node name="Settings Button" type="TextureButton" parent="MarginContainer/Level Selection/MarginContainer" unique_id=1160306978]
+custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/h_separation = 60
-button_pressed = true
-text = "Play with Check,points (Recommended)"
+texture_normal = ExtResource("6_rt1jo")
+
+[node name="Label" type="Label" parent="MarginContainer/Level Selection/MarginContainer/Settings Button" unique_id=553760816]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Label" type="Label" parent="MarginContainer/Level Selection" unique_id=144061356]
 layout_mode = 2
@@ -410,6 +423,10 @@ mesh = ExtResource("15_8u656")
 [node name="Player Ball Collision" type="CollisionShape3D" parent="Player Ball" unique_id=2112082360]
 shape = SubResource("SphereShape3D_sed06")
 
+[connection signal="button_down" from="MarginContainer/Level Selection/MarginContainer/Settings Button" to="." method="_on_texture_button_button_down" flags=18]
+[connection signal="mouse_entered" from="MarginContainer/Level Selection/MarginContainer/Settings Button" to="." method="_on_texture_button_mouse_entered" flags=18]
+[connection signal="mouse_exited" from="MarginContainer/Level Selection/MarginContainer/Settings Button" to="." method="_on_texture_button_mouse_exited" flags=18]
+[connection signal="pressed" from="MarginContainer/Level Selection/MarginContainer/Settings Button" to="." method="_on_press_settings"]
 [connection signal="button_down" from="MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton" to="." method="_on_texture_button_button_down" flags=18]
 [connection signal="mouse_entered" from="MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton" to="." method="_on_texture_button_mouse_entered" flags=18]
 [connection signal="mouse_exited" from="MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton" to="." method="_on_texture_button_mouse_exited" flags=18]

@@ -1,19 +1,16 @@
 extends Control
 class_name TitleScene
 
+@export var _pause_menu: PackedScene
 @export var unlock_level: int = 0
 @export_file("*.tscn") var levels: Array[String]
 @export var unknown_buttons: Array[TextureButton]
 @export var known_buttons: Array[TextureButton]
-@export var use_checkpoints: CheckButton
 @export_file("*.ogg") var music: String
 @export var guillotine: Guilliotine
 
 func _ready() -> void:
     AudioHub.play_music(music)
-
-    use_checkpoints.button_pressed = Level.use_checkpoints
-    use_checkpoints.toggled.connect(_on_toggle_checkpoints)
 
     for idx in levels.size():
         var ubtn: TextureButton = unknown_buttons[idx]
@@ -41,6 +38,12 @@ func _ready() -> void:
 
 func load_level(idx: int) -> void:
     get_tree().change_scene_to_file(levels[idx])
+
+func _on_press_settings() -> void:
+    var menu: PauseMenu = _pause_menu.instantiate()
+    add_child(menu)
+    get_tree().paused = true
+    menu.as_settings()
 
 func _on_toggle_checkpoints(is_toggled: bool) -> void:
     Level.use_checkpoints = is_toggled
