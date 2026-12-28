@@ -1,13 +1,13 @@
-extends _GameSettingsProvider
-class_name _DiskJsonSettingsProvider
+extends _StorageProvider
+class_name _DiskJsonStorageProvider
 
-@export var file_path: String = "user://game_settings.json"
+var file_path: StringName = "":
+    set(value):
+        file_path = value
+        _cache.clear()
 
 func _load_cache() -> void:
-    if !_cache.is_empty():
-        return
-
-    if !FileAccess.file_exists(file_path):
+    if file_path.is_empty() || !_cache.is_empty() || !FileAccess.file_exists(file_path):
         return
 
     var file: FileAccess = FileAccess.open(file_path, FileAccess.READ)
@@ -34,54 +34,54 @@ func get_all_keys() -> Array[String]:
     _load_cache()
     return super.get_all_keys()
 
-func get_setting(key: String, default: Variant = null) -> Variant:
+func get_value(key: String, default: Variant = null) -> Variant:
     _load_cache()
     return _cache.get(key, default)
 
-func get_settings(key: String, default: String = "") -> String:
+func get_values(key: String, default: String = "") -> String:
     _load_cache()
     var value: Variant = _cache.get(key, default)
     if value is String:
         return value
     return default
 
-func get_settingi(key: String, default: int = 0) -> int:
+func get_valuei(key: String, default: int = 0) -> int:
     _load_cache()
     var value: Variant = _cache.get(key, default)
     if value is int:
         return value
     return default
 
-func get_settingb(key: String, default: bool = false) -> bool:
+func get_valueb(key: String, default: bool = false) -> bool:
     _load_cache()
     var value: Variant = _cache.get(key, default)
     if value is int:
         return value != 0
     return default
 
-func get_settingf(key: String, default: float = 0.0) -> float:
+func get_valuef(key: String, default: float = 0.0) -> float:
     _load_cache()
     var value: Variant = _cache.get(key, default)
     if value is float:
         return value
     return default
 
-func set_setting(key: String, value: Variant) -> void:
+func set_value(key: String, value: Variant) -> void:
     _cache[key] = value
     _store_cache()
 
-func set_settingi(key: String, value: int) -> void:
+func set_valuei(key: String, value: int) -> void:
     _cache[key] = value
     _store_cache()
 
-func set_settingb(key: String, value: bool) -> void:
+func set_valueb(key: String, value: bool) -> void:
     _cache[key] = 1 if value else 0
     _store_cache()
 
-func set_settingf(key: String, value: float) -> void:
+func set_valuef(key: String, value: float) -> void:
     _cache[key] = value
     _store_cache()
 
-func remove_setting(key: String) -> void:
-    super.remove_setting(key)
+func remove_key(key: String) -> void:
+    super.remove_key(key)
     _store_cache()

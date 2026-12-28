@@ -22,7 +22,7 @@ static var window_mode: DisplayServer.WindowMode:
     set(value):
         DisplayServer.window_set_mode(value)
         if !_syncing:
-            SettingsProvider.set_settingi(_WINDOW_MODE, value)
+            SettingsProvider.set_valuei(_WINDOW_MODE, value)
 
 static var borderless: bool:
     get():
@@ -30,7 +30,7 @@ static var borderless: bool:
     set(value):
         DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, value)
         if !_syncing:
-            SettingsProvider.set_settingb(_BORDERLESS, value)
+            SettingsProvider.set_valueb(_BORDERLESS, value)
 
 static var screen: int:
     get():
@@ -38,7 +38,7 @@ static var screen: int:
     set(value):
         DisplayServer.window_set_current_screen(value)
         if !_syncing:
-            SettingsProvider.set_settingi(_SCREEN, value)
+            SettingsProvider.set_valuei(_SCREEN, value)
 
 static var resolution_scale: float:
     get():
@@ -48,7 +48,7 @@ static var resolution_scale: float:
         if !_syncing:
             await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
             if field_of_view == value:
-                SettingsProvider.set_settingf(_RESOLUTION_SCALING, value)
+                SettingsProvider.set_valuef(_RESOLUTION_SCALING, value)
 
 static var field_of_view: float = 75.0:
     set(value):
@@ -57,40 +57,40 @@ static var field_of_view: float = 75.0:
         if !_syncing:
             await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
             if field_of_view == value:
-                SettingsProvider.set_settingf(_FIELD_OF_VIEW, value)
+                SettingsProvider.set_valuef(_FIELD_OF_VIEW, value)
 
 static var brightness: float:
     get():
-        return clampf(SettingsProvider.get_settingf(_BRIGHTNESS, 1.0), 0.0, 2.0)
+        return clampf(SettingsProvider.get_valuef(_BRIGHTNESS, 1.0), 0.0, 2.0)
 
     set(value):
         for env: Environment in adjustable_environments:
             env.adjustment_brightness = value
         await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
         if field_of_view == value:
-            SettingsProvider.set_settingf(_BRIGHTNESS, value)
+            SettingsProvider.set_valuef(_BRIGHTNESS, value)
 
 static var contrast: float:
     get():
-        return clampf(SettingsProvider.get_settingf(_CONTRAST, 1.0), 0.0, 2.0)
+        return clampf(SettingsProvider.get_valuef(_CONTRAST, 1.0), 0.0, 2.0)
 
     set(value):
         for env: Environment in adjustable_environments:
             env.adjustment_contrast = value
         await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
         if field_of_view == value:
-            SettingsProvider.set_settingf(_CONTRAST, value)
+            SettingsProvider.set_valuef(_CONTRAST, value)
 
 static var saturation: float:
     get():
-        return clampf(SettingsProvider.get_settingf(_SATURATION, 1.0), 0.0, 2.0)
+        return clampf(SettingsProvider.get_valuef(_SATURATION, 1.0), 0.0, 2.0)
 
     set(value):
         for env: Environment in adjustable_environments:
             env.adjustment_saturation = value
         await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
         if field_of_view == value:
-            SettingsProvider.set_settingf(_SATURATION, value)
+            SettingsProvider.set_valuef(_SATURATION, value)
 
 static var adjustable_environments: Array[Environment]
 
@@ -101,21 +101,21 @@ static var _window: Window:
 
 static func initialize() -> void:
     _syncing = true
-    window_mode = _to_window_mode(SettingsProvider.get_settingi(_WINDOW_MODE, -1), _DEFAULT_WINDOW_MODE)
-    borderless = SettingsProvider.get_settingb(_BORDERLESS, window_mode == DisplayServer.WindowMode.WINDOW_MODE_MAXIMIZED)
+    window_mode = _to_window_mode(SettingsProvider.get_valuei(_WINDOW_MODE, -1), _DEFAULT_WINDOW_MODE)
+    borderless = SettingsProvider.get_valueb(_BORDERLESS, window_mode == DisplayServer.WindowMode.WINDOW_MODE_MAXIMIZED)
 
-    var raw_screen: int = SettingsProvider.get_settingi(_SCREEN, screen)
+    var raw_screen: int = SettingsProvider.get_valuei(_SCREEN, screen)
     if raw_screen >= 0 && raw_screen < DisplayServer.get_screen_count():
         screen = raw_screen
 
-    resolution_scale = clampf(SettingsProvider.get_settingf(_RESOLUTION_SCALING, resolution_scale), 0.5, 2.0)
-    field_of_view = clampf(SettingsProvider.get_settingf(_FIELD_OF_VIEW, field_of_view), 30.0, 110.0)
+    resolution_scale = clampf(SettingsProvider.get_valuef(_RESOLUTION_SCALING, resolution_scale), 0.5, 2.0)
+    field_of_view = clampf(SettingsProvider.get_valuef(_FIELD_OF_VIEW, field_of_view), 30.0, 110.0)
     _syncing = false
 
 static func reset_default() -> void:
     for key: String in SettingsProvider.get_all_keys():
         if key.begins_with(_VIDEO_ROOT_KEY):
-            SettingsProvider.remove_setting(key)
+            SettingsProvider.remove_key(key)
 
     _syncing = true
     DisplayServer.window_set_mode(_DEFAULT_WINDOW_MODE)

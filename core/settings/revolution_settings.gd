@@ -7,9 +7,9 @@ static var _syncing: bool = false
 
 static func initialize() -> void:
     _syncing = true
-    use_checkpoints = SettingsProvider.get_settingb(_USE_CHECKPOINTS, use_checkpoints)
-    holes_level = SettingsProvider.get_settingi(_HOLES_LEVEL, holes_level)
-    tilt_sensitivity_linear = SettingsProvider.get_settingf(_TILT_SENSE, tilt_sensitivity_linear)
+    use_checkpoints = SettingsProvider.get_valueb(_USE_CHECKPOINTS, use_checkpoints)
+    holes_level = SettingsProvider.get_valuei(_HOLES_LEVEL, holes_level)
+    tilt_sensitivity_linear = SettingsProvider.get_valuef(_TILT_SENSE, tilt_sensitivity_linear)
     _syncing = false
 
 static func reset_default() -> void:
@@ -29,7 +29,7 @@ static var use_checkpoints: bool = true:
         if !_syncing:
             await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
             if use_checkpoints == value:
-                SettingsProvider.set_settingb(_USE_CHECKPOINTS, value)
+                SettingsProvider.set_valueb(_USE_CHECKPOINTS, value)
 
 static var holes_level: int = 0:
     set(value):
@@ -40,7 +40,7 @@ static var holes_level: int = 0:
         if !_syncing:
             await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
             if holes_level == value:
-                SettingsProvider.set_settingi(_HOLES_LEVEL, value)
+                SettingsProvider.set_valuei(_HOLES_LEVEL, value)
 
 static var tilt_sensitivity_linear: float = 25.0:
     set(value):
@@ -50,4 +50,4 @@ static var tilt_sensitivity_linear: float = 25.0:
         if !_syncing:
             await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
             if tilt_sensitivity_linear == value:
-                SettingsProvider.set_settingf(_TILT_SENSE, value)
+                SettingsProvider.set_valuef(_TILT_SENSE, value)

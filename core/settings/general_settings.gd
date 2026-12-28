@@ -13,7 +13,7 @@ static var subtitles: bool = true:
         if !_syncing:
             await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
             if subtitles == value:
-                SettingsProvider.set_settingb(_SUBTITLES, value)
+                SettingsProvider.set_valueb(_SUBTITLES, value)
 
 static var subtitles_size: int = 28:
     set(value):
@@ -24,7 +24,7 @@ static var subtitles_size: int = 28:
         if !_syncing:
             await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
             if subtitles_size == value:
-                SettingsProvider.set_settingi(_SUBTITLES_SIZE, value)
+                SettingsProvider.set_valuei(_SUBTITLES_SIZE, value)
 
 static var handedness: Handedness = Handedness.RIGHT:
     set(value):
@@ -35,7 +35,7 @@ static var handedness: Handedness = Handedness.RIGHT:
         if !_syncing:
             await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
             if handedness == value:
-                SettingsProvider.set_settingi(_HANDEDNESS, value)
+                SettingsProvider.set_valuei(_HANDEDNESS, value)
 
 
 static var mouse_inverted_y: bool:
@@ -46,7 +46,7 @@ static var mouse_inverted_y: bool:
         if !_syncing:
             await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
             if mouse_inverted_y == value:
-                SettingsProvider.set_settingb(_MOUSE_INVERT_Y, value)
+                SettingsProvider.set_valueb(_MOUSE_INVERT_Y, value)
 
 
 static var mouse_sensitivity: float = 0.8:
@@ -57,7 +57,7 @@ static var mouse_sensitivity: float = 0.8:
         if !_syncing:
             await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
             if mouse_sensitivity == value:
-                SettingsProvider.set_settingf(_MOUSE_SENSITIVITY, value)
+                SettingsProvider.set_valuef(_MOUSE_SENSITIVITY, value)
 
 static var scaled_mouse_sensitivity: float:
     get():
@@ -76,7 +76,7 @@ static var joy_sensitivity: float = 1.0:
         if !_syncing:
             await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
             if joy_sensitivity == value:
-                SettingsProvider.set_settingf(_JOY_SENSITIVITY, value)
+                SettingsProvider.set_valuef(_JOY_SENSITIVITY, value)
 
 static var joy_inverted_y: bool:
     set(value):
@@ -86,7 +86,7 @@ static var joy_inverted_y: bool:
         if !_syncing:
             await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
             if joy_inverted_y == value:
-                SettingsProvider.set_settingb(_JOY_INVERT_Y, value)
+                SettingsProvider.set_valueb(_JOY_INVERT_Y, value)
 
 
 static var scaled_joy_sensitivy: float:
@@ -105,7 +105,7 @@ static var motion_sickness: MotionSickness = MotionSickness.NO:
         if !_syncing:
             await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
             if motion_sickness == value:
-                SettingsProvider.set_settingi(_MOTION_SICKNESS, value)
+                SettingsProvider.set_valuei(_MOTION_SICKNESS, value)
 
 static var reticle_size: int = 16:
     set(value):
@@ -115,7 +115,7 @@ static var reticle_size: int = 16:
         if !_syncing:
             await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
             if reticle_size == value:
-                SettingsProvider.set_settingi(_RETICLE_SIZE, value)
+                SettingsProvider.set_valuei(_RETICLE_SIZE, value)
 
 static var reticle_alpha: float = 1.0:
     set(value):
@@ -125,7 +125,7 @@ static var reticle_alpha: float = 1.0:
         if !_syncing:
             await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
             if reticle_alpha == value:
-                SettingsProvider.set_settingf(_RETICLE_ALPHA, value)
+                SettingsProvider.set_valuef(_RETICLE_ALPHA, value)
 
 static var reticle_text_size: int = 16:
     set(value):
@@ -135,7 +135,7 @@ static var reticle_text_size: int = 16:
         if !_syncing:
             await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
             if reticle_text_size == value:
-                SettingsProvider.set_settingi(_RETICLE_TEXT_SIZE, value)
+                SettingsProvider.set_valuei(_RETICLE_TEXT_SIZE, value)
 
 static var analytics_consent: Consent = Consent.NONE:
     set(value):
@@ -143,7 +143,7 @@ static var analytics_consent: Consent = Consent.NONE:
         if !_syncing:
             await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
             if analytics_consent == value:
-                SettingsProvider.set_settingi(_CONCENT_ANALYTICS, value)
+                SettingsProvider.set_valuei(_CONCENT_ANALYTICS, value)
 
 enum MotionSickness { IMPOSSIBLE = 0, NO = 1, SELDOM = 2, SOMETIMES = 3, YES = 4, VERY_SENSITIVE = 5, UNSET = -1 }
 enum Consent { NONE, YES, NO }
@@ -203,18 +203,18 @@ static func _store_defaults() -> void:
 static func _sync() -> void:
     _syncing = true
 
-    subtitles_size = clampi(SettingsProvider.get_settingi(_SUBTITLES_SIZE, subtitles_size), 14, 42)
-    subtitles = SettingsProvider.get_settingb(_SUBTITLES, subtitles)
-    handedness = _int_to_handedness(SettingsProvider.get_settingi(_HANDEDNESS, handedness))
-    mouse_inverted_y = SettingsProvider.get_settingb(_MOUSE_INVERT_Y, false)
-    mouse_sensitivity = clampf(SettingsProvider.get_settingf(_MOUSE_SENSITIVITY, mouse_sensitivity), 0, 2.0)
-    joy_sensitivity = clampf(SettingsProvider.get_settingf(_JOY_SENSITIVITY, joy_sensitivity), 0, 2.0)
-    joy_inverted_y = SettingsProvider.get_settingb(_JOY_INVERT_Y, false)
-    motion_sickness = int_to_motion_sickness(SettingsProvider.get_settingi(_MOTION_SICKNESS, motion_sickness))
-    reticle_size = clampi(SettingsProvider.get_settingi(_RETICLE_SIZE, reticle_size), 2, 32)
-    reticle_alpha = clampf(SettingsProvider.get_settingf(_RETICLE_ALPHA, reticle_alpha), 0.0, 1.0)
-    reticle_text_size = clampi(SettingsProvider.get_settingi(_RETICLE_TEXT_SIZE, reticle_text_size), 8, 42)
-    analytics_consent = int_to_consent(SettingsProvider.get_settingi(_CONCENT_ANALYTICS, analytics_consent))
+    subtitles_size = clampi(SettingsProvider.get_valuei(_SUBTITLES_SIZE, subtitles_size), 14, 42)
+    subtitles = SettingsProvider.get_valueb(_SUBTITLES, subtitles)
+    handedness = _int_to_handedness(SettingsProvider.get_valuei(_HANDEDNESS, handedness))
+    mouse_inverted_y = SettingsProvider.get_valueb(_MOUSE_INVERT_Y, false)
+    mouse_sensitivity = clampf(SettingsProvider.get_valuef(_MOUSE_SENSITIVITY, mouse_sensitivity), 0, 2.0)
+    joy_sensitivity = clampf(SettingsProvider.get_valuef(_JOY_SENSITIVITY, joy_sensitivity), 0, 2.0)
+    joy_inverted_y = SettingsProvider.get_valueb(_JOY_INVERT_Y, false)
+    motion_sickness = int_to_motion_sickness(SettingsProvider.get_valuei(_MOTION_SICKNESS, motion_sickness))
+    reticle_size = clampi(SettingsProvider.get_valuei(_RETICLE_SIZE, reticle_size), 2, 32)
+    reticle_alpha = clampf(SettingsProvider.get_valuef(_RETICLE_ALPHA, reticle_alpha), 0.0, 1.0)
+    reticle_text_size = clampi(SettingsProvider.get_valuei(_RETICLE_TEXT_SIZE, reticle_text_size), 8, 42)
+    analytics_consent = int_to_consent(SettingsProvider.get_valuei(_CONCENT_ANALYTICS, analytics_consent))
 
     _syncing = false
 

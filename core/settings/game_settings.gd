@@ -28,6 +28,9 @@ var _considered_input_method: BindingSettings.InputMethod
 
 func _enter_tree() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
+
+    SettingsProvider.file_path = "user://game_settings.json"
+
     GeneralSettings.initialize()
     AudioSettings.initialize()
     BindingSettings.initialize()
@@ -43,26 +46,6 @@ func reset_defaults() -> void:
 
 func _ready() -> void:
     _considered_input_method = active_input_method
-    #GameAnalytics.initialize(_load_settings())
-
-func _load_settings(file_path: String = "res://settings.json") -> Dictionary:
-    if !FileAccess.file_exists(file_path):
-        push_warning("Settings file '%s' does not exist" % file_path)
-        return {}
-
-    var file: FileAccess = FileAccess.open(file_path, FileAccess.READ)
-
-    if file == null:
-        push_error("Could not open file at '%s' with read permissions" % file_path)
-        return {}
-
-    var json: JSON = JSON.new()
-    if json.parse(file.get_line()) == OK:
-        return json.data
-
-    push_error("Failed to parse json in '%s'" % file_path)
-    return {}
-
 
 func process_input(event: InputEvent) -> void:
     if BindingSettings.is_valid_action_event(event, BindingSettings.InputMethod.KEYBOARD_AND_MOUSE, true):

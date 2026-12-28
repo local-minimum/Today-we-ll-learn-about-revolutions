@@ -22,7 +22,7 @@ static func reset_default() -> void:
 static func get_stored_volume(bus: StringName, default: float = 1.0) -> float:
     var key: StringName = _bus_storage_key(bus)
 
-    return clampf(SettingsProvider.get_settingf(key, default), 0.0, 1.2)
+    return clampf(SettingsProvider.get_valuef(key, default), 0.0, 1.2)
 
 static func store_volume(bus: StringName, volume: float) -> void:
     _last_volume[bus] = volume
@@ -32,7 +32,7 @@ static func store_volume(bus: StringName, volume: float) -> void:
 
     await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout
     if _last_volume.get(bus) == volume:
-        SettingsProvider.set_settingf(key, volume)
+        SettingsProvider.set_valuef(key, volume)
 
 static func _bus_storage_key(bus: StringName) -> StringName:
     return "%s.bus.%s" % [_AUDIO_ROOT_KEY, bus.to_lower()]

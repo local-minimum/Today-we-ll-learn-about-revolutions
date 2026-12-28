@@ -59,7 +59,7 @@ static func initialize() -> void:
 
 static func reset_default() -> void:
     for key: String in SettingsProvider.get_all_keys().filter(_create_stored_bindings_key_filt()):
-        SettingsProvider.remove_setting(key)
+        SettingsProvider.remove_key(key)
 
     for action: StringName in _defaults:
         InputMap.action_erase_events(action)
@@ -76,7 +76,7 @@ static func reset_input_method(input_method: InputMethod) -> void:
         var action: String = key_parts[1]
         var raw_im: String = key_parts[2]
         if raw_im == im_key:
-            SettingsProvider.remove_setting(key)
+            SettingsProvider.remove_key(key)
 
             if InputMap.has_action(action) && !actions.has(action):
                 actions.append(action)
@@ -158,7 +158,7 @@ static func _collect_stored_overrides() -> Dictionary[String, Dictionary]:
             continue
 
         var im: InputMethod = InputMethod.KEYBOARD_AND_MOUSE if raw_im == "mnk" else InputMethod.JOYPAD
-        var value: Variant = SettingsProvider.get_setting(key)
+        var value: Variant = SettingsProvider.get_value(key)
         if !data.has(action):
             data[action] = {}
 
@@ -348,12 +348,12 @@ static func store_changed_binding(im: InputMethod, action: String, idx: int, evt
     var key: String = "%s.%s.%s.%s." % [_BINDINGS_ROOT_KEY, action, _input_method_key(im), idx]
     for s_key: String in SettingsProvider.get_all_keys().filter(_create_stored_bindings_key_filt()):
         if s_key.begins_with(key):
-            SettingsProvider.remove_setting(s_key)
+            SettingsProvider.remove_value(s_key)
 
     var data: Dictionary[String, Variant] = _serialize_event(evt)
     for data_key: String in data:
         var val: Variant = data[data_key]
-        SettingsProvider.set_setting(key + data_key, val)
+        SettingsProvider.set_value(key + data_key, val)
 
     if _active.has(action):
         var bindings: Array = _active[action][im]
