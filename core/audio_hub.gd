@@ -5,10 +5,12 @@ signal dialog_start(dialog: String)
 signal dialog_finished(dialog: String)
 signal sfx_finished(sfx: String)
 
-const _MASTER_BUS: String = "Master"
-const _MUSIC_BUS: String = "Music"
-const _DIALOG_BUS: String = "Dialog"
-const _SFX_BUS: String = "SFX"
+const MASTER_BUS: StringName = "Master"
+const MUSIC_BUS: StringName = "Music"
+const DIALOG_BUS: StringName = "Dialog"
+const SFX_BUS: StringName = "SFX"
+
+const BUSES: Array[StringName] = [MASTER_BUS, MUSIC_BUS, DIALOG_BUS, SFX_BUS]
 
 var _dialog_queue: Array[String]
 var _dialog_player: AudioStreamPlayer
@@ -16,29 +18,61 @@ var _music_player_1: AudioStreamPlayer
 var _music_player_2: AudioStreamPlayer
 var _sfx_players: Dictionary[AudioStreamPlayer, String]
 
+var _setting_volume: bool
+
 var master_volume: float:
     get():
-        return AudioServer.get_bus_volume_linear(AudioServer.get_bus_index(_MASTER_BUS))
+        return AudioServer.get_bus_volume_linear(AudioServer.get_bus_index(MASTER_BUS))
+
     set(value):
-        AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(_MASTER_BUS), value)
+        AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(MASTER_BUS), value)
 
 var music_volume: float:
     get():
-        return AudioServer.get_bus_volume_linear(AudioServer.get_bus_index(_MUSIC_BUS))
+        return AudioServer.get_bus_volume_linear(AudioServer.get_bus_index(MUSIC_BUS))
     set(value):
-        AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(_MUSIC_BUS), value)
+        AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(MUSIC_BUS), value)
 
 var dialog_volume: float:
     get():
-        return AudioServer.get_bus_volume_linear(AudioServer.get_bus_index(_DIALOG_BUS))
+        return AudioServer.get_bus_volume_linear(AudioServer.get_bus_index(DIALOG_BUS))
     set(value):
-        AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(_DIALOG_BUS), value)
+        AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(DIALOG_BUS), value)
 
 var sfx_volume: float:
     get():
-        return AudioServer.get_bus_volume_linear(AudioServer.get_bus_index(_SFX_BUS))
+        return AudioServer.get_bus_volume_linear(AudioServer.get_bus_index(SFX_BUS))
     set(value):
-        AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(_SFX_BUS), value)
+        AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(SFX_BUS), value)
+
+func get_volume(bus: StringName) -> float:
+    match bus:
+        MASTER_BUS:
+            return master_volume
+        MUSIC_BUS:
+            return music_volume
+        DIALOG_BUS:
+            return dialog_volume
+        SFX_BUS:
+            return sfx_volume
+        _:
+            push_error("%s not a supported audio bus" % bus)
+            return 0.0
+
+func set_volume(bus: StringName, volume: float) -> void:
+    _setting_volume = true
+    match bus:
+        MASTER_BUS:
+            master_volume = volume
+        MUSIC_BUS:
+            music_volume = volume
+        DIALOG_BUS:
+            dialog_volume = volume
+        SFX_BUS:
+            sfx_volume = volume
+        _:
+            push_error("%s not a supported audio bus, cannot set volume to %s" % [bus, volume])
+    _setting_volume = false
 
 var dialog_busy: bool:
     get():
@@ -47,11 +81,11 @@ var dialog_busy: bool:
 func _ready() -> void:
     dialog_finished.connect(_on_dialog_finished)
 
-    _music_player_1 = _create_player(_MUSIC_BUS, false)
-    _music_player_2 = _create_player(_MUSIC_BUS, false)
-    _dialog_player = _create_player(_DIALOG_BUS)
-    _sfx_players[_create_player(_SFX_BUS)] = ""
-    _sfx_players[_create_player(_SFX_BUS)] = ""
+    _music_player_1 = _create_player(MUSIC_BUS, false)
+    _music_player_2 = _create_player(MUSIC_BUS, false)
+    _dialog_player = _create_player(DIALOG_BUS)
+    _sfx_players[_create_player(SFX_BUS)] = ""
+    _sfx_players[_create_player(SFX_BUS)] = ""
 
 func clear_dialog_queue() -> void:
     _dialog_queue.clear()
@@ -79,7 +113,7 @@ func _get_sfx_player() -> AudioStreamPlayer:
         if !player.playing:
             return player
 
-    var player = _create_player(_SFX_BUS)
+    var player = _create_player(SFX_BUS)
     _sfx_players[player] = ""
     return player
 

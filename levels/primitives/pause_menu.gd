@@ -11,31 +11,19 @@ class_name PauseMenu
 @export var sfx_volume_slider: HSlider
 @export var resume_btn: Button
 @export var main_menu_btn: Button
+@export var restore_btn: Button
 @export var status: Label
 @export_file("*.tscn") var main_menu: String
 
-static var holes_level: int = 0
-
 func _ready() -> void:
-    subtitles.button_pressed = Subtitles.show_subtitles
+    _sync()
+
     subtitles.toggled.connect(_on_subtitles_toggled)
-
-    checkpoints.button_pressed = Level.use_checkpoints
     checkpoints.toggled.connect(_on_checkpoints_toggled)
-
-    sensitivity.value = BoardController.tilt_sensitivity_linear
     sensitivity.value_changed.connect(_on_sensitivity_changed)
 
     for btn: Button in holes_buttons:
-        if btn.get_meta("holes_level", 0) == holes_level:
-            btn.press()
-
         btn.pressed.connect(_on_holes_button_pressed.bind(btn))
-
-    master_volume_slider.value = AudioHub.master_volume
-    music_volume_slider.value = AudioHub.music_volume
-    dialog_volume_slider.value = AudioHub.dialog_volume
-    sfx_volume_slider.value = AudioHub.sfx_volume
 
     master_volume_slider.value_changed.connect(_on_volume_change.bind(master_volume_slider))
     music_volume_slider.value_changed.connect(_on_volume_change.bind(music_volume_slider))
@@ -44,36 +32,55 @@ func _ready() -> void:
 
     resume_btn.pressed.connect(_on_resume)
     main_menu_btn.pressed.connect(_on_main_menu)
+    restore_btn.pressed.connect(_on_restore_defaults)
 
     resume_btn.grab_focus.call_deferred()
+
+func _sync() -> void:
+    subtitles.button_pressed = GeneralSettings.subtitles
+    checkpoints.button_pressed = RevolutionSettings.use_checkpoints
+    sensitivity.value = RevolutionSettings.tilt_sensitivity_linear
+
+    for btn: Button in holes_buttons:
+        if btn.get_meta("holes_level", 0) == RevolutionSettings.holes_level:
+            btn.press()
+            break
+
+    master_volume_slider.value = AudioHub.master_volume
+    music_volume_slider.value = AudioHub.music_volume
+    dialog_volume_slider.value = AudioHub.dialog_volume
+    sfx_volume_slider.value = AudioHub.sfx_volume
+
+
+func _on_restore_defaults() -> void:
+    GameSettings.reset_defaults()
+    _sync()
 
 func _unhandled_input(event: InputEvent) -> void:
     if event.is_action_pressed("pause"):
         _on_resume()
 
 func _on_subtitles_toggled(toggle_on: bool) -> void:
-    Subtitles.show_subtitles = toggle_on
+    GeneralSettings.subtitles = toggle_on
 
 func _on_holes_button_pressed(btn: Button) -> void:
-    holes_level = btn.get_meta("holes_level", 0)
-    if BoardSurface.active:
-        BoardSurface.active.update_cones_level()
+    RevolutionSettings.holes_level = btn.get_meta("holes_level", 0)
 
 func _on_checkpoints_toggled(toggled_on: bool) -> void:
-    Level.use_checkpoints = toggled_on
+    RevolutionSettings.use_checkpoints = toggled_on
 
 func _on_sensitivity_changed(value: float) -> void:
-    BoardController.tilt_sensitivity_linear = value
+    RevolutionSettings.tilt_sensitivity_linear = value
 
 func _on_volume_change(value: float, slider: HSlider) -> void:
     if slider == music_volume_slider:
-        AudioHub.music_volume = value
+        AudioSettings.store_volume(AudioHub.MUSIC_BUS, value)
     elif slider == dialog_volume_slider:
-        AudioHub.dialog_volume = value
+        AudioSettings.store_volume(AudioHub.DIALOG_BUS, value)
     elif slider == sfx_volume_slider:
-        AudioHub.sfx_volume = value
+        AudioSettings.store_volume(AudioHub.SFX_BUS, value)
     elif slider == master_volume_slider:
-        AudioHub.master_volume = value
+        AudioSettings.store_volume(AudioHub.MASTER_BUS, value)
 
 func _on_resume() -> void:
     get_tree().paused = false

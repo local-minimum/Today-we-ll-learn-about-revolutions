@@ -22,6 +22,8 @@ buses/default_bus_layout="uid://yracafpa2lt0"
 [autoload]
 
 AudioHub="*uid://exesgw8v5r0x"
+SettingsProvider="*uid://cm2wm1xx6tmlj"
+GameSettings="*uid://b54c6c136j1oq"
 
 [display]
 

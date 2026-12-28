@@ -9,7 +9,7 @@ func _ready() -> void:
     sync()
 
 func sync() -> void:
-    if level <= PauseMenu.holes_level:
+    if level <= RevolutionSettings.holes_level:
         _cone.visible = true
         _cone_body.process_mode = Node.PROCESS_MODE_INHERIT
     else:
