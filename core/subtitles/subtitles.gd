@@ -1,6 +1,12 @@
 extends Node
 class_name Subtitles
 
+static var show_subtitles: bool:
+    set(value):
+        show_subtitles = value
+        if active:
+            active.sync_subtitles_visible()
+
 static var active: Subtitles
 
 @export var subs_root: Control
@@ -12,7 +18,6 @@ static var active: Subtitles
 
 var _active_subs: Dictionary[Label, SubData]
 var _queue: Array[SubData]
-var _enabled: bool = true
 
 func _enter_tree() -> void:
     active = self
@@ -22,7 +27,7 @@ func _exit_tree() -> void:
         active = null
 
 func _ready() -> void:
-    toggle_subtitles(PauseMenu.show_subtitles)
+    sync_subtitles_visible()
 
     if _active_subs.is_empty():
         subs_root.hide()
@@ -46,9 +51,8 @@ func change_subtitle_size(size: int) -> void:
     bold_style.font_size = size
     italic_style.font_size = size
 
-func toggle_subtitles(enabled: bool) -> void:
-    _enabled = enabled
-    if enabled:
+func sync_subtitles_visible() -> void:
+    if show_subtitles:
         for l: Label in labels:
             if l.visible:
                 subs_root.show()
@@ -106,7 +110,7 @@ func add_subtitle(data: SubData) -> void:
         push_warning("Cannot display sub because no subtitle label available")
         return
 
-    if _enabled && (_active_subs.is_empty() || !subs_root.visible):
+    if show_subtitles && (_active_subs.is_empty() || !subs_root.visible):
         subs_root.show()
 
     _active_subs.set(label, data)

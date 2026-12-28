@@ -13,7 +13,6 @@ class_name PauseMenu
 @export var main_menu_btn: Button
 @export_file("*.tscn") var main_menu: String
 
-static var show_subtitles: bool = true
 static var use_checkpoints: bool = true
 static var tilt_sensitivity: float = 25.0
 static var tilt_sensitivity_scaled: float:
@@ -23,7 +22,7 @@ static var tilt_sensitivity_scaled: float:
 static var holes_level: int = 0
 
 func _ready() -> void:
-    subtitles.button_pressed =  show_subtitles
+    subtitles.button_pressed = Subtitles.show_subtitles
     subtitles.toggled.connect(_on_subtitles_toggled)
 
     checkpoints.button_pressed = use_checkpoints
@@ -58,9 +57,7 @@ func _unhandled_input(event: InputEvent) -> void:
         _on_resume()
 
 func _on_subtitles_toggled(toggle_on: bool) -> void:
-    show_subtitles = toggle_on
-    if Subtitles.active:
-        Subtitles.active.toggle_subtitles(toggle_on)
+    Subtitles.show_subtitles = toggle_on
 
 func _on_holes_button_pressed(btn: Button) -> void:
     holes_level = btn.get_meta("holes_level", 0)
