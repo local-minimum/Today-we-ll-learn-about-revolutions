@@ -35,6 +35,7 @@ func _enter_tree() -> void:
     active = self
 
 func _ready() -> void:
+    tilt_sensitivity_linear = tilt_sensitivity_linear
     _pickup.ball_entered_pickup.connect(_on_ball_entered_tray)
     _pickup.ball_exited_pickup.connect(_on_ball_exited_tray)
 
@@ -96,7 +97,15 @@ func _impulse_ball() -> void:
         impulse.y = signf(_movement.y)
 
     if impulse != Vector2.ZERO:
-        _ball.push(impulse)
+        var impulse_scale: float = clampf(tilt_sensitivity_linear, 0.0, 25.0) / 25.0
+        if impulse_scale >= 1.0:
+            # On higher sense make impulse up to 20% more pronounced
+            impulse_scale = ((tilt_sensitivity_linear - 25.0) / 75.0) * 0.2 + 1.0
+        else:
+            # On low sense make impulse less pronounced but only slightly so
+            impulse_scale = 0.3 + 0.7 * impulse_scale
+
+        _ball.push(impulse * impulse_scale)
 
 func restore_to_original_tilt(ending: bool = false) -> void:
     if _restoring:
