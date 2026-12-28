@@ -14,6 +14,9 @@
 - [x] Limit movable cams offset a bit
 - [x] ~Lower default size?~ No but changed itch.io play area to be default aspect for godot.
 - [x] Don't show skip star if you have completed poem and don't show for first fractions of second
+- [x] Frozen ball at end may be inside board because of frozen
+- [ ] Clean up subs code so it doesn't mess with pause menu (go other way around)!
+- [ ] Add info about traffic cones in the settings after 4-5 deaths without progressing to next checkpoint
 
 # Settings
 - [x] Tilt speed

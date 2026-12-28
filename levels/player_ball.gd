@@ -6,6 +6,7 @@ class_name PlayerBall
 
 var _playing_sfx: String
 var in_play: bool
+var target: Node3D
 
 func _ready() -> void:
     body_entered.connect(_on_body_enter)
@@ -22,8 +23,10 @@ func _on_body_enter(body: Node) -> void:
 func push(impulse: Vector2) -> void:
     self.apply_impulse(Vector3(impulse.x, 0.0, impulse.y) * _impulse_strength)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
     if !in_play:
+        if target:
+            global_position = global_position.lerp(target.global_position, 5.0 * delta)
         return
 
     var sq_vel = angular_velocity.length_squared()
