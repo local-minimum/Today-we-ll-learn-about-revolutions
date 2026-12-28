@@ -12,7 +12,7 @@ class_name TitleScene
 func _ready() -> void:
     AudioHub.play_music(music)
 
-    use_checkpoints.button_pressed = PauseMenu.use_checkpoints
+    use_checkpoints.button_pressed = Level.use_checkpoints
     use_checkpoints.toggled.connect(_on_toggle_checkpoints)
 
     for idx in levels.size():
@@ -43,7 +43,7 @@ func load_level(idx: int) -> void:
     get_tree().change_scene_to_file(levels[idx])
 
 func _on_toggle_checkpoints(is_toggled: bool) -> void:
-    PauseMenu.use_checkpoints = is_toggled
+    Level.use_checkpoints = is_toggled
 
 func _on_texture_button_mouse_entered(btn: TextureButton) -> void:
     if btn.disabled:

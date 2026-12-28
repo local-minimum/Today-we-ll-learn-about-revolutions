@@ -13,22 +13,16 @@ class_name PauseMenu
 @export var main_menu_btn: Button
 @export_file("*.tscn") var main_menu: String
 
-static var use_checkpoints: bool = true
-static var tilt_sensitivity: float = 25.0
-static var tilt_sensitivity_scaled: float:
-    get():
-        return tilt_sensitivity / 100.0 * 60.0 + 5.0
-
 static var holes_level: int = 0
 
 func _ready() -> void:
     subtitles.button_pressed = Subtitles.show_subtitles
     subtitles.toggled.connect(_on_subtitles_toggled)
 
-    checkpoints.button_pressed = use_checkpoints
+    checkpoints.button_pressed = Level.use_checkpoints
     checkpoints.toggled.connect(_on_checkpoints_toggled)
 
-    sensitivity.value = tilt_sensitivity
+    sensitivity.value = BoardController.tilt_sensitivity_linear
     sensitivity.value_changed.connect(_on_sensitivity_changed)
 
     for btn: Button in holes_buttons:
@@ -65,10 +59,10 @@ func _on_holes_button_pressed(btn: Button) -> void:
         BoardSurface.active.update_cones_level()
 
 func _on_checkpoints_toggled(toggled_on: bool) -> void:
-    use_checkpoints = toggled_on
+    Level.use_checkpoints = toggled_on
 
 func _on_sensitivity_changed(value: float) -> void:
-    tilt_sensitivity = value
+    BoardController.tilt_sensitivity_linear = value
 
 func _on_volume_change(value: float, slider: HSlider) -> void:
     if slider == music_volume_slider:

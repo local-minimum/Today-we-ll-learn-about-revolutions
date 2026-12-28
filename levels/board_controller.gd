@@ -1,6 +1,13 @@
 extends Node3D
 class_name BoardController
 
+static var tilt_sensitivity_linear: float = 25.0:
+    set(value):
+        tilt_sensitivity_linear = clampf(value, 0.0, 100.0)
+        tilt_sensitivity = tilt_sensitivity_linear / 100.0 * 60.0 + 5.0
+
+static var tilt_sensitivity: float
+
 static var active: BoardController
 
 signal on_restore_game()
@@ -63,7 +70,7 @@ func _physics_process(delta: float) -> void:
     if _movement == Vector2.ZERO || _restoring:
         return
 
-    var d: Vector2 = _movement * delta * PauseMenu.tilt_sensitivity_scaled
+    var d: Vector2 = _movement * delta * tilt_sensitivity
 
     _outer_frame.rotation_degrees.x = clampf(_outer_frame.rotation_degrees.x + d.y, -_max_angle, _max_angle)
     _inner_frame.rotation_degrees.z = clampf(_inner_frame.rotation_degrees.z - d.x, -_max_angle, _max_angle)
