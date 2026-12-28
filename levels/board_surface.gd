@@ -51,7 +51,7 @@ func clamp_board_feature(feature: Node3D) -> void:
         feature.position.z = _limits.end.y
 
 func _get_spawn_point() -> Node3D:
-    if Level.use_checkpoints && checkpoint:
+    if RevolutionSettings.use_checkpoints && checkpoint:
         if _reset_trail_on_respawn:
             checkpoint.ball_start_trail.reset_from_here()
 

@@ -6,6 +6,7 @@ class_name TitleScene
 @export_file("*.tscn") var levels: Array[String]
 @export var unknown_buttons: Array[TextureButton]
 @export var known_buttons: Array[TextureButton]
+@export var stats: Array[Label]
 @export_file("*.ogg") var music: String
 @export var guillotine: Guilliotine
 
@@ -16,7 +17,9 @@ func _ready() -> void:
         var ubtn: TextureButton = unknown_buttons[idx]
         var btn: TextureButton = known_buttons[idx]
 
-        if idx < unlock_level || Level.may_display_level_name(idx):
+        _sync_level_stat(idx)
+
+        if idx < unlock_level || SaveGame.may_display_level_name(idx):
             ubtn.hide()
             btn.show()
             btn.pressed.connect(load_level.bind(idx))
@@ -29,12 +32,28 @@ func _ready() -> void:
             if idx == 0:
                 ubtn.grab_focus.call_deferred()
 
-            ubtn.disabled = !Level.may_select_level(idx)
+            ubtn.disabled = !SaveGame.may_select_level(idx)
             ubtn.pressed.connect(load_level.bind(idx))
             ubtn.mouse_default_cursor_shape = Control.CURSOR_ARROW if ubtn.disabled else Control.CURSOR_POINTING_HAND
             if ubtn.disabled:
                 ubtn.modulate = Color.DIM_GRAY
 
+
+var _show_best_time: bool = true
+
+func _sync_level_stat(idx: int) -> void:
+    var stat: Dictionary[StringName, int] = SaveGame.get_level_stats(idx)
+
+    if stat[SaveGame.LVL_STAT_STARTS] == 0:
+        stats[idx].hide()
+    elif _show_best_time && stat.get(SaveGame.LVL_STAT_BEST_TIME, -1) >= 0:
+        var balls: int = stat.get(SaveGame.LVL_STAT_BEST_ATTEMPTS, 1)
+        stats[idx].text = "%.1fs (%s ball%s)" % [float(stat[SaveGame.LVL_STAT_BEST_TIME]) / 1000.0, balls, "s" if balls != 1 else ""]
+        stats[idx].show()
+    else:
+        var wins: int = stat[SaveGame.LVL_STAT_COMPLETES]
+        stats[idx].text = "%s / %s win%s" % [wins, stat[SaveGame.LVL_STAT_STARTS], "s" if wins != 1 else ""]
+        stats[idx].show()
 
 func load_level(idx: int) -> void:
     get_tree().change_scene_to_file(levels[idx])
@@ -71,3 +90,7 @@ func _on_texture_button_button_down(btn: BaseButton) -> void:
 
 func _on_timer_timeout() -> void:
     guillotine.fall_blade()
+
+    _show_best_time = !_show_best_time
+    for idx in levels.size():
+        _sync_level_stat(idx)

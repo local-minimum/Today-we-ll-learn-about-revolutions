@@ -8,4 +8,4 @@ class_name LevelUI
 func _ready() -> void:
     respawn_hint.hide()
     settings_hint.hide()
-    no_checkpoints.visible = !Level.use_checkpoints
+    no_checkpoints.visible = !RevolutionSettings.use_checkpoints

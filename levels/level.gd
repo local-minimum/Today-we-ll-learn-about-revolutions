@@ -1,22 +1,11 @@
 extends Node3D
 class_name Level
 
-static var use_checkpoints: bool = true:
-    set(value):
-        use_checkpoints = value
-        if active:
-            active._level_ui.no_checkpoints.visible = !value
+static func toggle_checkpoints(use_checkpoints: bool) -> void:
+    if active:
+        active._level_ui.no_checkpoints.visible = !use_checkpoints
 
 static var active: Level
-
-static var _highest_level_completed: int = -1
-static var _highest_level_revealed: int = -1
-
-static func may_select_level(idx: int) -> bool:
-    return idx <= _highest_level_completed + 1
-
-static func may_display_level_name(idx: int) -> bool:
-    return idx <= _highest_level_revealed
 
 enum LevelId {
     FRENCH = 0,
@@ -48,13 +37,16 @@ enum LevelId {
 
 @export var _skip_icon: SkipIcon
 
+var _play_start: int
+var _attempts: int
+
 func _ready() -> void:
     active = self
     set_process_input(false)
     set_process(false)
 
     _skip_icon.hide()
-    _highest_level_revealed = maxi(_highest_level_revealed, _level_id)
+    SaveGame.record_started(_level_id)
 
     board.refuse_inputs = true
     board.game_completed.connect(_on_game_completed)
@@ -89,6 +81,12 @@ func _on_ball_waiting_for_player() -> void:
 func _on_ball_in_play(ball: PlayerBall) -> void:
     _show_respawn_hint = false
     _level_ui.respawn_hint.hide()
+
+    _attempts = ball.attempts
+
+    if ball.attempts == 1:
+        _play_start = Time.get_ticks_msec()
+
     if ball.attempts == 4 || ball.attempts == 8 || ball.attempts == 13:
         _level_ui.settings_hint.show()
         await get_tree().create_timer(6.0).timeout
@@ -98,8 +96,8 @@ func _on_game_completed() -> void:
     if !_dialog_completed:
         _enable_skip.call_deferred()
 
-
-    _highest_level_completed = maxi(_highest_level_completed, _level_id)
+    var play_time: int = Time.get_ticks_msec() - _play_start
+    SaveGame.record_completed(_level_id, _attempts, play_time)
     _game_completed = true
 
     if _dialog_completed:

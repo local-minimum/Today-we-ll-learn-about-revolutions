@@ -24,7 +24,7 @@ const _TILT_SENSE: StringName = "%stilt-sense" % _ROOT
 static var use_checkpoints: bool = true:
     set(value):
         use_checkpoints = value
-        Level.use_checkpoints = value
+        Level.toggle_checkpoints(value)
 
         if !_syncing:
             await SettingsProvider.get_tree().create_timer(_DEBOUNCE_TIME).timeout

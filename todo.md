@@ -19,7 +19,7 @@
 - [x] Add info about traffic cones in the settings after 4-5 deaths without progressing to next checkpoint
 - [x] Add menu on start screen too!
 - [x] Save settings
-- [ ] Save progress (unlocked levels, record times and number of resets (w/ & w/o checkpoints))
+- [x] Save progress (unlocked levels, record times and number of resets ~(w/ & w/o checkpoints)~)
 - [ ] Make menu main scene grab focus a bit clearer
 
 # Settings

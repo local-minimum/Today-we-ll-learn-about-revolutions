@@ -85,3 +85,7 @@ func set_valuef(key: String, value: float) -> void:
 func remove_key(key: String) -> void:
     super.remove_key(key)
     _store_cache()
+
+func clear() -> void:
+    super.clear()
+    _store_cache()

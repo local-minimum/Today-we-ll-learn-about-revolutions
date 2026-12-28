@@ -80,7 +80,7 @@ background_color = Color(0.32365823, 0.18326947, 0.09294509, 1)
 [sub_resource type="SphereShape3D" id="SphereShape3D_sed06"]
 radius = 0.08
 
-[node name="Menu" type="Control" unique_id=1042208643 node_paths=PackedStringArray("unknown_buttons", "known_buttons", "guillotine")]
+[node name="Menu" type="Control" unique_id=1042208643 node_paths=PackedStringArray("unknown_buttons", "known_buttons", "stats", "guillotine")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -94,8 +94,9 @@ script = ExtResource("1_2pivk")
 _pause_menu = ExtResource("2_tkn14")
 unlock_level = -1
 levels = Array[String](["uid://mhcx5215l3cd", "uid://bh4rfvcpakn7r", "uid://bdmaun7gxy2dy", "uid://c4vlvluu3pmpu"])
-unknown_buttons = [NodePath("MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton"), NodePath("MarginContainer/Level Selection/HBoxContainer/IndustrialTextureButton"), NodePath("MarginContainer/Level Selection/HBoxContainer/69TextureButton"), NodePath("MarginContainer/Level Selection/HBoxContainer/DDRTextureButton")]
-known_buttons = [NodePath("MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton2"), NodePath("MarginContainer/Level Selection/HBoxContainer/IndustrialTextureButton2"), NodePath("MarginContainer/Level Selection/HBoxContainer/69TextureButton2"), NodePath("MarginContainer/Level Selection/HBoxContainer/DDRTextureButton2")]
+unknown_buttons = [NodePath("MarginContainer/Level Selection/HBoxContainer/French VBox/FrenchTextureButton"), NodePath("MarginContainer/Level Selection/HBoxContainer/Industrial VBox/IndustrialTextureButton"), NodePath("MarginContainer/Level Selection/HBoxContainer/69 Vbox/69TextureButton"), NodePath("MarginContainer/Level Selection/HBoxContainer/DDR VBox/DDRTextureButton")]
+known_buttons = [NodePath("MarginContainer/Level Selection/HBoxContainer/French VBox/FrenchTextureButton2"), NodePath("MarginContainer/Level Selection/HBoxContainer/Industrial VBox/IndustrialTextureButton2"), NodePath("MarginContainer/Level Selection/HBoxContainer/69 Vbox/69TextureButton2"), NodePath("MarginContainer/Level Selection/HBoxContainer/DDR VBox/DDRTextureButton2")]
+stats = [NodePath("MarginContainer/Level Selection/HBoxContainer/French VBox/French Stats"), NodePath("MarginContainer/Level Selection/HBoxContainer/Industrial VBox/Industrial Stats"), NodePath("MarginContainer/Level Selection/HBoxContainer/69 Vbox/69 Stats"), NodePath("MarginContainer/Level Selection/HBoxContainer/DDR VBox/DDR Stats")]
 music = "uid://dxb1r10424kvj"
 guillotine = NodePath("3D/Guilliotine")
 
@@ -212,12 +213,17 @@ layout_mode = 2
 size_flags_vertical = 8
 alignment = 1
 
-[node name="FrenchTextureButton" type="TextureButton" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=2019211454]
+[node name="French VBox" type="VBoxContainer" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=1807398526]
+layout_mode = 2
+
+[node name="FrenchTextureButton" type="TextureButton" parent="MarginContainer/Level Selection/HBoxContainer/French VBox" unique_id=2019211454]
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 texture_normal = ExtResource("6_rt1jo")
 
-[node name="Label" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton" unique_id=805289576]
+[node name="Label" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/French VBox/FrenchTextureButton" unique_id=805289576]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -228,13 +234,15 @@ text = "17XX"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FrenchTextureButton2" type="TextureButton" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=2079703989]
+[node name="FrenchTextureButton2" type="TextureButton" parent="MarginContainer/Level Selection/HBoxContainer/French VBox" unique_id=2079703989]
 visible = false
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 texture_normal = ExtResource("6_rt1jo")
 
-[node name="Label" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton2" unique_id=1138809460]
+[node name="Label" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/French VBox/FrenchTextureButton2" unique_id=1138809460]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -246,12 +254,22 @@ French"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="IndustrialTextureButton" type="TextureButton" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=655683671]
+[node name="French Stats" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/French VBox" unique_id=206053768]
+layout_mode = 2
+text = "122.0s / 1 ball"
+horizontal_alignment = 1
+
+[node name="Industrial VBox" type="VBoxContainer" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=1087010087]
+layout_mode = 2
+
+[node name="IndustrialTextureButton" type="TextureButton" parent="MarginContainer/Level Selection/HBoxContainer/Industrial VBox" unique_id=655683671]
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 texture_normal = ExtResource("6_rt1jo")
 
-[node name="Label" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/IndustrialTextureButton" unique_id=376768805]
+[node name="Label" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/Industrial VBox/IndustrialTextureButton" unique_id=376768805]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -262,13 +280,15 @@ text = "18XX"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="IndustrialTextureButton2" type="TextureButton" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=1344692500]
+[node name="IndustrialTextureButton2" type="TextureButton" parent="MarginContainer/Level Selection/HBoxContainer/Industrial VBox" unique_id=1344692500]
 visible = false
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 texture_normal = ExtResource("6_rt1jo")
 
-[node name="Label" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/IndustrialTextureButton2" unique_id=110194967]
+[node name="Label" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/Industrial VBox/IndustrialTextureButton2" unique_id=110194967]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -280,12 +300,22 @@ Industrial"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="69TextureButton" type="TextureButton" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=45555403]
+[node name="Industrial Stats" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/Industrial VBox" unique_id=83431342]
+layout_mode = 2
+text = "122.0s / 1 ball"
+horizontal_alignment = 1
+
+[node name="69 Vbox" type="VBoxContainer" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=1575447172]
+layout_mode = 2
+
+[node name="69TextureButton" type="TextureButton" parent="MarginContainer/Level Selection/HBoxContainer/69 Vbox" unique_id=45555403]
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 texture_normal = ExtResource("6_rt1jo")
 
-[node name="Label" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/69TextureButton" unique_id=1285600420]
+[node name="Label" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/69 Vbox/69TextureButton" unique_id=1285600420]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -296,13 +326,15 @@ text = "19XX"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="69TextureButton2" type="TextureButton" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=1421688042]
+[node name="69TextureButton2" type="TextureButton" parent="MarginContainer/Level Selection/HBoxContainer/69 Vbox" unique_id=1421688042]
 visible = false
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 texture_normal = ExtResource("6_rt1jo")
 
-[node name="Label" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/69TextureButton2" unique_id=1133872777]
+[node name="Label" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/69 Vbox/69TextureButton2" unique_id=1133872777]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -314,12 +346,22 @@ Women's Lib"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DDRTextureButton" type="TextureButton" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=208726870]
+[node name="69 Stats" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/69 Vbox" unique_id=1276103702]
+layout_mode = 2
+text = "122.0s / 1 ball"
+horizontal_alignment = 1
+
+[node name="DDR VBox" type="VBoxContainer" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=331309649]
+layout_mode = 2
+
+[node name="DDRTextureButton" type="TextureButton" parent="MarginContainer/Level Selection/HBoxContainer/DDR VBox" unique_id=208726870]
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 texture_normal = ExtResource("6_rt1jo")
 
-[node name="Label" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/DDRTextureButton" unique_id=48471512]
+[node name="Label" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/DDR VBox/DDRTextureButton" unique_id=48471512]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -330,13 +372,15 @@ text = "19XX"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DDRTextureButton2" type="TextureButton" parent="MarginContainer/Level Selection/HBoxContainer" unique_id=580414241]
+[node name="DDRTextureButton2" type="TextureButton" parent="MarginContainer/Level Selection/HBoxContainer/DDR VBox" unique_id=580414241]
 visible = false
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 texture_normal = ExtResource("6_rt1jo")
 
-[node name="Label" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/DDRTextureButton2" unique_id=1184801223]
+[node name="Label" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/DDR VBox/DDRTextureButton2" unique_id=1184801223]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -347,6 +391,11 @@ text = "1998/9
 DDR"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="DDR Stats" type="Label" parent="MarginContainer/Level Selection/HBoxContainer/DDR VBox" unique_id=1808318853]
+layout_mode = 2
+text = "122.0s / 1 ball"
+horizontal_alignment = 1
 
 [node name="Short Credits" type="Label" parent="MarginContainer" unique_id=1533926127]
 layout_mode = 2
@@ -427,28 +476,28 @@ shape = SubResource("SphereShape3D_sed06")
 [connection signal="mouse_entered" from="MarginContainer/Level Selection/MarginContainer/Settings Button" to="." method="_on_texture_button_mouse_entered" flags=18]
 [connection signal="mouse_exited" from="MarginContainer/Level Selection/MarginContainer/Settings Button" to="." method="_on_texture_button_mouse_exited" flags=18]
 [connection signal="pressed" from="MarginContainer/Level Selection/MarginContainer/Settings Button" to="." method="_on_press_settings"]
-[connection signal="button_down" from="MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton" to="." method="_on_texture_button_button_down" flags=18]
-[connection signal="mouse_entered" from="MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton" to="." method="_on_texture_button_mouse_entered" flags=18]
-[connection signal="mouse_exited" from="MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton" to="." method="_on_texture_button_mouse_exited" flags=18]
-[connection signal="button_down" from="MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton2" to="." method="_on_texture_button_button_down" flags=18]
-[connection signal="mouse_entered" from="MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton2" to="." method="_on_texture_button_mouse_entered" flags=18]
-[connection signal="mouse_exited" from="MarginContainer/Level Selection/HBoxContainer/FrenchTextureButton2" to="." method="_on_texture_button_mouse_exited" flags=18]
-[connection signal="button_down" from="MarginContainer/Level Selection/HBoxContainer/IndustrialTextureButton" to="." method="_on_texture_button_button_down" flags=18]
-[connection signal="mouse_entered" from="MarginContainer/Level Selection/HBoxContainer/IndustrialTextureButton" to="." method="_on_texture_button_mouse_entered" flags=18]
-[connection signal="mouse_exited" from="MarginContainer/Level Selection/HBoxContainer/IndustrialTextureButton" to="." method="_on_texture_button_mouse_exited" flags=18]
-[connection signal="button_down" from="MarginContainer/Level Selection/HBoxContainer/IndustrialTextureButton2" to="." method="_on_texture_button_button_down" flags=18]
-[connection signal="mouse_entered" from="MarginContainer/Level Selection/HBoxContainer/IndustrialTextureButton2" to="." method="_on_texture_button_mouse_entered" flags=18]
-[connection signal="mouse_exited" from="MarginContainer/Level Selection/HBoxContainer/IndustrialTextureButton2" to="." method="_on_texture_button_mouse_exited" flags=18]
-[connection signal="button_down" from="MarginContainer/Level Selection/HBoxContainer/69TextureButton" to="." method="_on_texture_button_button_down" flags=18]
-[connection signal="mouse_entered" from="MarginContainer/Level Selection/HBoxContainer/69TextureButton" to="." method="_on_texture_button_mouse_entered" flags=18]
-[connection signal="mouse_exited" from="MarginContainer/Level Selection/HBoxContainer/69TextureButton" to="." method="_on_texture_button_mouse_exited" flags=18]
-[connection signal="button_down" from="MarginContainer/Level Selection/HBoxContainer/69TextureButton2" to="." method="_on_texture_button_button_down" flags=18]
-[connection signal="mouse_entered" from="MarginContainer/Level Selection/HBoxContainer/69TextureButton2" to="." method="_on_texture_button_mouse_entered" flags=18]
-[connection signal="mouse_exited" from="MarginContainer/Level Selection/HBoxContainer/69TextureButton2" to="." method="_on_texture_button_mouse_exited" flags=18]
-[connection signal="button_down" from="MarginContainer/Level Selection/HBoxContainer/DDRTextureButton" to="." method="_on_texture_button_button_down" flags=18]
-[connection signal="mouse_entered" from="MarginContainer/Level Selection/HBoxContainer/DDRTextureButton" to="." method="_on_texture_button_mouse_entered" flags=18]
-[connection signal="mouse_exited" from="MarginContainer/Level Selection/HBoxContainer/DDRTextureButton" to="." method="_on_texture_button_mouse_exited" flags=18]
-[connection signal="button_down" from="MarginContainer/Level Selection/HBoxContainer/DDRTextureButton2" to="." method="_on_texture_button_button_down" flags=18]
-[connection signal="mouse_entered" from="MarginContainer/Level Selection/HBoxContainer/DDRTextureButton2" to="." method="_on_texture_button_mouse_entered" flags=18]
-[connection signal="mouse_exited" from="MarginContainer/Level Selection/HBoxContainer/DDRTextureButton2" to="." method="_on_texture_button_mouse_exited" flags=18]
+[connection signal="button_down" from="MarginContainer/Level Selection/HBoxContainer/French VBox/FrenchTextureButton" to="." method="_on_texture_button_button_down" flags=18]
+[connection signal="mouse_entered" from="MarginContainer/Level Selection/HBoxContainer/French VBox/FrenchTextureButton" to="." method="_on_texture_button_mouse_entered" flags=18]
+[connection signal="mouse_exited" from="MarginContainer/Level Selection/HBoxContainer/French VBox/FrenchTextureButton" to="." method="_on_texture_button_mouse_exited" flags=18]
+[connection signal="button_down" from="MarginContainer/Level Selection/HBoxContainer/French VBox/FrenchTextureButton2" to="." method="_on_texture_button_button_down" flags=18]
+[connection signal="mouse_entered" from="MarginContainer/Level Selection/HBoxContainer/French VBox/FrenchTextureButton2" to="." method="_on_texture_button_mouse_entered" flags=18]
+[connection signal="mouse_exited" from="MarginContainer/Level Selection/HBoxContainer/French VBox/FrenchTextureButton2" to="." method="_on_texture_button_mouse_exited" flags=18]
+[connection signal="button_down" from="MarginContainer/Level Selection/HBoxContainer/Industrial VBox/IndustrialTextureButton" to="." method="_on_texture_button_button_down" flags=18]
+[connection signal="mouse_entered" from="MarginContainer/Level Selection/HBoxContainer/Industrial VBox/IndustrialTextureButton" to="." method="_on_texture_button_mouse_entered" flags=18]
+[connection signal="mouse_exited" from="MarginContainer/Level Selection/HBoxContainer/Industrial VBox/IndustrialTextureButton" to="." method="_on_texture_button_mouse_exited" flags=18]
+[connection signal="button_down" from="MarginContainer/Level Selection/HBoxContainer/Industrial VBox/IndustrialTextureButton2" to="." method="_on_texture_button_button_down" flags=18]
+[connection signal="mouse_entered" from="MarginContainer/Level Selection/HBoxContainer/Industrial VBox/IndustrialTextureButton2" to="." method="_on_texture_button_mouse_entered" flags=18]
+[connection signal="mouse_exited" from="MarginContainer/Level Selection/HBoxContainer/Industrial VBox/IndustrialTextureButton2" to="." method="_on_texture_button_mouse_exited" flags=18]
+[connection signal="button_down" from="MarginContainer/Level Selection/HBoxContainer/69 Vbox/69TextureButton" to="." method="_on_texture_button_button_down" flags=18]
+[connection signal="mouse_entered" from="MarginContainer/Level Selection/HBoxContainer/69 Vbox/69TextureButton" to="." method="_on_texture_button_mouse_entered" flags=18]
+[connection signal="mouse_exited" from="MarginContainer/Level Selection/HBoxContainer/69 Vbox/69TextureButton" to="." method="_on_texture_button_mouse_exited" flags=18]
+[connection signal="button_down" from="MarginContainer/Level Selection/HBoxContainer/69 Vbox/69TextureButton2" to="." method="_on_texture_button_button_down" flags=18]
+[connection signal="mouse_entered" from="MarginContainer/Level Selection/HBoxContainer/69 Vbox/69TextureButton2" to="." method="_on_texture_button_mouse_entered" flags=18]
+[connection signal="mouse_exited" from="MarginContainer/Level Selection/HBoxContainer/69 Vbox/69TextureButton2" to="." method="_on_texture_button_mouse_exited" flags=18]
+[connection signal="button_down" from="MarginContainer/Level Selection/HBoxContainer/DDR VBox/DDRTextureButton" to="." method="_on_texture_button_button_down" flags=18]
+[connection signal="mouse_entered" from="MarginContainer/Level Selection/HBoxContainer/DDR VBox/DDRTextureButton" to="." method="_on_texture_button_mouse_entered" flags=18]
+[connection signal="mouse_exited" from="MarginContainer/Level Selection/HBoxContainer/DDR VBox/DDRTextureButton" to="." method="_on_texture_button_mouse_exited" flags=18]
+[connection signal="button_down" from="MarginContainer/Level Selection/HBoxContainer/DDR VBox/DDRTextureButton2" to="." method="_on_texture_button_button_down" flags=18]
+[connection signal="mouse_entered" from="MarginContainer/Level Selection/HBoxContainer/DDR VBox/DDRTextureButton2" to="." method="_on_texture_button_mouse_entered" flags=18]
+[connection signal="mouse_exited" from="MarginContainer/Level Selection/HBoxContainer/DDR VBox/DDRTextureButton2" to="." method="_on_texture_button_mouse_exited" flags=18]
 [connection signal="timeout" from="GuillotineTimer" to="." method="_on_timer_timeout"]

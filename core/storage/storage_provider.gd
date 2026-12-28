@@ -42,3 +42,6 @@ func remove_key(key: String) -> void:
     @warning_ignore_start("return_value_discarded")
     _cache.erase(key)
     @warning_ignore_restore("return_value_discarded")
+
+func clear() -> void:
+    _cache.clear()
