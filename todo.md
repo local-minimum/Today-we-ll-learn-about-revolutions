@@ -16,7 +16,7 @@
 - [x] Don't show skip star if you have completed poem and don't show for first fractions of second
 - [x] Frozen ball at end may be inside board because of frozen
 - [x] Clean up subs code so it doesn't mess with pause menu (go other way around)!
-- [ ] Add info about traffic cones in the settings after 4-5 deaths without progressing to next checkpoint
+- [x] Add info about traffic cones in the settings after 4-5 deaths without progressing to next checkpoint
 - [x] Add menu on start screen too!
 - [ ] Save settings
 - [ ] Save progress (unlocked levels, record times and number of resets (w/ & w/o checkpoints))

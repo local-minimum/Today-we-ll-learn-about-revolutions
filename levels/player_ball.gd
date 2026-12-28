@@ -7,6 +7,7 @@ class_name PlayerBall
 var _playing_sfx: String
 var in_play: bool
 var target: Node3D
+var attempts: int
 
 func _ready() -> void:
     body_entered.connect(_on_body_enter)

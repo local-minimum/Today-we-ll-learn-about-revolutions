@@ -3,6 +3,13 @@
 [ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="1_cqvxw"]
 [ext_resource type="Script" uid="uid://bqxnvtlx2m4au" path="res://levels/primitives/level_ui.gd" id="1_gi1by"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_cqvxw"]
+font = ExtResource("1_cqvxw")
+font_size = 48
+font_color = Color(0.8534494, 0.8534493, 0.8534493, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.9137255)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpkql"]
 content_margin_left = 10.0
 content_margin_top = 10.0
@@ -15,18 +22,12 @@ font = ExtResource("1_cqvxw")
 font_size = 48
 font_color = Color(0.8534494, 0.8534493, 0.8534493, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_cqvxw"]
-font = ExtResource("1_cqvxw")
-font_size = 48
-font_color = Color(0.8534494, 0.8534493, 0.8534493, 1)
-outline_size = 3
-outline_color = Color(0, 0, 0, 0.9137255)
-
-[node name="Level UI" type="CanvasLayer" unique_id=1874979274 node_paths=PackedStringArray("respawn_hint", "no_checkpoints")]
+[node name="Level UI" type="CanvasLayer" unique_id=1874979274 node_paths=PackedStringArray("respawn_hint", "no_checkpoints", "settings_hint")]
 layer = 0
 script = ExtResource("1_gi1by")
-respawn_hint = NodePath("MarginContainer/Respawn Hint Bg")
+respawn_hint = NodePath("MarginContainer/VBoxContainer/Respawn Hint Bg")
 no_checkpoints = NodePath("MarginContainer/No Checkpoints")
+settings_hint = NodePath("MarginContainer/VBoxContainer/Settings Hint Bg")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=239222152]
 anchors_preset = 15
@@ -40,13 +41,28 @@ theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 30
 
-[node name="Respawn Hint Bg" type="PanelContainer" parent="MarginContainer" unique_id=1817940301]
+[node name="No Checkpoints" type="Label" parent="MarginContainer" unique_id=1088301854]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "No checkponts!"
+label_settings = SubResource("LabelSettings_cqvxw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1529972193]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 20
+
+[node name="Respawn Hint Bg" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1817940301]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_hpkql")
 
-[node name="Respawn Hint" type="Label" parent="MarginContainer/Respawn Hint Bg" unique_id=1185885164]
+[node name="Respawn Hint" type="Label" parent="MarginContainer/VBoxContainer/Respawn Hint Bg" unique_id=1185885164]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Respawn Ball: [Space] / [R] / [Controller A]"
@@ -54,11 +70,17 @@ label_settings = SubResource("LabelSettings_ad7uw")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="No Checkpoints" type="Label" parent="MarginContainer" unique_id=1088301854]
+[node name="Settings Hint Bg" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=595403034]
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 4
 size_flags_vertical = 0
-text = "No checkponts!"
-label_settings = SubResource("LabelSettings_cqvxw")
+theme_override_styles/panel = SubResource("StyleBoxFlat_hpkql")
+
+[node name="Settings Hint" type="Label" parent="MarginContainer/VBoxContainer/Settings Hint Bg" unique_id=1903484582]
+layout_mode = 2
+size_flags_vertical = 0
+text = "There are options in the pause menu
+that will make progressing easier!"
+label_settings = SubResource("LabelSettings_ad7uw")
 horizontal_alignment = 1
 vertical_alignment = 1

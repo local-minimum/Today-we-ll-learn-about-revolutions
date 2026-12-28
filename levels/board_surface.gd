@@ -69,6 +69,7 @@ func put_ball_into_play(ball: PlayerBall) -> void:
     ball.angular_velocity = Vector3.ZERO
     ball.global_position = _get_spawn_point().global_position
     ball.in_play = true
+    ball.attempts += 1
 
 static func get_board_parent(node: Node) -> BoardSurface:
     if node is BoardSurface:

@@ -86,9 +86,13 @@ func _on_ball_waiting_for_player() -> void:
     if _show_respawn_hint:
         _level_ui.respawn_hint.show()
 
-func _on_ball_in_play() -> void:
+func _on_ball_in_play(ball: PlayerBall) -> void:
     _show_respawn_hint = false
     _level_ui.respawn_hint.hide()
+    if ball.attempts == 4 || ball.attempts == 8 || ball.attempts == 13:
+        _level_ui.settings_hint.show()
+        await get_tree().create_timer(6.0).timeout
+        _level_ui.settings_hint.hide()
 
 func _on_game_completed() -> void:
     if !_dialog_completed:

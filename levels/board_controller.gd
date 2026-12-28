@@ -13,7 +13,7 @@ static var active: BoardController
 signal on_restore_game()
 signal game_completed()
 signal ball_waiting_for_player()
-signal ball_in_play()
+signal ball_in_play(ball: PlayerBall)
 
 @export var _pause_menu: PackedScene
 @export var _ball: PlayerBall
@@ -84,7 +84,7 @@ func _on_ball_entered_tray() -> void:
     ball_waiting_for_player.emit()
 
 func _on_ball_exited_tray() -> void:
-    ball_in_play.emit()
+    ball_in_play.emit(_ball)
 
 func _impulse_ball() -> void:
     if !_ball || !_ball.in_play:
