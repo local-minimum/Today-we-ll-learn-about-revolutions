@@ -15,6 +15,8 @@ class_name PauseMenu
 @export var status: Label
 @export_file("*.tscn") var main_menu: String
 
+var _return_focus_to: Control
+
 func _ready() -> void:
     _sync()
 
@@ -84,6 +86,8 @@ func _on_volume_change(value: float, slider: HSlider) -> void:
 
 func _on_resume() -> void:
     get_tree().paused = false
+    if _return_focus_to:
+        _return_focus_to.grab_focus.call_deferred()
     queue_free()
 
 func _on_main_menu() -> void:
@@ -91,7 +95,8 @@ func _on_main_menu() -> void:
     get_tree().paused = false
     get_tree().change_scene_to_file(main_menu)
 
-func as_settings() -> void:
+func as_settings(by_control: Control) -> void:
     status.text = "Settings"
     main_menu_btn.hide()
     resume_btn.text = "Back"
+    _return_focus_to = by_control

@@ -20,7 +20,7 @@
 - [x] Add menu on start screen too!
 - [x] Save settings
 - [x] Save progress (unlocked levels, record times and number of resets ~(w/ & w/o checkpoints)~)
-- [ ] Make menu main scene grab focus a bit clearer
+- [x] Make menu main scene grab focus a bit clearer
 
 # Settings
 - [x] Tilt speed
@@ -32,6 +32,8 @@
 - [x] Level selection
 - [x] Current layout don't work in fullscreen
 - [x] Game mode (with/without checkpoins)
+- [ ] Secret bonus level coming soon
+- [ ] Secret bonus level visible if game completed
 
 # France
 - [x] Guilliotine actions
@@ -61,3 +63,8 @@
 
 # Thank you for playing
 - [x] Quiz image!
+- [ ] Bonus level link!
+
+# Bonus level
+- [ ] Stupid maze
+- [ ] Robot clears playing field

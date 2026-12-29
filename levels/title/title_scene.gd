@@ -3,6 +3,7 @@ class_name TitleScene
 
 @export var _pause_menu: PackedScene
 @export var unlock_level: int = 0
+@export var settings_button: TextureButton
 @export_file("*.tscn") var levels: Array[String]
 @export var unknown_buttons: Array[TextureButton]
 @export var known_buttons: Array[TextureButton]
@@ -62,7 +63,7 @@ func _on_press_settings() -> void:
     var menu: PauseMenu = _pause_menu.instantiate()
     add_child(menu)
     get_tree().paused = true
-    menu.as_settings()
+    menu.as_settings(settings_button)
 
 func _on_texture_button_mouse_entered(btn: TextureButton) -> void:
     if btn.disabled:
