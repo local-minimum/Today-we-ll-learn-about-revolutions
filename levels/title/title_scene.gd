@@ -11,6 +11,12 @@ class_name TitleScene
 @export_file("*.ogg") var music: String
 @export var guillotine: Guilliotine
 
+@export var conveyor_ball: RigidBody3D
+@export var conveyor_start_pos: Node3D
+@export var conveyor_A: ConveyorZone
+@export var conveyor_B: ConveyorZone
+@export var conveyor_reset_ball_duration: float = 20.0
+
 func _ready() -> void:
     AudioHub.play_music(music)
 
@@ -95,3 +101,20 @@ func _on_timer_timeout() -> void:
     _show_best_time = !_show_best_time
     for idx in levels.size():
         _sync_level_stat(idx)
+
+
+func _on_conveyor_1_enter_conveyor(body: RigidBody3D) -> void:
+    if body != conveyor_ball:
+        return
+
+    if randf() < 0.5:
+        conveyor_A.active = true
+        conveyor_B.active = false
+    else:
+        conveyor_A.active = false
+        conveyor_B.active = true
+
+    await get_tree().create_timer(conveyor_reset_ball_duration).timeout
+    conveyor_ball.global_position = conveyor_start_pos.global_position
+    conveyor_ball.linear_velocity = Vector3.ZERO
+    conveyor_ball.angular_velocity = Vector3.ZERO

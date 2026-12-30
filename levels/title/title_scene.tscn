@@ -26,6 +26,8 @@
 [ext_resource type="PackedScene" uid="uid://2kw7ibbev68b" path="res://levels/primitives/basic_fence_2_long.tscn" id="24_xivud"]
 [ext_resource type="PackedScene" uid="uid://cmg6w0no33bvx" path="res://levels/primitives/basic_fence_3_long.tscn" id="25_2bb87"]
 [ext_resource type="ArrayMesh" uid="uid://cha02qd8poei1" path="res://levels/french/props/wine/wine.obj" id="27_cup5l"]
+[ext_resource type="Shape3D" uid="uid://dv50pvl5hff6k" path="res://levels/french/board/french_level_collider.tres" id="31_xy0qs"]
+[ext_resource type="Script" uid="uid://cjyirhnarwsbp" path="res://levels/conveyor_zone.gd" id="32_6o4it"]
 [ext_resource type="PackedScene" uid="uid://co7i3xblvs7ir" path="res://levels/primitives/trail_end.tscn" id="34_y7lys"]
 [ext_resource type="PackedScene" uid="uid://w6lt8wqqsrim" path="res://levels/primitives/trail_straight.tscn" id="35_j5prr"]
 [ext_resource type="PackedScene" uid="uid://cks03l26ntd1r" path="res://levels/primitives/trail_turn_left.tscn" id="36_h813b"]
@@ -100,7 +102,31 @@ points = PackedVector3Array(0.09301699, 0.53785676, 0.018814366, -0.10716426, -0
 [sub_resource type="SphereShape3D" id="SphereShape3D_sed06"]
 radius = 0.08
 
-[node name="Title Scene" type="Control" unique_id=1042208643 node_paths=PackedStringArray("settings_button", "unknown_buttons", "known_buttons", "stats", "guillotine")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_dv1yl"]
+size = Vector3(0.16828613, 0.1, 0.38840333)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xy0qs"]
+size = Vector3(0.116040036, 0.1, 0.24309692)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6o4it"]
+size = Vector3(0.116040036, 0.1, 0.32711488)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kt2ba"]
+size = Vector3(0.07803955, 0.1, 0.15929337)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d5rdk"]
+size = Vector3(0.18632965, 0.1, 0.47079164)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_776ek"]
+size = Vector3(0.2853287, 0.1, 0.5684036)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hf1ma"]
+size = Vector3(0.3542053, 0.1, 0.47079164)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_batyp"]
+size = Vector3(0.065, 0.2, 2.5)
+
+[node name="Title Scene" type="Control" unique_id=1042208643 node_paths=PackedStringArray("settings_button", "unknown_buttons", "known_buttons", "stats", "guillotine", "conveyor_ball", "conveyor_start_pos", "conveyor_A", "conveyor_B")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -120,6 +146,11 @@ known_buttons = [NodePath("MarginContainer/Level Selection/HBoxContainer/French 
 stats = [NodePath("MarginContainer/Level Selection/HBoxContainer/French VBox/French Stats"), NodePath("MarginContainer/Level Selection/HBoxContainer/Industrial VBox/Industrial Stats"), NodePath("MarginContainer/Level Selection/HBoxContainer/69 Vbox/69 Stats"), NodePath("MarginContainer/Level Selection/HBoxContainer/DDR VBox/DDR Stats")]
 music = "uid://dxb1r10424kvj"
 guillotine = NodePath("3D/Guilliotine")
+conveyor_ball = NodePath("3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Player Ball")
+conveyor_start_pos = NodePath("3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors/Ball Drop Pos")
+conveyor_A = NodePath("3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors/Conveyor 6")
+conveyor_B = NodePath("3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors/Conveyor 6 alt")
+conveyor_reset_ball_duration = 10.0
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=55900567]
 process_mode = 1
@@ -572,6 +603,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, -0.90000004)
 [node name="Basic Fence 1-long3" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Fences" unique_id=1128518199 instance=ExtResource("23_txepk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, -1.1)
 
+[node name="Basic Fence 1-long6" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Fences" unique_id=1284397371 instance=ExtResource("23_txepk")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.50000006, 0, -0.99222445)
+
 [node name="Basic Fence 1-long4" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Fences" unique_id=1883936394 instance=ExtResource("23_txepk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0, -0.90000004)
 
@@ -891,7 +925,6 @@ transform = Transform3D(0.9674515, 0, 0.2530563, 1.5083332e-08, 1.0000001, -5.76
 collision_layer = 17
 collision_mask = 3
 collision_priority = 100.0
-gravity_scale = 0.0
 can_sleep = false
 continuous_cd = true
 contact_monitor = true
@@ -904,6 +937,146 @@ mesh = ExtResource("15_8u656")
 
 [node name="Player Ball Collision" type="CollisionShape3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Player Ball" unique_id=2112082360]
 shape = SubResource("SphereShape3D_sed06")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=605711002]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/StaticBody3D" unique_id=1574910777]
+shape = ExtResource("31_xy0qs")
+
+[node name="Conveyors" type="Node3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=1876624799]
+
+[node name="Conveyor 1" type="Area3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors" unique_id=2040487815]
+transform = Transform3D(-4.371139e-08, 0, -0.9999998, 0, 0.9999998, 0, 1, 0, -4.371138e-08, 0.28, 0.08000064, -1.0999988)
+collision_layer = 17
+collision_mask = 17
+input_ray_pickable = false
+monitorable = false
+script = ExtResource("32_6o4it")
+_force = 30.0
+metadata/_custom_type_script = "uid://cjyirhnarwsbp"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors/Conveyor 1" unique_id=751528993]
+transform = Transform3D(1, 0, 1.2896506e-12, 0, 1, 0, -1.2896506e-12, 0, 1, 0.012182474, 0, -0.11487967)
+shape = SubResource("BoxShape3D_dv1yl")
+
+[node name="Conveyor 2" type="Area3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors" unique_id=2039294915]
+transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 0.09710179, 0.08000063, -0.97601116)
+collision_layer = 17
+collision_mask = 17
+input_ray_pickable = false
+monitorable = false
+script = ExtResource("32_6o4it")
+_force = 20.0
+metadata/_custom_type_script = "uid://cjyirhnarwsbp"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors/Conveyor 2" unique_id=1180526644]
+transform = Transform3D(1, 0, 1.2896506e-12, 0, 1, 0, -1.2896506e-12, 0, 1, -0.0062867627, 0, -0.08903432)
+shape = SubResource("BoxShape3D_xy0qs")
+
+[node name="Conveyor 3" type="Area3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors" unique_id=1524823221]
+transform = Transform3D(-4.371139e-08, 0, 0.9999998, 0, 0.9999998, 0, -1, 0, -4.371138e-08, 0.2741047, 0.080000624, -0.904184)
+collision_layer = 17
+collision_mask = 17
+input_ray_pickable = false
+monitorable = false
+script = ExtResource("32_6o4it")
+_force = 30.0
+metadata/_custom_type_script = "uid://cjyirhnarwsbp"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors/Conveyor 3" unique_id=1970342723]
+transform = Transform3D(0.99999684, 0, 9.521273e-13, 0, 1, 0, -9.521273e-13, 0, 0.99999684, -0.0062868595, 0, -0.047025323)
+shape = SubResource("BoxShape3D_6o4it")
+
+[node name="Conveyor 4" type="Area3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors" unique_id=1194766457]
+transform = Transform3D(0.9964426, 0, -0.08427413, 0, 0.9999998, 0, 0.08427414, 0, 0.99644244, 0.50583315, 0.080000624, -0.8939227)
+collision_layer = 17
+collision_mask = 17
+input_ray_pickable = false
+monitorable = false
+script = ExtResource("32_6o4it")
+_force = 10.0
+metadata/_custom_type_script = "uid://cjyirhnarwsbp"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors/Conveyor 4" unique_id=861697350]
+transform = Transform3D(0.99999696, 0, 0, 0, 1, 0, 0, 0, 0.99999696, 0.012713462, 0, 0.016507387)
+shape = SubResource("BoxShape3D_kt2ba")
+
+[node name="Conveyor 5" type="Area3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors" unique_id=57449799]
+transform = Transform3D(-4.371139e-08, 0, -0.9999998, 0, 0.99999976, 0, 0.99999994, 0, -4.3711378e-08, 0.27999997, 0.08000088, -0.69639736)
+collision_layer = 17
+collision_mask = 17
+input_ray_pickable = false
+monitorable = false
+script = ExtResource("32_6o4it")
+_force = 25.0
+metadata/_custom_type_script = "uid://cjyirhnarwsbp"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors/Conveyor 5" unique_id=647334978]
+transform = Transform3D(1, 0, 2.046363e-12, 0, 0.9999942, 0, -2.4620306e-12, 0, 0.9999942, -0.005821705, 0, -0.080876485)
+shape = SubResource("BoxShape3D_d5rdk")
+
+[node name="Conveyor 6" type="Area3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors" unique_id=1231052488]
+transform = Transform3D(-0.8660254, 0, -0.49999985, 0, 0.99999976, 0, 0.4999999, 0, -0.86602527, -0.0757159, 0.08000088, -0.74086195)
+collision_layer = 17
+collision_mask = 17
+input_ray_pickable = false
+monitorable = false
+script = ExtResource("32_6o4it")
+_force = 30.0
+metadata/_custom_type_script = "uid://cjyirhnarwsbp"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors/Conveyor 6" unique_id=113538410]
+transform = Transform3D(0.9999999, 0, -1.1920929e-07, 0, 0.9999903, 0, -1.7881393e-07, 0, 0.9999997, 0.06711531, 0, 0.031682253)
+shape = SubResource("BoxShape3D_776ek")
+
+[node name="Conveyor 6 alt" type="Area3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors" unique_id=685619531]
+transform = Transform3D(-0.9074922, 0, 0.42006868, 0, 0.99999976, 0, -0.42006868, 0, -0.9074921, -0.135046, 0.08000088, -0.75133187)
+collision_layer = 17
+collision_mask = 17
+input_ray_pickable = false
+monitorable = false
+script = ExtResource("32_6o4it")
+_force = 70.0
+metadata/_custom_type_script = "uid://cjyirhnarwsbp"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors/Conveyor 6 alt" unique_id=1477686064]
+transform = Transform3D(0.94451463, 0, -0.32848814, 0, 1, 0, 0.32849059, 0, 0.94451153, 0.06102538, 0, -0.07368541)
+shape = SubResource("BoxShape3D_hf1ma")
+
+[node name="Conveyor 7" type="Area3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors" unique_id=1627058213]
+transform = Transform3D(-4.371139e-08, 0, -0.9999998, 0, 0.9999997, 0, 0.9999999, 0, -4.3711374e-08, -0.40148845, 0.080001116, -1.0999979)
+collision_layer = 17
+collision_mask = 17
+input_ray_pickable = false
+monitorable = false
+script = ExtResource("32_6o4it")
+_force = 30.0
+metadata/_custom_type_script = "uid://cjyirhnarwsbp"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors/Conveyor 7" unique_id=1545625740]
+transform = Transform3D(1, 0, 1.2896506e-12, 0, 1, 0, -1.2896506e-12, 0, 1, 0.012182474, 0, -0.016442344)
+shape = SubResource("BoxShape3D_dv1yl")
+
+[node name="Ball Drop Pos" type="Node3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors" unique_id=1006892929]
+transform = Transform3D(0.9674515, 0, 0.2530563, 1.508333e-08, 1, -5.7664607e-08, -0.2530563, 5.9604645e-08, 0.9674516, 0.5011244, 0.11519289, -1.0998691)
+
+[node name="Inner Frame Body" type="StaticBody3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame" unique_id=955866665]
+
+[node name="Inner Frame West" type="CollisionShape3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Inner Frame Body" unique_id=1281878159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.232, 0.075, 0)
+shape = SubResource("BoxShape3D_batyp")
+
+[node name="Inner Frame East" type="CollisionShape3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Inner Frame Body" unique_id=420107727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.232, 0.075, 0)
+shape = SubResource("BoxShape3D_batyp")
+
+[node name="Inner Frame North" type="CollisionShape3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Inner Frame Body" unique_id=1400271305]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.075, -1.232)
+shape = SubResource("BoxShape3D_batyp")
+
+[node name="Inner Frame South" type="CollisionShape3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Inner Frame Body" unique_id=390384162]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.075, 1.232)
+shape = SubResource("BoxShape3D_batyp")
 
 [node name="WheelFront" type="MeshInstance3D" parent="3D/GameBox/OuterBox" unique_id=2049004864]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 1.585)
@@ -965,3 +1138,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2226734, -0.83485186, 1.574
 [connection signal="mouse_entered" from="MarginContainer/Level Selection/HBoxContainer/DDR VBox/DDRTextureButton2" to="." method="_on_texture_button_mouse_entered" flags=18]
 [connection signal="mouse_exited" from="MarginContainer/Level Selection/HBoxContainer/DDR VBox/DDRTextureButton2" to="." method="_on_texture_button_mouse_exited" flags=18]
 [connection signal="timeout" from="GuillotineTimer" to="." method="_on_timer_timeout"]
+[connection signal="enter_conveyor" from="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Conveyors/Conveyor 1" to="." method="_on_conveyor_1_enter_conveyor"]
