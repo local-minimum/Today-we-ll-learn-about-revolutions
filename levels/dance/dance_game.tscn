@@ -286,6 +286,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0812474, 5.9604645e-08, -1.
 _speed = 0.75
 _checkpoints = [NodePath("../../Board Surface/MovableHole Path 4/Pt 3"), NodePath("../../Board Surface/MovableHole Path 4/Pt 4"), NodePath("../../Board Surface/MovableHole Path 4/Pt 1"), NodePath("../../Board Surface/MovableHole Path 4/Pt 2")]
 _checkpoint_rest = 1.5
+level = 2
 
 [node name="Board Surface" type="CSGBox3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame" unique_id=147474440 node_paths=PackedStringArray("start_point", "_board_collision_shape", "_movable_holes", "_trail_start")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0019834042, 0, 0)
@@ -307,21 +308,25 @@ shape = SubResource("ConcavePolygonShape3D_80jft")
 
 [node name="HoleShape2" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=986036004 instance=ExtResource("5_vfuxa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6987525, 5.9604645e-08, -0.1954633)
+level = 2
 
 [node name="HoleShape6" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=1185633653 instance=ExtResource("5_vfuxa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10124749, 5.9604645e-08, -0.5954633)
 
 [node name="HoleShape7" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=640456186 instance=ExtResource("5_vfuxa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0987525, 5.9604645e-08, -1.0954633)
+level = 2
 
 [node name="HoleShape3" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=2019281149 instance=ExtResource("5_vfuxa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0987525, 5.9604645e-08, 0.004536703)
+level = 2
 
 [node name="HoleShape4" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=51741941 instance=ExtResource("5_vfuxa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10124755, 5.9604645e-08, 0.6045367)
 
 [node name="HoleShape5" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=1486104451 instance=ExtResource("5_vfuxa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09875244, 5.9604645e-08, 1.1045368)
+level = 2
 
 [node name="Ball Spawn" type="Node3D" parent="GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=1199372789]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099999994, 0.2, 0)

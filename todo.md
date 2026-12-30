@@ -33,9 +33,8 @@
 - [x] Level selection
 - [x] Current layout don't work in fullscreen
 - [x] Game mode (with/without checkpoins)
-- [ ] Text on bottle
-- [ ] Moving ball
-- [ ] Secret bonus level coming soon
+- [x] Text on bottle
+- [x] Moving ball
 - [ ] Secret bonus level visible if game completed
 
 # France
@@ -63,6 +62,7 @@
 # DDR
 - [x] Force zone on machine
 - [x] Replace basic fences with something
+- [x] Hole covers some is all!!
 
 # Thank you for playing
 - [x] Quiz image!
