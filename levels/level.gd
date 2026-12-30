@@ -46,7 +46,6 @@ func _ready() -> void:
     set_process(false)
 
     _skip_icon.hide()
-    SaveGame.record_started(_level_id)
 
     board.refuse_inputs = true
     board.game_completed.connect(_on_game_completed)
@@ -85,6 +84,7 @@ func _on_ball_in_play(ball: PlayerBall) -> void:
     _attempts = ball.attempts
 
     if ball.attempts == 1:
+        SaveGame.record_started(_level_id)
         _play_start = Time.get_ticks_msec()
 
     var progress_attempts: int = ball.get_progress_attempts()
