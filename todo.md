@@ -21,6 +21,7 @@
 - [x] Save settings
 - [x] Save progress (unlocked levels, record times and number of resets ~(w/ & w/o checkpoints)~)
 - [x] Make menu main scene grab focus a bit clearer
+- [x] Only inform about settings if no progress
 
 # Settings
 - [x] Tilt speed

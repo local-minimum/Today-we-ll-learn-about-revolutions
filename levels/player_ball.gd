@@ -7,7 +7,14 @@ class_name PlayerBall
 var _playing_sfx: String
 var in_play: bool
 var target: Node3D
-var attempts: int
+var attempts: int:
+    set(value):
+        var delta: int = value - attempts
+        attempts = value
+        if delta > 0:
+            _progress_attempts += delta
+
+var _progress_attempts: int
 
 func _ready() -> void:
     body_entered.connect(_on_body_enter)
@@ -20,6 +27,12 @@ func _on_sfx_finished(sfx: String) -> void:
 func _on_body_enter(body: Node) -> void:
     if body is RemovableThing:
         (body as RemovableThing).collide(self)
+
+func reset_progress_attempts() -> void:
+    _progress_attempts = 1
+
+func get_progress_attempts() -> int:
+    return _progress_attempts
 
 func push(impulse: Vector2) -> void:
     self.apply_impulse(Vector3(impulse.x, 0.0, impulse.y) * _impulse_strength)

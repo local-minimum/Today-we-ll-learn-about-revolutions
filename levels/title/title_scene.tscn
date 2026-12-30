@@ -75,7 +75,7 @@ alpha_curve = SubResource("CurveTexture_knqmf")
 
 [sub_resource type="Environment" id="Environment_f3mwu"]
 background_mode = 1
-background_color = Color(0.32365823, 0.18326947, 0.09294509, 1)
+background_color = Color(0.20815662, 0.11012713, 0.047627017, 1)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_sed06"]
 radius = 0.08

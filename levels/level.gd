@@ -87,7 +87,8 @@ func _on_ball_in_play(ball: PlayerBall) -> void:
     if ball.attempts == 1:
         _play_start = Time.get_ticks_msec()
 
-    if ball.attempts == 4 || ball.attempts == 8 || ball.attempts == 13:
+    var progress_attempts: int = ball.get_progress_attempts()
+    if progress_attempts == 4 || progress_attempts == 8 || progress_attempts == 13:
         _level_ui.settings_hint.show()
         await get_tree().create_timer(6.0).timeout
         _level_ui.settings_hint.hide()

@@ -29,6 +29,7 @@ func _on_body_enter(body: Node3D) -> void:
     if body is PlayerBall && can_be_activated():
         _checked = true
         _furthest_trail_checkpoint = ball_start_trail
+        (body as PlayerBall).reset_progress_attempts()
         var board: BoardSurface = BoardSurface.get_board_parent(self)
         if board:
             board.checkpoint = self
