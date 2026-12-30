@@ -21,10 +21,10 @@
 [ext_resource type="ArrayMesh" uid="uid://cs872ie28aav8" path="res://levels/common/box/inner_frame.obj" id="17_xxedp"]
 [ext_resource type="ArrayMesh" uid="uid://g5njhwetjayg" path="res://levels/french/board/french_board_mesh_res.tres" id="18_fgrar"]
 [ext_resource type="PackedScene" uid="uid://dt0trwixn0o21" path="res://levels/french/props/flag/french_flag.tscn" id="19_7pual"]
+[ext_resource type="Material" uid="uid://cu3ujdexndgbu" path="res://levels/french/props/wine/wine_mat_label.tres" id="23_n6ssv"]
 [ext_resource type="PackedScene" uid="uid://dp64ss2qffne3" path="res://levels/primitives/basic_fence_1_long.tscn" id="23_txepk"]
 [ext_resource type="PackedScene" uid="uid://2kw7ibbev68b" path="res://levels/primitives/basic_fence_2_long.tscn" id="24_xivud"]
 [ext_resource type="PackedScene" uid="uid://cmg6w0no33bvx" path="res://levels/primitives/basic_fence_3_long.tscn" id="25_2bb87"]
-[ext_resource type="Material" uid="uid://qeoj560dkef7" path="res://levels/french/props/wine/wine_mat.tres" id="26_15bpk"]
 [ext_resource type="ArrayMesh" uid="uid://cha02qd8poei1" path="res://levels/french/props/wine/wine.obj" id="27_cup5l"]
 [ext_resource type="PackedScene" uid="uid://co7i3xblvs7ir" path="res://levels/primitives/trail_end.tscn" id="34_y7lys"]
 [ext_resource type="PackedScene" uid="uid://w6lt8wqqsrim" path="res://levels/primitives/trail_straight.tscn" id="35_j5prr"]
@@ -36,6 +36,7 @@
 [sub_resource type="LabelSettings" id="LabelSettings_nqtjr"]
 font = ExtResource("2_qc87r")
 font_size = 100
+font_color = Color(0.84259474, 0.08128824, 0.1441203, 1)
 outline_size = 4
 outline_color = Color(0.033853278, 0.033853278, 0.033853274, 1)
 shadow_size = 12
@@ -99,7 +100,7 @@ points = PackedVector3Array(0.09301699, 0.53785676, 0.018814366, -0.10716426, -0
 [sub_resource type="SphereShape3D" id="SphereShape3D_sed06"]
 radius = 0.08
 
-[node name="FrenchTextureButton" type="Control" unique_id=1042208643 node_paths=PackedStringArray("settings_button", "unknown_buttons", "known_buttons", "stats", "guillotine")]
+[node name="Title Scene" type="Control" unique_id=1042208643 node_paths=PackedStringArray("settings_button", "unknown_buttons", "known_buttons", "stats", "guillotine")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -129,17 +130,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_hjujf")
-theme_override_constants/margin_top = 100
+theme_override_constants/margin_top = 150
+theme_override_constants/margin_right = 30
 
 [node name="Game Title" type="Label" parent="MarginContainer" unique_id=1885203174]
+visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 0
-text = "Today 
-we'll
-learn 
-about
-revolutions!"
+text = "Today  we'll
+learn about
+revol-
+utions!"
 label_settings = SubResource("LabelSettings_nqtjr")
 autowrap_mode = 3
 uppercase = true
@@ -552,8 +554,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.2, -1.1)
 [node name="Decorations" type="Node3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=266439723]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 
-[node name="FrenchFlag4" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations" unique_id=1818578469 instance=ExtResource("19_7pual")]
-transform = Transform3D(-0.38770682, 1.13690755e-08, -0.098404154, -1.2105872e-12, 0.39999995, 4.621856e-08, 0.0984042, 4.4798433e-08, -0.38770682, -0.036523387, 0.020000935, -1.0014204)
+[node name="FrenchFlag5" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations" unique_id=58921674 instance=ExtResource("19_7pual")]
+transform = Transform3D(-0.18880947, -1.0428476e-09, 0.06596197, 6.8637047e-09, 0.19999999, 2.2808635e-08, -0.06596195, 2.3796147e-08, -0.18880947, -0.07274078, 0.020002842, -1.0454835)
 
 [node name="Fences" type="Node3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations" unique_id=2102683297]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
@@ -616,8 +618,8 @@ font = ExtResource("2_qc87r")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.39999998, 0, -0.30000004)
 
 [node name="Wine" type="MeshInstance3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations" unique_id=1129509550]
-transform = Transform3D(-0.8206652, 6.609348e-09, -0.57140934, 5.2140265e-09, 0.99999994, 4.078302e-09, 0.5714092, 3.6757797e-10, -0.8206651, -0.5, 0.035000086, -0.6999997)
-material_override = ExtResource("26_15bpk")
+transform = Transform3D(-0.8206652, 6.609348e-09, -0.57140934, 5.2140265e-09, 0.9999999, 4.078302e-09, 0.57140917, 3.6757797e-10, -0.8206651, -0.5, 0.035000324, -0.733847)
+material_override = ExtResource("23_n6ssv")
 mesh = ExtResource("27_cup5l")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Decorations/Wine" unique_id=1496742056]
@@ -884,6 +886,25 @@ next_trail = NodePath("../Trail Turn Left13")
 transform = Transform3D(-0.013183173, 0.9999131, 4.370759e-08, 0, -4.371139e-08, 1, 0.9999131, 0.013183173, 5.7625477e-10, 0.6988683, 0.025674103, -0.100371175)
 previous_trail = NodePath("../Trail Straight25")
 
+[node name="Player Ball" type="RigidBody3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface" unique_id=859566991]
+transform = Transform3D(0.9674515, 0, 0.2530563, 1.5083332e-08, 1.0000001, -5.766461e-08, -0.25305632, 5.960465e-08, 0.96745163, 0.5011244, 0.11519265, -1.0998696)
+collision_layer = 17
+collision_mask = 3
+collision_priority = 100.0
+gravity_scale = 0.0
+can_sleep = false
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 2
+
+[node name="Player Ball Mesh" type="MeshInstance3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Player Ball" unique_id=108644650]
+layers = 3
+material_override = ExtResource("14_8u656")
+mesh = ExtResource("15_8u656")
+
+[node name="Player Ball Collision" type="CollisionShape3D" parent="3D/GameBox/OuterBox/OuterFrame/InnerFrame/Board Surface/Player Ball" unique_id=2112082360]
+shape = SubResource("SphereShape3D_sed06")
+
 [node name="WheelFront" type="MeshInstance3D" parent="3D/GameBox/OuterBox" unique_id=2049004864]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 1.585)
 material_override = ExtResource("39_1i5tr")
@@ -896,25 +917,6 @@ mesh = ExtResource("40_mu7ik")
 
 [node name="Resque Position" type="Node3D" parent="3D/GameBox" unique_id=1064224381]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2226734, -0.83485186, 1.5749686)
-
-[node name="Player Ball" type="RigidBody3D" parent="." unique_id=859566991]
-transform = Transform3D(0.9674515, 0, 0.2530563, 0, 1, 0, -0.2530563, 0, 0.9674515, 0.5011244, 2.3357537, -2.9247613)
-collision_layer = 17
-collision_mask = 3
-collision_priority = 100.0
-gravity_scale = 0.0
-can_sleep = false
-continuous_cd = true
-contact_monitor = true
-max_contacts_reported = 2
-
-[node name="Player Ball Mesh" type="MeshInstance3D" parent="Player Ball" unique_id=108644650]
-layers = 3
-material_override = ExtResource("14_8u656")
-mesh = ExtResource("15_8u656")
-
-[node name="Player Ball Collision" type="CollisionShape3D" parent="Player Ball" unique_id=2112082360]
-shape = SubResource("SphereShape3D_sed06")
 
 [connection signal="button_down" from="MarginContainer/Level Selection/MarginContainer/Settings Button" to="." method="_on_texture_button_button_down" flags=18]
 [connection signal="focus_entered" from="MarginContainer/Level Selection/MarginContainer/Settings Button" to="." method="_on_texture_button_mouse_entered" flags=18]

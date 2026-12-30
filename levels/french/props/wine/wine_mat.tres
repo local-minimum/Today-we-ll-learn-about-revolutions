@@ -1,13 +1,34 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://qeoj560dkef7"]
 
-[ext_resource type="Shader" uid="uid://codpsst4oh3d0" path="res://shaders/base_pbr_shader.gdshader" id="1_d67u4"]
 [ext_resource type="Texture2D" uid="uid://dm1t1vid07str" path="res://levels/french/props/wine/wine_BaseColor.png" id="2_70lmy"]
 [ext_resource type="Texture2D" uid="uid://d2podt7508rdm" path="res://levels/french/props/wine/wine_Normal.png" id="3_vdec8"]
 [ext_resource type="Texture2D" uid="uid://dkt8pjhqd3snu" path="res://levels/french/props/wine/wine_OcclusionRoughnessMetallic.png" id="4_u3ey1"]
 
+[sub_resource type="Shader" id="Shader_n6ssv"]
+code = "shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 albedo : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D texture_normal : hint_roughness_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D texture_orm : hint_roughness_g, filter_linear_mipmap, repeat_enable;
+uniform float normal_scale : hint_range(-16.0, 16.0) = 1.0;
+
+void fragment() {
+    vec4 albedo_tex = texture(texture_albedo, UV);
+    vec4 orm_tex = texture(texture_orm, UV);
+
+    ALBEDO = albedo.rgb * albedo_tex.rgb;
+    ROUGHNESS = orm_tex.g;
+    METALLIC = orm_tex.b;
+    NORMAL_MAP = texture(texture_normal, UV).rgb;
+    NORMAL_MAP_DEPTH = normal_scale;
+}
+"
+
 [resource]
 render_priority = 0
-shader = ExtResource("1_d67u4")
+shader = SubResource("Shader_n6ssv")
 shader_parameter/albedo = Color(1, 1, 1, 1)
 shader_parameter/texture_albedo = ExtResource("2_70lmy")
 shader_parameter/texture_normal = ExtResource("3_vdec8")

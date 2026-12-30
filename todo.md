@@ -33,6 +33,8 @@
 - [x] Level selection
 - [x] Current layout don't work in fullscreen
 - [x] Game mode (with/without checkpoins)
+- [ ] Text on bottle
+- [ ] Moving ball
 - [ ] Secret bonus level coming soon
 - [ ] Secret bonus level visible if game completed
 
