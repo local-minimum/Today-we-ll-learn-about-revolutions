@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://0cfm1llqfnls"]
+
+[ext_resource type="Script" uid="uid://dhu1dlh8tngwg" path="res://levels/level.gd" id="1_ym7u4"]
+[ext_resource type="PackedScene" uid="uid://eyo1b6v8mrp5" path="res://levels/ai/ai_game.tscn" id="2_xqr3r"]
+[ext_resource type="Script" uid="uid://yiputluxcpbq" path="res://levels/player_ball.gd" id="3_uqkic"]
+[ext_resource type="Material" uid="uid://dxhpu6j0vkdti" path="res://levels/french/props/cheese/cheese_mat.tres" id="4_u2erp"]
+[ext_resource type="ArrayMesh" uid="uid://cmtj17x0m6pmf" path="res://levels/primitives/ball.obj" id="5_80xom"]
+[ext_resource type="PackedScene" uid="uid://b5sefsldqm64w" path="res://levels/primitives/movable_camera.tscn" id="6_fku2k"]
+[ext_resource type="PackedScene" uid="uid://crbchah6mqq80" path="res://levels/common/intertitle.tscn" id="7_he3p0"]
+[ext_resource type="FontFile" uid="uid://iiu0cvxs3l10" path="res://fonts/cat-childs/CATChilds.ttf" id="8_65881"]
+[ext_resource type="PackedScene" uid="uid://bbvvb1prc3s4" path="res://levels/primitives/skip_icon.tscn" id="9_5qikc"]
+[ext_resource type="PackedScene" uid="uid://cjxkk6a7qchov" path="res://levels/common/subtitles/subtitles_ui.tscn" id="10_638v7"]
+[ext_resource type="PackedScene" uid="uid://b3551n78gxiym" path="res://levels/primitives/level_ui.tscn" id="11_dnaet"]
+
+[sub_resource type="Environment" id="Environment_uqm5v"]
+background_mode = 1
+background_color = Color(0.6402322, 0.335737, 0.20512632, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ufef1"]
+radius = 0.08
+
+[sub_resource type="LabelSettings" id="LabelSettings_qlyoi"]
+font = ExtResource("8_65881")
+font_size = 260
+
+[sub_resource type="LabelSettings" id="LabelSettings_i02u4"]
+font = ExtResource("8_65881")
+font_size = 140
+
+[node name="AILevel" type="Node3D" unique_id=464824140 node_paths=PackedStringArray("cam", "board", "_intertitle_layer", "_intertitle_bg", "_intertitle_contents", "_level_ui", "_skip_icon")]
+script = ExtResource("1_ym7u4")
+cam = NodePath("MovableCamera")
+board = NodePath("Game Root")
+_level_id = 4
+_intertitle_layer = NodePath("Intro Intertitle")
+_intertitle_bg = NodePath("Intro Intertitle/Background")
+_intertitle_contents = NodePath("Intro Intertitle/Content")
+_level_ui = NodePath("Level UI")
+_skip_icon = NodePath("Skip button/MarginContainer/Skip Icon")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1409786355]
+transform = Transform3D(-0.5365746, -0.8182949, -0.20611003, 0.46137452, -0.4889943, 0.74028254, -0.70655596, 0.3021229, 0.6399224, -0.79860455, 1.84752, 1.0525929)
+light_color = Color(0.90910757, 0.7701014, 0.72755843, 1)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=451797174]
+environment = SubResource("Environment_uqm5v")
+
+[node name="Game Root" parent="." unique_id=813584800 node_paths=PackedStringArray("_ball", "_movable_camera") instance=ExtResource("2_xqr3r")]
+_ball = NodePath("../Player Ball")
+_movable_camera = NodePath("../MovableCamera")
+
+[node name="Player Ball" type="RigidBody3D" parent="." unique_id=265220541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3022724, -0.7906934, 1.5693026)
+collision_layer = 17
+collision_mask = 3
+collision_priority = 100.0
+can_sleep = false
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 2
+script = ExtResource("3_uqkic")
+_roll_sfx = Array[String](["uid://mg4fub23rmls", "uid://cnyloj407p0p"])
+
+[node name="Player Ball Mesh" type="MeshInstance3D" parent="Player Ball" unique_id=233279770]
+layers = 3
+material_override = ExtResource("4_u2erp")
+mesh = ExtResource("5_80xom")
+
+[node name="Player Ball Collision" type="CollisionShape3D" parent="Player Ball" unique_id=833630532]
+shape = SubResource("SphereShape3D_ufef1")
+
+[node name="MovableCamera" parent="." unique_id=1005127135 node_paths=PackedStringArray("ball") instance=ExtResource("6_fku2k")]
+ball = NodePath("../Player Ball")
+
+[node name="Intro Intertitle" type="CanvasLayer" parent="." unique_id=711542271]
+
+[node name="Background" parent="Intro Intertitle" unique_id=1339853255 instance=ExtResource("7_he3p0")]
+
+[node name="Content" type="MarginContainer" parent="Intro Intertitle" unique_id=589530134]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="CenterContainer" type="CenterContainer" parent="Intro Intertitle/Content" unique_id=1659367950]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Intro Intertitle/Content/CenterContainer" unique_id=1155308384]
+layout_mode = 2
+
+[node name="Year" type="Label" parent="Intro Intertitle/Content/CenterContainer/VBoxContainer" unique_id=1858285704]
+layout_mode = 2
+text = "2027"
+label_settings = SubResource("LabelSettings_qlyoi")
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Intro Intertitle/Content/CenterContainer/VBoxContainer" unique_id=441703201]
+layout_mode = 2
+text = "The AI Revolution"
+label_settings = SubResource("LabelSettings_i02u4")
+horizontal_alignment = 1
+
+[node name="Skip button" type="CanvasLayer" parent="." unique_id=909822980]
+layer = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Skip button" unique_id=1695292264]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Skip Icon" parent="Skip button/MarginContainer" unique_id=253262312 instance=ExtResource("9_5qikc")]
+layout_mode = 2
+
+[node name="Subs UI Layer" type="CanvasLayer" parent="." unique_id=319755838]
+layer = 3
+
+[node name="Subtitles UI" parent="Subs UI Layer" unique_id=851734588 instance=ExtResource("10_638v7")]
+
+[node name="Level UI" parent="." unique_id=1874979274 instance=ExtResource("11_dnaet")]

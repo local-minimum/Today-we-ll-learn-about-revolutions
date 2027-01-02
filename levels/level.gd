@@ -12,6 +12,7 @@ enum LevelId {
     INDUSTRIAL = 1,
     HIPPIE_69 = 2,
     DDR = 3,
+    AI = 4,
 }
 
 @export var cam: MoveableCamera
